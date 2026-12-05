@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Сборка stands.json v2: пересечение АИП (v1) x игра (ese draft) + АИП-слой.
+"""Сборка stands.json v2: АИП-геометрия где есть, ese где нет; правила из v1.
 
-Принцип ТЗ 1.2: АИП = правила (разрешено/запрещено, терминал, перрон, классы,
-закрытия), ese = геометрия и рабочие метки, пересечение = выборка v1.
-Слои входа:
-  - draft (tools/parse_ese_freetext.py) — игровая геометрия;
-  - stands.json v1 — АИП-правила v0.1 (списки gate/remote/cargo/типы ВС);
-  - aip-UUWW.json — реальная структура перронов/терминалов (владелец):
-    боксы перронов, доступ (RSD), переопределения стоянок (координаты/классы АИП).
+Приоритет источников (ТЗ 1.2, решение владельца):
+  геометрия: таблица АИП > метки ese (игровой мир);
+  правила:   АИП (v1-списки + таблица АИП) — разрешено/запрещено.
+Перроны (реальная структура, data/aip-UUWW.json):
+  Внуково-1  — геометрия АИП (111 дескрипторов, суб-стоянки со сдвигом);
+  Внуково-2  — геометрия АИП (2-10; 1,1A без координат), доступ RSD;
+  Внуково-3  — геометрия ese, перроны 1-4 по диапазонам АИП;
+  СЛО Россия — геометрия ese (АИП-координат нет), доступ RSD;
+  Внуково-5  — геометрия и классы АИП (переопределение ese).
 Суб-стоянки (67A) — позиции разных типов ВС в рамках одного места: занятость
-на место, дескриптор рекомендации — по типу ВС.
-
-Вход:  --draft --v1 --aip --out
-Выход: data/stands-v2.json + отчёт в stdout
+на место (по любому из дескрипторов), дескриптор рекомендации — по типу ВС.
+Датум АИП — PZ-90.11 (~1 м от WGS-84, пренебрежимо для радиусов занятости).
 """
 
 from __future__ import annotations
@@ -27,6 +27,22 @@ from datetime import date
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 SUBSTAND_RE = re.compile(r"^(\d{1,3})[A-Z]$")
+DMS_RE = re.compile(r"^(\d{2,3})(\d{2})(\d{2}\.\d+)([NSE])$")
+APRON3_RANGES = [("APRON1", 32, 34), ("APRON2", 1, 11), ("APRON3", 12, 31),
+                 ("APRON4", 35, 78), ("APRON4", 90, 98)]
+# v0.1 парсился из АИП с кириллическими суффиксами (66А, 32В) — нормализуем к латинице
+CYR2LAT = str.maketrans({"А": "A", "В": "B", "С": "C", "Е": "E", "М": "M",
+                         "Н": "H", "К": "K", "О": "O", "Р": "P", "Т": "T", "Х": "X"})
+
+
+def norm_des(d: str) -> str:
+    return d.translate(CYR2LAT)
+
+
+def dec_dms(s: str) -> float:
+    m = DMS_RE.match(s)
+    v = int(m.group(1)) + int(m.group(2)) / 60 + float(m.group(3)) / 3600
+    return v if m.group(4) in "NE" else -v
 
 
 def load_v1_section(v1: dict, icao: str, section: str):
@@ -35,13 +51,12 @@ def load_v1_section(v1: dict, icao: str, section: str):
     numbers: dict[str, dict] = {}
 
     def put(des: str, **attrs) -> None:
-        numbers.setdefault(des, {}).update(attrs)
+        numbers.setdefault(norm_des(des), {}).update(attrs)
 
     for des in t.get("passenger", {}).get("gate", {}).get("international", []):
         put(des, kind="gate", scope="intl", ops="pax")
     for des in t.get("passenger", {}).get("gate", {}).get("domestic", []):
         put(des, kind="gate", scope="dom", ops="pax")
-    # remote на разных уровнях: passenger.remote (terminal1) или в корне (terminal3)
     for des in t.get("passenger", {}).get("remote", []) or t.get("remote", []):
         put(des, kind="remote", ops="pax")
     for des in t.get("cargo", []):
@@ -56,7 +71,7 @@ def load_v1_section(v1: dict, icao: str, section: str):
     for key, val in t.items():
         if isinstance(val, list) and key not in skip:
             for des in val:
-                types_by_des[des].append(key)
+                types_by_des[norm_des(des)].append(key)
     return numbers, types_by_des
 
 
@@ -65,21 +80,22 @@ def in_box(lat: float, lon: float, box: list) -> bool:
     return lat_min <= lat <= lat_max and lon_min <= lon <= lon_max
 
 
-def apron_of(lat: float, lon: float, aprons: list[dict]):
-    for a in aprons:
-        if in_box(lat, lon, a["box"]):
-            return a["id"], None
-        for extra in a.get("extra_boxes", []):
-            if in_box(lat, lon, extra["box"]):
-                return a["id"], extra["terminal"]
-    return None, None
+def v3_apron(label: str) -> str | None:
+    m = re.fullmatch(r"(\d{1,3})", label)
+    if not m:
+        return None
+    n = int(m.group(1))
+    for name, lo, hi in APRON3_RANGES:
+        if lo <= n <= hi:
+            return name
+    return None
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--draft", required=True, help="выход parse_ese_freetext.py")
     ap.add_argument("--v1", required=True)
-    ap.add_argument("--aip", required=True, help="data/aip-UUWW.json (структура перронов)")
+    ap.add_argument("--aip", required=True)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -94,148 +110,219 @@ def main() -> int:
         sec = a.get("v1_section")
         sections[aid] = load_v1_section(v1, icao, sec) if sec else ({}, {})
 
-    grouped: dict[tuple[str, str], list] = defaultdict(list)
+    # --- ese-записи по перронам с геометрией ese (VNKOVO3, SLO) ---
+    ese_boxes = {
+        "VNKOVO3": [55.5910, 55.5982, 37.2390, 37.2605],
+        "SLO": [55.5995, 55.6030, 37.2620, 37.2660],
+        "VNKOVO5": [55.5955, 55.5985, 37.2950, 37.3000],
+    }
+    ese_grouped: dict[tuple[str, str], list] = defaultdict(list)
     unassigned: list[dict] = []
     for rec in draft["stands"]:
-        aid, terminal_hint = apron_of(rec["lat"], rec["lon"], aip["aprons"])
-        if aid is None:
-            unassigned.append(rec)
+        for aid, box in ese_boxes.items():
+            if in_box(rec["lat"], rec["lon"], box):
+                ese_grouped[(aid, rec["label"])].append(rec)
+                break
         else:
-            area = terminal_hint or aid  # подзона перрона (D) или сам перрон
-            grouped[(area, rec["label"])].append(rec)
+            unassigned.append(rec)
 
     places: list[dict] = []
     stats = defaultdict(int)
-    within_area_dups: list[str] = []
 
-    for (area, label), recs in sorted(grouped.items()):
-        if len(recs) > 1:
-            within_area_dups.append(f"{area}/{label} x{len(recs)}")
+    def mk_place(place: dict) -> None:
+        kinds = {v.get("kind") for v in place["variants"] if v.get("kind")}
+        place["kind"] = ("cargo" if "cargo" in kinds else "gate" if "gate" in kinds
+                         else "remote" if "remote" in kinds else None)
+        places.append(place)
+
+    # --- 1. Внуково-1: геометрия из таблицы АИП ---
+    v1_stands = {k: (v[0], v[1]) for k, v in aip["v1_stands"].items()}
+    parents: dict[str, list[str]] = defaultdict(list)
+    for des in v1_stands:
+        m = SUBSTAND_RE.match(des)
+        parents[m.group(1) if m else des].append(des)
+    v1_nums, v1_types = sections["VNKOVO1"]
+    cargo_lo, cargo_hi = 32, 35
+    for parent in sorted(parents, key=lambda x: (len(x), x)):
+        des_set = set(parents[parent])
+        # + дескрипторы правил v1 этого места без собственных координат в АИП-таблице
+        for des in v1_nums:
+            m = SUBSTAND_RE.match(des)
+            if (m.group(1) if m else des) == parent:
+                des_set.add(des)
+        variants = []
+        for des in sorted(des_set):
+            has_geom = des in v1_stands
+            lat, lon = v1_stands.get(des, (v1_stands[parent][0], v1_stands[parent][1]))
+            variants.append({
+                "designator": des,
+                "lat": lat,
+                "lon": lon,
+                "types": sorted(v1_types.get(des, [])),
+                "aip_verified": True,
+                "coords_inherited": not has_geom,
+                **dict(v1_nums.get(des) or {}),
+            })
+        num = int(re.fullmatch(r"(\d{1,3})", parent).group(1))
+        place = {
+            "id": f"VNKOVO1/{parent}",
+            "label": parent,
+            "apron": "VNKOVO1",
+            "apron_name": aprons["VNKOVO1"]["name"],
+            "terminal": "CARGO" if cargo_lo <= num <= cargo_hi else None,
+            "access": None,
+            "geometry_source": "aip",
+            "lat": v1_stands[parent][0],
+            "lon": v1_stands[parent][1],
+            "variants": variants,
+        }
+        mk_place(place)
+        stats["v1_places"] += 1
+
+    # --- 2. Внуково-2: геометрия из таблицы АИП, доступ RSD ---
+    for des, (lat, lon) in sorted(aip["v2_stands"].items()):
+        place = {
+            "id": f"VNKOVO2/{des}", "label": des, "apron": "VNKOVO2",
+            "apron_name": aprons["VNKOVO2"]["name"], "terminal": "GOV",
+            "access": "RSD", "geometry_source": "aip",
+            "lat": lat, "lon": lon,
+            "variants": [{"designator": des, "types": [], "aip_verified": True}],
+        }
+        mk_place(place)
+        stats["v2_places"] += 1
+    for des in aip.get("v2_known_no_geometry", []):
+        places.append({
+            "id": f"VNKOVO2/{des}", "label": des, "apron": "VNKOVO2",
+            "apron_name": aprons["VNKOVO2"]["name"], "terminal": "GOV",
+            "access": "RSD", "geometry_source": "none", "lat": None, "lon": None,
+            "variants": [{"designator": des, "types": [], "aip_verified": True,
+                          "no_geometry": True}],
+        })
+        stats["v2_no_geometry"] += 1
+
+    # --- 3-5. Внуково-3, СЛО, Внуково-5: геометрия ese (+ АИП-переопределения) ---
+    for (aid, label), recs in sorted(ese_grouped.items()):
+        a = aprons[aid]
         lat = sum(r["lat"] for r in recs) / len(recs)
         lon = sum(r["lon"] for r in recs) / len(recs)
-        aid = next(
-            (a_id for a_id, a in aprons.items()
-             if area == a_id or any(e["terminal"] == area for e in a.get("extra_boxes", []))),
-            None,
-        )
-        a = aprons[aid]
-        terminal_hint = area if area != aid else None
         v1_nums, v1_types = sections[aid]
-
-        variants: list[dict] = []
+        variants = []
         if v1_nums:
             for des, attrs in sorted(v1_nums.items()):
                 parent = SUBSTAND_RE.match(des)
                 if des == label or (parent and parent.group(1) == label):
-                    variants.append(
-                        {
-                            "designator": des,
-                            "types": sorted(v1_types.get(des, [])),
-                            "aip_verified": True,
-                            **attrs,
-                        }
-                    )
+                    variants.append({
+                        "designator": des, "types": sorted(v1_types.get(des, [])),
+                        "aip_verified": True, **attrs,
+                    })
         if not variants:
             variants.append({"designator": label, "types": [], "aip_verified": False})
             stats["game_only"] += 1
-        stats["places"] += 1
-
-        kinds = {v.get("kind") for v in variants if v.get("kind")}
-        kind = ("cargo" if "cargo" in kinds else "gate" if "gate" in kinds
-                else "remote" if "remote" in kinds else None)
         place = {
-            "id": f"{area}/{label}",
-            "label": label,
-            "apron": aid,
+            "id": f"{aid}/{label}", "label": label, "apron": aid,
             "apron_name": a["name"],
-            "terminal": terminal_hint,
-            "access": a.get("access"),
-            "lat": round(lat, 6),
-            "lon": round(lon, 6),
-            "kind": kind,
+            "terminal": a["terminals"][0] if a.get("terminals") else None,
+            "apron_number": v3_apron(label) if aid == "VNKOVO3" else None,
+            "access": a.get("access"), "geometry_source": "ese",
+            "lat": round(lat, 6), "lon": round(lon, 6),
             "variants": variants,
         }
-        # АИП-переопределения (координаты/классы таблицы АИП сильнее ese)
         ov = aip.get("stand_overrides", {}).get(place["id"])
         if ov:
-            place["lat"] = ov["lat"]
-            place["lon"] = ov["lon"]
+            place["lat"], place["lon"] = ov["lat"], ov["lon"]
             place["max_code"] = ov.get("max_code")
             place["classes"] = ov.get("classes")
+            place["geometry_source"] = "aip"
             for v in place["variants"]:
                 v["aip_verified"] = True
-                v["aip_source"] = "AIP override"
             stats["overrides"] += 1
-        places.append(place)
+        mk_place(place)
+        stats[f"{aid}_places"] += 1
 
-    used_v1: set[str] = set()
+    # --- отчёт ---
+    used_v1_rules: set[str] = set()
     for p in places:
         for v in p["variants"]:
-            used_v1.add(f"{p['apron']}:{v['designator']}")
+            if v.get("kind") or v.get("types") or v.get("closed") or v.get("closed_notam"):
+                used_v1_rules.add(f"{p['apron']}:{v['designator']}")
     aip_only = []
     for aid, (v1_nums, _) in sections.items():
         for des in v1_nums:
-            key = f"{aid}:{des}"
-            if key not in used_v1:
-                aip_only.append(key)
+            if f"{aid}:{des}" not in used_v1_rules:
+                aip_only.append(f"{aid}:{des}")
     aip_only.sort()
+
+    # кросс-чек ese против АИП для Внуково-1
+    deltas = []
+    for rec in draft["stands"]:
+        if in_box(rec["lat"], rec["lon"], [55.5985, 55.6080, 37.2740, 37.2930]):
+            ref = v1_stands.get(rec["label"])
+            if ref:
+                d = (((rec["lat"] - ref[0]) * 111320) ** 2 +
+                     ((rec["lon"] - ref[1]) * 111320 * 0.566) ** 2) ** 0.5
+                deltas.append(d)
+    # восточный куст ese: нумерация обратна АИП (ese 1 = Внуково-2 стоянка 10) — справка
+    east_deltas = []
+    v2_stands = {int(k): v for k, v in aip["v2_stands"].items()}
+    for rec in draft["stands"]:
+        if in_box(rec["lat"], rec["lon"], [55.5930, 55.5960, 37.2820, 37.2930]):
+            m = re.fullmatch(r"(\d{1,2})", rec["label"])
+            if m and 11 - int(m.group(1)) in v2_stands:
+                ref = v2_stands[11 - int(m.group(1))]
+                d = (((rec["lat"] - ref[0]) * 111320) ** 2 +
+                     ((rec["lon"] - ref[1]) * 111320 * 0.566) ** 2) ** 0.5
+                east_deltas.append(d)
 
     out = {
         "meta": {
-            "version": "2.0-draft2",
+            "version": "2.1-draft3",
             "generated": str(date.today()),
             "sources": {
                 "aip_rules": args.v1,
-                "geometry": "UUWV.ese [FREETEXT] (VATSIM Moscow FIR build)",
                 "aprons": args.aip,
-                "principle": "ТЗ 1.2: АИП = правила, ese = геометрия, пересечение = выборка v1",
+                "geometry": "АИП-таблицы (Внуково-1/2/5) + UUWV.ese [FREETEXT] (Внуково-3, СЛО)",
+                "principle": "ТЗ 1.2: АИП = правила и приоритетная геометрия, ese = игровой мир",
             },
         },
         "airports": {
             icao: {
                 "name": v1["airports"][icao]["name"],
                 "aprons": [
-                    {
-                        "id": aid,
-                        "name": a["name"],
-                        "terminals": a.get("terminals", []),
-                        "access": a.get("access"),
-                        "v1_section": a.get("v1_section"),
-                        "note": a.get("note"),
-                    }
+                    {"id": aid, "name": a["name"], "terminals": a.get("terminals", []),
+                     "access": a.get("access"), "v1_section": a.get("v1_section"),
+                     "note": a.get("note")}
                     for aid, a in aprons.items()
                 ],
                 "access_rules": aip.get("access_rules", {}),
                 "places": places,
                 "startups": draft["startups"],
                 "aip_only_no_geometry": aip_only,
-                "unassigned_geometry": unassigned,
+                "unused_ese_geometry": unassigned,
             }
         },
     }
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
 
-    verified = sum(
-        1 for p in places for v in p["variants"] if v["aip_verified"]
-    )
-    per_apron = defaultdict(lambda: [0, 0])
-    for p in places:
-        per_apron[p["apron"]][0] += 1
-        if any(v["aip_verified"] for v in p["variants"]):
-            per_apron[p["apron"]][1] += 1
-
-    print(f"# stands v2 {icao} (draft2): {stats['places']} мест\n")
-    print(f"  вариантов-дескрипторов с АИП: {verified}")
-    print(f"  АИП-переопределений (таблица АИП): {stats.get('overrides', 0)}")
-    for aid, (total, ok) in sorted(per_apron.items()):
-        print(f"  {aid}: {total} мест / {ok} в пересечении")
-    print(f"  игровых мест без АИП: {stats['game_only']} -> "
+    total_verified = sum(1 for p in places
+                         if p["geometry_source"] in ("aip",) or
+                         any(v["aip_verified"] for v in p["variants"]))
+    print(f"# stands v2 {icao} (draft3): {len(places)} мест\n")
+    for aid in ("VNKOVO1", "VNKOVO2", "VNKOVO3", "SLO", "VNKOVO5"):
+        n = sum(1 for p in places if p["apron"] == aid)
+        print(f"  {aid}: {n} мест")
+    print(f"  мест вне рекомендаций (нет АИП-верификации): {stats['game_only']} -> "
           f"{[p['id'] for p in places if all(not v['aip_verified'] for v in p['variants'])]}")
-    print(f"  АИП без геометрии: {len(aip_only)} -> {aip_only}")
-    print(f"  geometry вне перронов: {len(unassigned)} -> {[r['label'] for r in unassigned]}")
-    if within_area_dups:
-        print(f"  !!! дубли метки внутри зоны: {within_area_dups}")
+    print(f"  Внуково-2 без геометрии (1, 1A): {stats.get('v2_no_geometry', 0)}")
+    print(f"  АИП-правил без геометрии: {len(aip_only)} -> {aip_only}")
+    print(f"  ese-геометрия вне перронов: {len(unassigned)} -> {sorted({r['label'] for r in unassigned})}")
+    if deltas:
+        print(f"  кросс-чек Внуково-1 ese↔АИП: {len(deltas)} точек, "
+              f"дельта средняя {sum(deltas)/len(deltas):.0f} м, макс {max(deltas):.0f} м")
+    if east_deltas:
+        print(f"  кросс-чек восточный куст (нумерация обратна: ese N ↔ АИП Внуково-2 11−N): "
+              f"{len(east_deltas)} точек, дельта средняя {sum(east_deltas)/len(east_deltas):.0f} м, "
+              f"макс {max(east_deltas):.0f} м")
     return 0
 
 
