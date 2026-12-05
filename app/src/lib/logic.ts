@@ -234,7 +234,11 @@ export function recommendFor(
     seen.add(r.place.id);
     return true;
   });
-  return { recs: unique.slice(0, 12), resolved };
+  return {
+    recs: unique.slice(0, 12),
+    resolved,
+    debug: { raw: recs.length, unique: unique.length },
+  } as ReturnType<() => { recs: Recommendation[]; resolved: ResolvedType; debug?: { raw: number; unique: number } }>;
 }
 
 // --- спец-справочник всех типов мест (для слоя точного совпадения) ---

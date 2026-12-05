@@ -328,13 +328,13 @@ export default function App() {
                   {Math.round(Number(selectedPilot.groundspeed))} kt · ALT{' '}
                   {selectedPilot.altitude} ft
                 </div>
-                <div className="dim">
-                  RSD-борт: {selectedPilot.callsign.startsWith('RSD') ? 'да' : 'нет'}
-                  {(() => {
-                    const c = detectCharter(selectedPilot, airport.ops_rules ?? {});
-                    return c.charter ? ` · чартер: да (${c.via})` : '';
-                  })()}
-                </div>
+                {selectedPilot.callsign.startsWith('RSD') && (
+                  <div className="dim">RSD-борт: да</div>
+                )}
+                {(() => {
+                  const c = detectCharter(selectedPilot, airport.ops_rules ?? {});
+                  return c.charter ? <div className="dim">чартер: да ({c.via})</div> : null;
+                })()}
                 {recs.resolved.via === 'manual' && (
                   <div className="warn">
                     тип вне справочника — выбери стоянку вручную из перрона
@@ -364,6 +364,7 @@ export default function App() {
               <p className="hint">
                 доступные для <b>{selectedPilot.callsign}</b> (
                 {selectedPilot.flight_plan?.aircraft_short ?? '?'}) — «занять» назначает
+                {recs.debug ? ` · [debug: raw ${recs.debug.raw}, unique ${recs.debug.unique}]` : ''}
               </p>
               <table className="list">
                 <tbody>
@@ -372,15 +373,14 @@ export default function App() {
                     return (
                       <tr key={r.place.id + r.variant.designator} className={occ ? 'occ' : ''}>
                         <td>
+                          <span className="dim">{r.place.kind ?? '—'}</span>{' '}
                           <b>{r.variant.designator}</b>
-                          {r.variant.scope === 'dom' && <span className="tag">местн.</span>}
                           {r.variant.scope === 'intl' && <span className="tag">межд.</span>}
+                          {r.variant.scope === 'dom' && <span className="tag">местн.</span>}
                           {r.variant.temporary && <span className="tag">врем.</span>}
                           {r.variant.seasonal && <span className="tag">сезон.</span>}
-                          <div className="dim">{r.place.id}</div>
                         </td>
-                        <td>{r.place.kind ?? '—'}</td>
-                        <td>
+                        <td style={{ textAlign: 'right' }}>
                           {occ ? (
                             <span className="occ-label">занят {occ.callsign}</span>
                           ) : (
