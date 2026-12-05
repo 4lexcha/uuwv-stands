@@ -59,6 +59,11 @@ export interface AirportData {
   arrival_radius_nm: number | null;
   aprons: Apron[];
   access_rules: Record<string, unknown>;
+  ops_rules?: {
+    gate_scope?: { dom_prefix?: string };
+    operator_kind?: Record<string, string>;
+    charter?: { remarks_keywords?: string[]; operators?: string[] };
+  };
   places: Place[];
   startups: Startup[];
   aip_only_no_geometry: string[];

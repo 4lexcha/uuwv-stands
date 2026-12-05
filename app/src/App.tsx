@@ -5,6 +5,7 @@ import { useVatsim } from './lib/vatsim';
 import {
   classifyOccupancy,
   collectSpecTypes,
+  detectCharter,
   recommendFor,
   resolveAircraft,
 } from './lib/logic';
@@ -100,9 +101,17 @@ export default function App() {
   const recs = useMemo(
     () =>
       selectedPilot && occupancy
-        ? recommendFor(selectedPilot, airport, specTypes, occupancy.occupied, notamSet)
+        ? recommendFor(
+            selectedPilot,
+            airport,
+            specTypes,
+            occupancy.occupied,
+            notamSet,
+            airport.ops_rules ?? {},
+            assignments,
+          )
         : null,
-    [selectedPilot, airport, specTypes, occupancy, notamSet],
+    [selectedPilot, airport, specTypes, occupancy, notamSet, assignments],
   );
 
   const addNotam = () => {
@@ -302,6 +311,10 @@ export default function App() {
                 </div>
                 <div className="dim">
                   RSD-борт: {selectedPilot.callsign.startsWith('RSD') ? 'да' : 'нет'}
+                  {(() => {
+                    const c = detectCharter(selectedPilot, airport.ops_rules ?? {});
+                    return c.charter ? ` · чартер: да (${c.via})` : '';
+                  })()}
                 </div>
                 {recs.resolved.via === 'manual' && (
                   <div className="warn">
@@ -317,7 +330,6 @@ export default function App() {
                 <tbody>
                   {recs.recs.map((r) => {
                     const occ = occupancy?.occupied.get(r.place.id);
-                    const assignedHere = selectedPilot.callsign && assignments[selectedPilot.callsign]?.placeId === r.place.id;
                     return (
                       <tr key={r.place.id + r.variant.designator} className={occ ? 'occ' : ''}>
                         <td>
@@ -331,6 +343,8 @@ export default function App() {
                         <td>{r.place.kind ?? '—'}</td>
                         <td>
                           <b>{r.variant.designator}</b>
+                          {r.variant.scope === 'dom' && <span className="tag">местн.</span>}
+                          {r.variant.scope === 'intl' && <span className="tag">межд.</span>}
                           {r.variant.temporary && <span className="tag">врем.</span>}
                           {r.variant.seasonal && <span className="tag">сезон.</span>}
                           {r.reason && <div className="dim">{r.reason}</div>}
@@ -339,8 +353,6 @@ export default function App() {
                         <td>
                           {occ ? (
                             <span className="occ-label">занят {occ.callsign}</span>
-                          ) : assignedHere ? (
-                            <span className="ok">назначен</span>
                           ) : (
                             <button
                               className="mini"

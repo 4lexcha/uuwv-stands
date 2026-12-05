@@ -106,6 +106,31 @@ export function notamCloses(variant: Variant, place: Place, tokens: Set<string>)
   return tokens.has(variant.designator);
 }
 
+// --- правила операций (data/ops-rules-UUWW.json) ---
+
+export interface OpsRules {
+  gate_scope?: { dom_prefix?: string };
+  operator_kind?: Record<string, string>;
+  charter?: { remarks_keywords?: string[]; operators?: string[] };
+}
+
+export function operatorPrefix(callsign: string): string {
+  const m = callsign.match(/^[A-Z]{1,3}/);
+  return m ? m[0] : callsign;
+}
+
+export function detectCharter(pilot: Pilot, ops: OpsRules): { charter: boolean; via: string | null } {
+  const op = operatorPrefix(pilot.callsign);
+  if (ops.charter?.operators?.includes(op)) {
+    return { charter: true, via: `эксплуатант ${op}` };
+  }
+  const rem = (pilot.flight_plan?.remarks ?? "").toUpperCase();
+  for (const kw of ops.charter?.remarks_keywords ?? []) {
+    if (rem.includes(kw.toUpperCase())) return { charter: true, via: `remarks: ${kw}` };
+  }
+  return { charter: false, via: null };
+}
+
 // --- рекомендации ---
 
 export interface Recommendation {
@@ -136,12 +161,23 @@ export function recommendFor(
   specTypes: Set<string>,
   occupied: Map<string, Pilot>,
   notamTokens: Set<string>,
+  ops: OpsRules,
+  assignments: Record<string, { placeId: string; designator: string; ts: number }>,
 ): { recs: Recommendation[]; resolved: ResolvedType } {
   const resolved = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
   const isRsd = pilot.callsign.startsWith('RSD');
+  const { charter, via: charterVia } = detectCharter(pilot, ops);
+  const opPrefix = operatorPrefix(pilot.callsign);
+  const forcedKind = ops.operator_kind?.[opPrefix] ?? null;
+  const dep = (pilot.flight_plan?.departure ?? '').toUpperCase();
+  const domPrefix = ops.gate_scope?.dom_prefix ?? 'U';
+  const isDomestic = dep.startsWith(domPrefix);
+  // занятые назначения исчезают из списка доступных (требуемое поведение, владелец 05.12.2026)
+  const assignedPlaceIds = new Set(Object.values(assignments).map((a) => a.placeId));
   const recs: Recommendation[] = [];
   for (const place of airport.places) {
     if (place.closed) continue;
+    if (assignedPlaceIds.has(place.id)) continue;
     if (place.access === 'RSD' && !isRsd) continue;
     if (place.lat == null || place.lon == null) continue;
     const d = distNm(pilot.latitude, pilot.longitude, place.lat, place.lon);
@@ -149,6 +185,22 @@ export function recommendFor(
       if (v.closed || v.closed_notam) continue;
       if (notamCloses(v, place, notamTokens)) continue;
       if (!seasonOpen(v.seasonal)) continue;
+      // правила операций: у гейтов только регулярные; эксплуатант с фиксированным видом
+      // стоянки (PBD → перрон); гейты делятся на местные/международные по departure
+      const kind = v.kind ?? place.kind ?? null;
+      if (v.kind === 'gate' || (!v.kind && place.kind === 'gate')) {
+        if (charter) continue;
+        if (forcedKind && forcedKind !== 'gate') continue;
+        if (v.scope && dep) {
+          if (v.scope === 'dom' && !isDomestic) continue;
+          if (v.scope === 'intl' && isDomestic) continue;
+        }
+      } else {
+        if (charter && charterVia) {
+          // чартеры идут на перрон/удалённые — гейты уже отфильтрованы выше
+        }
+        if (forcedKind && kind && kind !== forcedKind) continue;
+      }
       let reason = '';
       if (resolved.via === 'exact' || resolved.via === 'alias') {
         if (!v.types.includes(resolved.specType!)) continue;
@@ -160,6 +212,7 @@ export function recommendFor(
       } else {
         continue; // rotor/manual — ручной выбор
       }
+      if (charter && charterVia) reason = reason ? `${reason}; чартер (${charterVia})` : `чартер (${charterVia})`;
       recs.push({
         place,
         variant: v,

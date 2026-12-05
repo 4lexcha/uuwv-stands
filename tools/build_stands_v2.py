@@ -96,6 +96,7 @@ def main() -> int:
     ap.add_argument("--draft", required=True, help="выход parse_ese_freetext.py")
     ap.add_argument("--v1", required=True)
     ap.add_argument("--aip", required=True)
+    ap.add_argument("--ops", default="data/ops-rules-UUWW.json")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -104,6 +105,11 @@ def main() -> int:
     aip = json.load(open(args.aip, encoding="utf-8"))
     icao = aip["icao"]
     aprons = {a["id"]: a for a in aip["aprons"]}
+    ops_rules = {}
+    try:
+        ops_rules = json.load(open(args.ops, encoding="utf-8"))
+    except FileNotFoundError:
+        print(f"  (ops-файл {args.ops} не найден — правила операций не включены)")
 
     sections: dict[str, tuple[dict, dict]] = {}
     for aid, a in aprons.items():
@@ -301,6 +307,7 @@ def main() -> int:
                     for aid, a in aprons.items()
                 ],
                 "access_rules": aip.get("access_rules", {}),
+                "ops_rules": ops_rules,
                 "places": places,
                 "startups": draft["startups"],
                 "aip_only_no_geometry": aip_only,
