@@ -13,23 +13,11 @@ import {
 } from './lib/logic';
 import type { WakeCat } from './lib/logic';
 import { parseNotamBrief } from './lib/notam';
-import { WAKE_PATHS } from './lib/wake-paths';
 import { distNm } from './lib/geo';
 
-// Иконки глобального типа: иконка только для Light / Heavy / Jumbo;
-// Medium — обычный тип, без значка (решение владельца 05.12.2026).
-// Пути — векторизация референсов владельца (tools/trace_refs.py).
-function TypeIcon({ cat }: { cat: WakeCat }) {
-  if (cat === 'M') return <span className="dim">·</span>;
-  const title = { L: 'Light', M: '', H: 'Heavy', J: 'Jumbo' }[cat];
-  const id = { L: 'wakeL', H: 'wakeH', J: 'wakeJ' }[cat];
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-      <title>{title}</title>
-      <use href={`#${id}`} />
-    </svg>
-  );
-}
+// Глобальный тип текстом: метки только для Light / Heavy / Jumbo;
+// Medium — обычный тип, без метки (решение владельца 05.12.2026)
+const WAKE_LABEL: Record<WakeCat, string> = { L: 'light', M: '', H: 'heavy', J: 'jumbo' };
 
 const DATA = standsData as unknown as StandsData;
 // КТА (ARP) любого порта мира — справочник OurAirports (public domain), data/airports-arp.json
@@ -383,6 +371,7 @@ export default function App() {
                 const res = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
                 const a = assignments[pilot.callsign];
                 const cat = wakeCategory(pilot);
+                const wake = WAKE_LABEL[cat];
                 const tag =
                   res.via === 'code'
                     ? `класс ${res.code}`
@@ -400,13 +389,11 @@ export default function App() {
                     onClick={() => selectPilot(pilot.callsign)}
                   >
                     <td>{pilot.callsign}</td>
-                    <td className="wake" title={{ L: 'Light', M: 'Medium', H: 'Heavy', J: 'Jumbo' }[cat]}>
-                      <TypeIcon cat={cat} />
-                    </td>
                     <td>
                       {pilot.flight_plan?.aircraft_short || '?'}
                       {tag && <span className="tag">{tag}</span>}
                     </td>
+                    <td className={wake ? 'wake' : 'dim'}>{wake}</td>
                     <td>{pilot.flight_plan?.departure || '—'}</td>
                     <td>{Number.isNaN(dist) ? '—' : dist.toFixed(1)}</td>
                     <td>{Math.round(Number(pilot.groundspeed))}</td>
