@@ -54,13 +54,6 @@ export default function App() {
   const [testIcao, setTestIcao] = useState(() => ls<string>(LS_TEST_ICAO, 'EGGL'));
   const [apronFilter, setApronFilter] = useState('VNKOVO1');
   const [noFilters, setNoFilters] = useState(false);
-  const mockCs = useMemo(
-    () =>
-      new Set(
-        ls<Array<{ callsign: string }>>('standsfinder:mockpilots', []).map((m) => m.callsign),
-      ),
-    [],
-  );
   const [notamMode, setNotamMode] = useState(false);
   const [notamPaste, setNotamPaste] = useState('');
   const [autoNotam, setAutoNotam] = useState<{ updated: string; designators: string[]; ids: string[] } | null>(
@@ -166,6 +159,16 @@ export default function App() {
       ...prev,
       [callsign]: { placeId, designator, ts: Date.now() },
     }));
+  };
+
+  // Выбор борта: перрон-фильтр следует за оператором с фиксированным перроном
+  const selectPilot = (callsign: string) => {
+    setSelected(callsign);
+    const p = data?.pilots.find((x) => x.callsign === callsign);
+    if (!p) return;
+    const opPrefix = (p.callsign.match(/^[A-Z]{1,3}/) ?? [p.callsign.slice(0, 3)])[0];
+    const forcedApron = airport.ops_rules?.operator_apron?.[opPrefix];
+    if (forcedApron && forcedApron !== apronFilter) setApronFilter(forcedApron);
   };
 
   const release = (callsign: string) => {
@@ -285,9 +288,7 @@ export default function App() {
 
           <section>
             <h2>Назначения</h2>
-            {Object.keys(assignments).length === 0 && (occupancy?.occupied.size ?? 0) === 0 && (
-              <p className="dim">нет</p>
-            )}
+            {Object.keys(assignments).length === 0 && <p className="dim">нет</p>}
             <ul className="assign-list">
               {Object.entries(assignments).map(([cs, a]) => (
                 <li key={cs}>
@@ -295,16 +296,6 @@ export default function App() {
                   <button className="mini" onClick={() => release(cs)}>освоб.</button>
                 </li>
               ))}
-              {[...(occupancy?.occupied.entries() ?? [])].map(([placeId, o]) => {
-                const cs = o.pilot.callsign;
-                if (assignments[cs]) return null; // ручное назначение отображается выше
-                return (
-                  <li key={'o-' + placeId} className="dim">
-                    <b>{cs}</b> → {o.designator}{' '}
-                    <span className="tag">{mockCs.has(cs) ? 'mock' : 'поток'}</span>
-                  </li>
-                );
-              })}
             </ul>
           </section>
 
@@ -378,7 +369,7 @@ export default function App() {
                   <tr
                     key={pilot.callsign}
                     className={selected === pilot.callsign ? 'selected' : ''}
-                    onClick={() => setSelected(pilot.callsign)}
+                    onClick={() => selectPilot(pilot.callsign)}
                   >
                     <td>{pilot.callsign}</td>
                     <td>

@@ -112,6 +112,7 @@ export function notamCloses(variant: Variant, place: Place, tokens: Set<string>)
 export interface OpsRules {
   gate_scope?: { dom_prefix?: string };
   operator_kind?: Record<string, string>;
+  operator_apron?: Record<string, string>;
   charter?: { remarks_keywords?: string[]; operators?: string[] };
   cargo?: { operators?: string[] };
   regular_operators?: string[];
@@ -173,6 +174,7 @@ export function recommendFor(
   const { charter, via: charterVia } = detectCharter(pilot, ops);
   const opPrefix = operatorPrefix(pilot.callsign);
   const forcedKind = ops.operator_kind?.[opPrefix] ?? null;
+  const forcedApron = ops.operator_apron?.[opPrefix] ?? null;
   const dep = (pilot.flight_plan?.departure ?? '').toUpperCase();
   const domPrefix = ops.gate_scope?.dom_prefix ?? 'U';
   const isDomestic = dep.startsWith(domPrefix);
@@ -184,6 +186,8 @@ export function recommendFor(
     // занятая (реально стоящим бортом) и назначенная стоянки исчезают из доступных
     if (occupied.has(place.id) || assignedPlaceIds.has(place.id)) continue;
     if (place.access === 'RSD' && !isRsd) continue;
+    // оператор с фиксированным перроном (RFF -> Внуково-5) — другие перроны недоступны
+    if (forcedApron && place.apron !== forcedApron) continue;
     if (place.lat == null || place.lon == null) continue;
     const d = distNm(pilot.latitude, pilot.longitude, place.lat, place.lon);
     for (const v of place.variants) {
@@ -224,10 +228,16 @@ export function recommendFor(
       }
       let reason = '';
       if (resolved.via === 'exact' || resolved.via === 'alias') {
-        if (!v.types.includes(resolved.specType!)) continue;
+        if (v.types.length) {
+          if (!v.types.includes(resolved.specType!)) continue;
+        } else {
+          // пустые списки типов (спецперроны, напр. Внуково-5) — решает класс места
+          const vmax = variantMaxCode(v) ?? place.max_code ?? null;
+          if (!vmax || !resolved.code || !codeAccepts(vmax, resolved.code)) continue;
+        }
         reason = resolved.via === 'alias' ? `алиас ${resolved.short} → ${resolved.specType}` : '';
       } else if (resolved.via === 'code') {
-        const vmax = variantMaxCode(v);
+        const vmax = variantMaxCode(v) ?? place.max_code ?? null;
         if (!codeAccepts(vmax, resolved.code!)) continue;
         reason = `по классу ${resolved.code} (тип вне спеков)`;
       } else {

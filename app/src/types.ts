@@ -64,6 +64,7 @@ export interface AirportData {
   ops_rules?: {
     gate_scope?: { dom_prefix?: string };
     operator_kind?: Record<string, string>;
+    operator_apron?: Record<string, string>;
     charter?: { remarks_keywords?: string[]; operators?: string[] };
     cargo?: { operators?: string[] };
     regular_operators?: string[];

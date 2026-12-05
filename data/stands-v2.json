@@ -90,7 +90,6 @@
      "AZS": "remote",
      "IFL": "remote",
      "NWS": "remote",
-     "RFF": "remote",
      "IRA": "remote"
     },
     "operator_kind_note": "PBD Победа + черновик чартерных (RWZ Red Wings, AZS Azur Air, IFL iFly, NWS Nordwind, RFF Royal Flight, IRA IrAero) — все только remote. Сверить коды!",
@@ -104,7 +103,6 @@
       "AZS",
       "IFL",
       "NWS",
-      "RFF",
       "IRA"
      ],
      "note": "У гейтов только регулярные: чартеры и low-cost идут на remote. Коды в operators и operator_kind — черновик владельца на сверку (05.12.2026); ошибки кода = регулярный рейс уйдёт на перрон.",
@@ -118,14 +116,20 @@
     "cargo": {
      "operators": [
       "ABD",
-      "VDA"
+      "VDA",
+      "BOX",
+      "GEC",
+      "CLX",
+      "FDX",
+      "5X",
+      "GTI",
+      "AHK"
      ],
      "draft_unverified": [
       "Aviastar-TU (ICAO уточнить)",
-      "военные C130/An-12 — идут по типам, не по оператору",
-      "VTD — VATRUS Training Department (виртуальный учебный борт), НЕ грузовой — исключён из cargo по указанию владельца 05.12.2026"
+      "военные C130/An-12 — по типам, не по оператору"
      ],
-     "note": "Грузовые эксплуатанты (по коду в позывном) — только cargo-стоянки; остальным бортам cargo-стоянки недоступны. ABD AirBridgeCargo, VDA Volga-Dnepr/Atran. Черновик на сверку владельца (05.12.2026)."
+     "note": "Грузовые эксплуатанты (по коду в позывном) — только cargo-стоянки; остальным cargo недоступна. BOX ASL Belgium (DHL), GEC Lufthansa Cargo, CLX Cargolux, FDX FedEx, 5X UPS, GTI ATI, AHK Air Hong Kong. Сверено с живым потоком 05.12.2026 (44 борта)."
     },
     "engine_rules_v03": {
      "note": "Правила WARNING АИП для движка рекомендаций v0.3 (занесено владельцем 05.12.2026). v0.2 исполняет только п.22 (закрытия) и п.38 (сезонность).",
@@ -318,7 +322,11 @@
      "ETD",
      "GIA"
     ],
-    "regular_operators_note": "Регулярные перевозчики (классы C+) — приоритет Внуково-1. Пополняется владельцем; неизвестные коды = бизнес-авиация/чартер (приоритет Внуково-3)."
+    "regular_operators_note": "Регулярные перевозчики (классы C+) — приоритет Внуково-1. Пополняется владельцем; неизвестные коды = бизнес-авиация/чартер (приоритет Внуково-3).",
+    "operator_apron": {
+     "RFF": "VNKOVO5"
+    },
+    "operator_apron_note": "RFF Royal Flight — по умолчанию на Внуково-5 (указание владельца 05.12.2026). Карта оператор -> перрон."
    },
    "notam_cache": {
     "updated": "2026-12-05",
