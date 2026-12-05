@@ -51,7 +51,7 @@ function codeAccepts(variantMax: string | null, pilotCode: string): boolean {
 // --- занятость ---
 
 export interface Occupancy {
-  occupied: Map<string, Pilot>; // placeId -> борт
+  occupied: Map<string, { pilot: Pilot; designator: string }>; // placeId -> борт + дескриптор места
   atStartup: Pilot[];
   unclassified: Pilot[];
 }
@@ -65,19 +65,24 @@ export function classifyOccupancy(
   radiusNm: number,
   gsThreshold: number,
 ): Occupancy {
-  const occupied = new Map<string, Pilot>();
+  const occupied = new Map<string, { pilot: Pilot; designator: string }>();
   const atStartup: Pilot[] = [];
   const unclassified: Pilot[] = [];
   for (const p of pilots) {
     const gs = Number(p.groundspeed ?? 99);
     if (gs > gsThreshold) continue;
     if (distNm(arp[0], arp[1], p.latitude, p.longitude) > radiusNm) continue;
-    let bestPlace: { id: string; d: number } | null = null;
+    let bestPlace: { id: string; d: number; des: string } | null = null;
     for (const place of airport.places) {
       if (place.lat == null || place.lon == null || place.closed) continue;
-      const d = distM(arp[0] * 0 + p.latitude, p.longitude, place.lat, place.lon);
-      if (d <= standRadiusM(place.kind) && (!bestPlace || d < bestPlace.d)) {
-        bestPlace = { id: place.id, d };
+      // матч по вариантам: у суб-стоянок свои координаты (точнее родителя)
+      for (const v of place.variants) {
+        const vlat = v.lat ?? place.lat;
+        const vlon = v.lon ?? place.lon;
+        const d = distM(p.latitude, p.longitude, vlat, vlon);
+        if (d <= standRadiusM(place.kind) && (!bestPlace || d < bestPlace.d)) {
+          bestPlace = { id: place.id, d, des: v.designator };
+        }
       }
     }
     let startupD = Infinity;
@@ -91,7 +96,9 @@ export function classifyOccupancy(
     }
     if (bestPlace) {
       const prev = occupied.get(bestPlace.id);
-      if (!prev || gs < Number(prev.groundspeed ?? 99)) occupied.set(bestPlace.id, p);
+      if (!prev || gs < Number(prev.pilot.groundspeed ?? 99)) {
+        occupied.set(bestPlace.id, { pilot: p, designator: bestPlace.des });
+      }
     } else {
       unclassified.push(p);
     }
@@ -112,6 +119,7 @@ export interface OpsRules {
   gate_scope?: { dom_prefix?: string };
   operator_kind?: Record<string, string>;
   charter?: { remarks_keywords?: string[]; operators?: string[] };
+  cargo?: { operators?: string[] };
 }
 
 export function operatorPrefix(callsign: string): string {
@@ -159,7 +167,7 @@ export function recommendFor(
   pilot: Pilot,
   airport: AirportData,
   specTypes: Set<string>,
-  occupied: Map<string, Pilot>,
+  occupied: Map<string, { pilot: Pilot; designator: string }>,
   notamTokens: Set<string>,
   ops: OpsRules,
   assignments: Record<string, { placeId: string; designator: string; ts: number }>,
@@ -202,6 +210,11 @@ export function recommendFor(
         }
         if (forcedKind && kind && kind !== forcedKind) continue;
       }
+      // сепарация cargo: грузовые эксплуатанты — только cargo-стоянки, остальным cargo недоступна
+      const isCargo = kind === 'cargo' || v.ops === 'cargo';
+      const isCargoFlight = (ops.cargo?.operators ?? []).includes(opPrefix);
+      if (isCargo && !isCargoFlight) continue;
+      if (isCargoFlight && !isCargo) continue;
       let reason = '';
       if (resolved.via === 'exact' || resolved.via === 'alias') {
         if (!v.types.includes(resolved.specType!)) continue;

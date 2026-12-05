@@ -54,6 +54,13 @@ export default function App() {
   const [testMode, setTestMode] = useState(() => ls(LS_TEST_ON, false));
   const [testIcao, setTestIcao] = useState(() => ls<string>(LS_TEST_ICAO, 'EGGL'));
   const [apronFilter, setApronFilter] = useState('VNKOVO1');
+  const mockCs = useMemo(
+    () =>
+      new Set(
+        ls<Array<{ callsign: string }>>('standsfinder:mockpilots', []).map((m) => m.callsign),
+      ),
+    [],
+  );
 
   useEffect(() => localStorage.setItem(LS_NOTAM, JSON.stringify(notam)), [notam]);
   useEffect(() => localStorage.setItem(LS_ASSIGN, JSON.stringify(assignments)), [assignments]);
@@ -217,11 +224,23 @@ export default function App() {
               {notam.length === 0 && <span className="dim">нет закрытий</span>}
             </div>
             <p className="hint">метка закрывается во всех перронах, где она есть</p>
+            <p className="hint">
+              актуальные НОТАМы:{' '}
+              <a href={`https://notamet.com/notams/${AIRPORT_ICAO}`} target="_blank" rel="noreferrer">
+                notamet.com/{AIRPORT_ICAO} ↗
+              </a>{' '}
+              ·{' '}
+              <a href="https://notams.aim.faa.gov/notamSearch/nsapp.html#/" target="_blank" rel="noreferrer">
+                FAA FNS ↗
+              </a>
+            </p>
           </section>
 
           <section>
             <h2>Назначения</h2>
-            {Object.entries(assignments).length === 0 && <p className="dim">нет</p>}
+            {Object.keys(assignments).length === 0 && (occupancy?.occupied.size ?? 0) === 0 && (
+              <p className="dim">нет</p>
+            )}
             <ul className="assign-list">
               {Object.entries(assignments).map(([cs, a]) => (
                 <li key={cs}>
@@ -229,6 +248,16 @@ export default function App() {
                   <button className="mini" onClick={() => release(cs)}>освоб.</button>
                 </li>
               ))}
+              {[...(occupancy?.occupied.entries() ?? [])].map(([placeId, o]) => {
+                const cs = o.pilot.callsign;
+                if (assignments[cs]) return null; // ручное назначение отображается выше
+                return (
+                  <li key={'o-' + placeId} className="dim">
+                    <b>{cs}</b> → {o.designator}{' '}
+                    <span className="tag">{mockCs.has(cs) ? 'mock' : 'поток'}</span>
+                  </li>
+                );
+              })}
             </ul>
           </section>
 
@@ -361,10 +390,9 @@ export default function App() {
           </select>
           {selectedPilot && recs ? (
             <>
-              <p className="hint">
+              <p className="hint" style={{ margin: '12px 0 10px' }}>
                 доступные для <b>{selectedPilot.callsign}</b> (
                 {selectedPilot.flight_plan?.aircraft_short ?? '?'}) — «занять» назначает
-                {recs.debug ? ` · [debug: raw ${recs.debug.raw}, unique ${recs.debug.unique}]` : ''}
               </p>
               <table className="list">
                 <tbody>
@@ -382,7 +410,7 @@ export default function App() {
                         </td>
                         <td style={{ textAlign: 'right' }}>
                           {occ ? (
-                            <span className="occ-label">занят {occ.callsign}</span>
+                            <span className="occ-label">занят {occ.pilot.callsign}</span>
                           ) : (
                             <button
                               className="mini"
@@ -428,7 +456,7 @@ export default function App() {
                 if (p.closed) {
                   status = <span className="occ-label">закрыта ({p.closed_source ?? 'АИП'})</span>;
                 } else if (occ) {
-                  status = <span className="occ-label">занята {occ.callsign}</span>;
+                  status = <span className="occ-label">занята {occ.pilot.callsign}</span>;
                 } else if (assignedCs) {
                   status = <span className="warn">назначена {assignedCs}</span>;
                 }
