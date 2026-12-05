@@ -92,10 +92,7 @@ export function classifyOccupancy(
       continue;
     }
     if (bestPlace) {
-      const prev = occupied.get(bestPlace.id);
-      if (!prev || gs < Number(prev.pilot.groundspeed ?? 99)) {
-        occupied.set(bestPlace.id, { pilot: p, designator: bestPlace.des });
-      }
+      occupied.set(bestPlace.id, { pilot: p, designator: bestPlace.des });
     } else {
       unclassified.push(p);
     }
@@ -117,6 +114,7 @@ export interface OpsRules {
   operator_kind?: Record<string, string>;
   charter?: { remarks_keywords?: string[]; operators?: string[] };
   cargo?: { operators?: string[] };
+  regular_operators?: string[];
 }
 
 export function operatorPrefix(callsign: string): string {
@@ -143,6 +141,7 @@ export interface Recommendation {
   variant: Variant;
   distanceNm: number;
   reason: string;
+  apronPriority: number;
 }
 
 const KIND_RANK: Record<string, number> = { gate: 0, remote: 1, cargo: 2 };
@@ -212,6 +211,17 @@ export function recommendFor(
       const isCargoFlight = (ops.cargo?.operators ?? []).includes(opPrefix);
       if (isCargo && !isCargoFlight) continue;
       if (isCargoFlight && !isCargo) continue;
+      // приоритет перрона (владелец 05.12.2026): классы A/B и бизнес-авиация — Внуково-3
+      // первым делом; Внуково-1 — для регулярных перевозок
+      const isRegular = (ops.regular_operators ?? []).includes(opPrefix);
+      let apronPriority = 0; // 0 — без приоритета (после приоритетных)
+      if (resolved.code === 'A' || resolved.code === 'B') {
+        apronPriority = place.apron === 'VNKOVO3' ? -1 : 1;
+      } else if (isRegular) {
+        apronPriority = place.apron === 'VNKOVO1' ? -1 : 1;
+      } else {
+        apronPriority = place.apron === 'VNKOVO3' ? -1 : 1;
+      }
       let reason = '';
       if (resolved.via === 'exact' || resolved.via === 'alias') {
         if (!v.types.includes(resolved.specType!)) continue;
@@ -229,10 +239,12 @@ export function recommendFor(
         variant: v,
         distanceNm: d,
         reason,
+        apronPriority,
       });
     }
   }
   recs.sort((a, b) => {
+    if (a.apronPriority !== b.apronPriority) return a.apronPriority - b.apronPriority;
     const ka = KIND_RANK[a.place.kind ?? ''] ?? 3;
     const kb = KIND_RANK[b.place.kind ?? ''] ?? 3;
     if (ka !== kb) return ka - kb;

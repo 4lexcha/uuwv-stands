@@ -66,6 +66,7 @@ export interface AirportData {
     operator_kind?: Record<string, string>;
     charter?: { remarks_keywords?: string[]; operators?: string[] };
     cargo?: { operators?: string[] };
+    regular_operators?: string[];
   };
   notam_cache?: {
     updated?: string;

@@ -46,8 +46,6 @@ export default function App() {
   const specTypes = useMemo(() => collectSpecTypes(airport), [airport]);
 
   const [selected, setSelected] = useState<string | null>(null);
-  const [notam, setNotam] = useState<string[]>(() => ls<string[]>(LS_NOTAM, []));
-  const [notamInput, setNotamInput] = useState('');
   const [assignments, setAssignments] = useState<
     Record<string, { placeId: string; designator: string; ts: number }>
   >(() => ls(LS_ASSIGN, {}));
@@ -55,6 +53,7 @@ export default function App() {
   const [testMode, setTestMode] = useState(() => ls(LS_TEST_ON, false));
   const [testIcao, setTestIcao] = useState(() => ls<string>(LS_TEST_ICAO, 'EGGL'));
   const [apronFilter, setApronFilter] = useState('VNKOVO1');
+  const [noFilters, setNoFilters] = useState(false);
   const mockCs = useMemo(
     () =>
       new Set(
@@ -69,14 +68,13 @@ export default function App() {
   );
   useEffect(() => localStorage.setItem(LS_NOTAM_AUTO, JSON.stringify(autoNotam)), [autoNotam]);
 
-  useEffect(() => localStorage.setItem(LS_NOTAM, JSON.stringify(notam)), [notam]);
   useEffect(() => localStorage.setItem(LS_ASSIGN, JSON.stringify(assignments)), [assignments]);
   useEffect(() => localStorage.setItem(LS_TEST_ON, JSON.stringify(testMode)), [testMode]);
   useEffect(() => localStorage.setItem(LS_TEST_ICAO, JSON.stringify(testIcao)), [testIcao]);
 
   const notamSet = useMemo(
-    () => new Set([...notam, ...(autoNotam?.designators ?? [])]),
-    [notam, autoNotam],
+    () => new Set(autoNotam?.designators ?? []),
+    [autoNotam],
   );
   const autoNotamIds = useMemo(
     () => new Set(autoNotam?.designators.flatMap((d) => [`AUTO/${d}`, d]) ?? []),
@@ -134,6 +132,16 @@ export default function App() {
     [selectedPilot, airport, specTypes, occupancy, notamSet, assignments],
   );
 
+  // Вылеты: борта с departure нашего порта, стоящие (GS < 15) на валидных стоянках
+  const departures = useMemo(() => {
+    if (!occupancy) return [];
+    return [...occupancy.occupied.values()].filter(
+      (o) =>
+        o.pilot.flight_plan?.departure === AIRPORT_ICAO &&
+        Number(o.pilot.groundspeed ?? 99) < 15,
+    );
+  }, [occupancy]);
+
   // Панель «Стоянки»: места перрона со статусами (занятость/назначения/закрытия)
   const standsList = useMemo(() => {
     const places =
@@ -152,12 +160,6 @@ export default function App() {
   const recRows = recs
     ? recs.recs.filter((r) => apronFilter === 'ALL' || r.place.apron === apronFilter)
     : [];
-
-  const addNotam = () => {
-    const t = notamInput.trim().toUpperCase();
-    if (t && !notam.includes(t)) setNotam([...notam, t]);
-    setNotamInput('');
-  };
 
   const assign = (callsign: string, placeId: string, designator: string) => {
     setAssignments((prev) => ({
@@ -259,25 +261,26 @@ export default function App() {
                     <button onClick={() => setAutoNotam(null)}>сбросить локальное</button>
                   )}
                 </div>
-                <p className="hint">закрытия (STANDS ... CLSD) применяются ко всем перронам</p>
+                <div className="row">
+                  <button
+                    onClick={() => {
+                      const cls = parseNotamBrief(notamPaste);
+                      if (!cls.length) return;
+                      const designators = [...new Set(cls.flatMap((c) => c.designators))];
+                      const ids = cls.map((c) => c.id);
+                      setAutoNotam({ updated: new Date().toISOString(), designators, ids });
+                      setNotamPaste('');
+                      setNotamMode(false);
+                    }}
+                  >
+                    применить
+                  </button>
+                  {autoNotam && (
+                    <button onClick={() => setAutoNotam(null)}>сбросить локальное</button>
+                  )}
+                </div>
               </div>
             )}
-            <div className="row">
-              <input
-                value={notamInput}
-                placeholder="номер стоянки, напр. 32C"
-                onChange={(e) => setNotamInput(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && addNotam()}
-              />
-              <button onClick={addNotam}>+</button>
-            </div>
-            <div className="chips">
-              {notam.map((t) => (
-                <span key={t} className="chip" onClick={() => setNotam(notam.filter((x) => x !== t))}>
-                  {t} ×
-                </span>
-              ))}
-            </div>
           </section>
 
           <section>
@@ -302,6 +305,21 @@ export default function App() {
                   </li>
                 );
               })}
+            </ul>
+          </section>
+
+          <section>
+            <h2>Вылеты</h2>
+            {departures.length === 0 && <p className="dim">нет</p>}
+            <ul className="assign-list">
+              {departures.map((d) => (
+                <li key={d.pilot.callsign}>
+                  <b>{d.pilot.callsign}</b> → {d.designator}{' '}
+                  <span className="dim">
+                    ({d.pilot.flight_plan?.aircraft_short ?? '?'}, {Math.round(Number(d.pilot.groundspeed))} kt)
+                  </span>
+                </li>
+              ))}
             </ul>
           </section>
 
@@ -346,6 +364,16 @@ export default function App() {
               {arrivals.map(({ pilot, dist }) => {
                 const res = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
                 const a = assignments[pilot.callsign];
+                const tag =
+                  res.via === 'code'
+                    ? `класс ${res.code}`
+                    : res.via === 'alias'
+                      ? 'алиас'
+                      : res.via === 'manual'
+                        ? 'ручной'
+                        : res.via === 'rotor'
+                          ? 'верт.'
+                          : '';
                 return (
                   <tr
                     key={pilot.callsign}
@@ -355,7 +383,7 @@ export default function App() {
                     <td>{pilot.callsign}</td>
                     <td>
                       {pilot.flight_plan?.aircraft_short || '?'}
-                      {VIA_TAG[res.via] && <span className="tag">{VIA_TAG[res.via]}</span>}
+                      {tag && <span className="tag">{tag}</span>}
                     </td>
                     <td>{pilot.flight_plan?.departure || '—'}</td>
                     <td>{Number.isNaN(dist) ? '—' : dist.toFixed(1)}</td>
@@ -383,6 +411,16 @@ export default function App() {
                   тип {selectedPilot.flight_plan?.aircraft || '?'}{' '}
                   {selectedPilot.flight_plan?.aircraft_short &&
                     `(ICAO ${selectedPilot.flight_plan.aircraft_short})`}
+                </div>
+                <div className="dim">
+                  {recs.resolved.via === 'exact' &&
+                    `сопоставление: точное (${recs.resolved.specType})`}
+                  {recs.resolved.via === 'alias' &&
+                    `сопоставление: алиас ${recs.resolved.short} → ${recs.resolved.specType}`}
+                  {recs.resolved.via === 'code' &&
+                    `сопоставление: класс ${recs.resolved.code} по размаху (тип вне спеков)`}
+                  {recs.resolved.via === 'manual' && 'тип вне справочника — выбор стоянки вручную'}
+                  {recs.resolved.via === 'rotor' && 'вертолёт — рекомендаций нет'}
                 </div>
                 <div className="dim">
                   вылет {selectedPilot.flight_plan?.departure || '—'} · правила{' '}
@@ -421,7 +459,15 @@ export default function App() {
               </option>
             ))}
           </select>
-          {selectedPilot && recs ? (
+          <label>
+            <input
+              type="checkbox"
+              checked={noFilters}
+              onChange={(e) => setNoFilters(e.target.checked)}
+            />{' '}
+            Убрать фильтры
+          </label>
+          {selectedPilot && recs && !noFilters ? (
             <>
               <p className="hint" style={{ margin: '12px 0 10px' }}>
                 доступные для <b>{selectedPilot.callsign}</b> (
@@ -537,12 +583,3 @@ export default function App() {
     </div>
   );
 }
-
-const VIA_TAG: Record<string, string> = {
-  exact: '',
-  alias: 'алиас',
-  code: 'класс',
-  rotor: 'верт.',
-  manual: 'ручной',
-  unknown: '?',
-};
