@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import standsData from '../../data/stands-v2.json';
+import airportsArpData from '../../data/airports-arp.json';
 import type { AirportData, Pilot, StandsData } from './types';
 import { useVatsim } from './lib/vatsim';
 import {
@@ -12,24 +13,13 @@ import {
 import { distNm } from './lib/geo';
 
 const DATA = standsData as unknown as StandsData;
+// КТА (ARP) любого порта мира — справочник OurAirports (public domain), data/airports-arp.json
+const AIRPORTS_ARP = (airportsArpData as unknown as { airports: Record<string, [number, number]> }).airports;
 const AIRPORT_ICAO = 'UUWW'; // v1 — один порт, контракт под список (ТЗ §5)
 const LS_NOTAM = `standsfinder:notam:${AIRPORT_ICAO}`;
 const LS_ASSIGN = `standsfinder:assign:${AIRPORT_ICAO}`;
 const LS_TEST_ON = `standsfinder:test:on:${AIRPORT_ICAO}`;
 const LS_TEST_ICAO = `standsfinder:test:icao:${AIRPORT_ICAO}`;
-
-// Тест-режим: прибытия чужого порта обрабатываются как прибытия в Внуково
-// (решение владельца 05.12.2026, для оживлённого теста на живом потоке).
-const TEST_ARP: Record<string, [number, number]> = {
-  EGGL: [53.8659, -1.6606], // Лидс/Брэдфорд
-  EGLL: [51.47, -0.4543], // Хитроу
-  EDDF: [50.0379, 8.5622], // Франкфурт
-  EDDM: [48.3538, 11.7861], // Мюнхен
-  LFPG: [49.0097, 2.5479], // Шарль-де-Голль
-  EHAM: [52.3105, 4.7683], // Амстердам
-  LOWW: [48.1103, 16.5697], // Вена
-  LTFM: [40.9769, 28.8146], // Стамбул
-};
 
 const APRON_SHORT: Record<string, string> = {
   VNKOVO1: 'Внуково-1 (Main)',
@@ -83,10 +73,9 @@ export default function App() {
   );
 
   const arrivalIcao = testMode ? testIcao.trim().toUpperCase() : AIRPORT_ICAO;
-  // КТА тест-порта: если порта нет в ARP-карте — радиус-фильтр отключается (ТЗ-фолбэк)
-  const testArp = testMode ? TEST_ARP[arrivalIcao] : undefined;
+  // КТА тест-порта — из справочника OurAirports (любой ICAO мира); нет в справочнике — без радиуса
   const radiusCenter: [number, number] | null = testMode
-    ? testArp ?? null
+    ? AIRPORTS_ARP[arrivalIcao] ?? null
     : arp;
 
   const arrivals = useMemo(() => {
@@ -141,6 +130,11 @@ export default function App() {
     });
   }, [airport, apronFilter]);
 
+  // Доступные стоянки для выбранного борта (правый список — рабочая область назначения)
+  const recRows = recs
+    ? recs.recs.filter((r) => apronFilter === 'ALL' || r.place.apron === apronFilter)
+    : [];
+
   const addNotam = () => {
     const t = notamInput.trim().toUpperCase();
     if (t && !notam.includes(t)) setNotam([...notam, t]);
@@ -187,7 +181,7 @@ export default function App() {
               maxLength={4}
               value={testIcao}
               onChange={(e) => setTestIcao(e.target.value.toUpperCase())}
-              title="ICAO тест-порта: EGGL Лидс · EGLL Хитроу · EDDF Франкфурт · EDDM Мюнхен · LFPG Шарль-де-Голль · EHAM Амстердам · LOWW Вена · LTFM Стамбул. Порты вне карты — без радиус-фильтра."
+              title="ICAO любого порта: прибытия фильтруются в радиусе 15 NM от его КТА (справочник OurAirports, 19 тыс. портов). Неизвестный КТА — без радиус-фильтра."
             />
           )}
           <span className="dim">UTC {utc}</span>
@@ -350,31 +344,42 @@ export default function App() {
                   <div className="warn">вертолёт — автоматических рекомендаций нет</div>
                 )}
               </div>
-              <h3>Рекомендованные стоянки</h3>
+            </>
+          )}
+
+        </section>
+
+        <section className="col right">
+          <h2>Стоянки</h2>
+          <select value={apronFilter} onChange={(e) => setApronFilter(e.target.value)}>
+            <option value="ALL">все перроны</option>
+            {airport.aprons.map((a) => (
+              <option key={a.id} value={a.id}>
+                {APRON_SHORT[a.id] ?? a.name}
+              </option>
+            ))}
+          </select>
+          {selectedPilot && recs ? (
+            <>
+              <p className="hint">
+                доступные для <b>{selectedPilot.callsign}</b> (
+                {selectedPilot.flight_plan?.aircraft_short ?? '?'}) — «занять» назначает
+              </p>
               <table className="list">
                 <tbody>
-                  {recs.recs.map((r) => {
+                  {recRows.map((r) => {
                     const occ = occupancy?.occupied.get(r.place.id);
                     return (
                       <tr key={r.place.id + r.variant.designator} className={occ ? 'occ' : ''}>
-                        <td>
-                          <b>{r.place.id}</b>
-                          <div className="dim">
-                            {r.place.apron_name}
-                            {r.place.terminal ? ` · ${r.place.terminal}` : ''}
-                            {r.place.apron_number ? ` · ${r.place.apron_number}` : ''}
-                          </div>
-                        </td>
-                        <td>{r.place.kind ?? '—'}</td>
                         <td>
                           <b>{r.variant.designator}</b>
                           {r.variant.scope === 'dom' && <span className="tag">местн.</span>}
                           {r.variant.scope === 'intl' && <span className="tag">межд.</span>}
                           {r.variant.temporary && <span className="tag">врем.</span>}
                           {r.variant.seasonal && <span className="tag">сезон.</span>}
-                          {r.reason && <div className="dim">{r.reason}</div>}
+                          <div className="dim">{r.place.id}</div>
                         </td>
-                        <td>{r.distanceNm.toFixed(1)}</td>
+                        <td>{r.place.kind ?? '—'}</td>
                         <td>
                           {occ ? (
                             <span className="occ-label">занят {occ.callsign}</span>
@@ -392,29 +397,18 @@ export default function App() {
                       </tr>
                     );
                   })}
-                  {recs.recs.length === 0 && (
+                  {recRows.length === 0 && (
                     <tr>
-                      <td colSpan={5} className="dim">
-                        нет кандидатов по типу/доступу — проверь фильтры
+                      <td colSpan={3} className="dim">
+                        нет доступных — заняты/закрыты или тип не совпадает
                       </td>
                     </tr>
                   )}
                 </tbody>
               </table>
             </>
-          )}
-        </section>
-
-        <section className="col right">
-          <h2>Стоянки</h2>
-          <select value={apronFilter} onChange={(e) => setApronFilter(e.target.value)}>
-            <option value="ALL">все перроны</option>
-            {airport.aprons.map((a) => (
-              <option key={a.id} value={a.id}>
-                {APRON_SHORT[a.id] ?? a.name}
-              </option>
-            ))}
-          </select>
+          ) : (
+            <>
           <table className="list">
             <thead>
               <tr>
@@ -461,6 +455,8 @@ export default function App() {
               })}
             </tbody>
           </table>
+            </>
+          )}
         </section>
       </main>
 
