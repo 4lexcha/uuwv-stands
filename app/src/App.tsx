@@ -1,0 +1,345 @@
+import { useEffect, useMemo, useState } from 'react';
+import standsData from '../../data/stands-v2.json';
+import type { AirportData, Pilot, StandsData } from './types';
+import { useVatsim } from './lib/vatsim';
+import {
+  classifyOccupancy,
+  collectSpecTypes,
+  recommendFor,
+  resolveAircraft,
+} from './lib/logic';
+import { distNm } from './lib/geo';
+
+const DATA = standsData as unknown as StandsData;
+const AIRPORT_ICAO = 'UUWW'; // v1 — один порт, контракт под список (ТЗ §5)
+const LS_NOTAM = `standsfinder:notam:${AIRPORT_ICAO}`;
+const LS_ASSIGN = `standsfinder:assign:${AIRPORT_ICAO}`;
+
+const VIA_TAG: Record<string, string> = {
+  exact: '',
+  alias: 'алиас',
+  code: 'класс',
+  rotor: 'верт.',
+  manual: 'ручной',
+  unknown: '?',
+};
+
+function ls<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export default function App() {
+  const { data, error, fetchedAt, paused, setPaused, loading, refresh } = useVatsim(20000);
+  const airport: AirportData = DATA.airports[AIRPORT_ICAO];
+  const specTypes = useMemo(() => collectSpecTypes(airport), [airport]);
+
+  const [selected, setSelected] = useState<string | null>(null);
+  const [notam, setNotam] = useState<string[]>(() => ls<string[]>(LS_NOTAM, []));
+  const [notamInput, setNotamInput] = useState('');
+  const [assignments, setAssignments] = useState<
+    Record<string, { placeId: string; designator: string; ts: number }>
+  >(() => ls(LS_ASSIGN, {}));
+  const [gsThreshold, setGsThreshold] = useState(3);
+  const [radiusOnly, setRadiusOnly] = useState(true);
+
+  useEffect(() => localStorage.setItem(LS_NOTAM, JSON.stringify(notam)), [notam]);
+  useEffect(() => localStorage.setItem(LS_ASSIGN, JSON.stringify(assignments)), [assignments]);
+
+  const notamSet = useMemo(() => new Set(notam), [notam]);
+  const arp = airport.arp ?? [0, 0];
+  const radiusNm = airport.arrival_radius_nm ?? 15;
+
+  const occupancy = useMemo(
+    () =>
+      data
+        ? classifyOccupancy(data.pilots, airport, arp, radiusNm, gsThreshold)
+        : null,
+    [data, airport, arp, radiusNm, gsThreshold],
+  );
+
+  const arrivals = useMemo(() => {
+    if (!data) return [];
+    return data.pilots
+      .filter((p) => p.flight_plan?.arrival === AIRPORT_ICAO)
+      .map((p) => ({
+        pilot: p,
+        dist: distNm(arp[0], arp[1], p.latitude, p.longitude),
+      }))
+      .filter((x) => (radiusOnly ? x.dist <= radiusNm : true))
+      .sort((a, b) => a.dist - b.dist);
+  }, [data, arp, radiusNm, radiusOnly]);
+
+  const selectedPilot: Pilot | null =
+    (data && arrivals.find((a) => a.pilot.callsign === selected)?.pilot) ||
+    (data && selected ? data.pilots.find((p) => p.callsign === selected) ?? null : null);
+
+  const recs = useMemo(
+    () =>
+      selectedPilot && occupancy
+        ? recommendFor(selectedPilot, airport, specTypes, occupancy.occupied, notamSet)
+        : null,
+    [selectedPilot, airport, specTypes, occupancy, notamSet],
+  );
+
+  const addNotam = () => {
+    const t = notamInput.trim().toUpperCase();
+    if (t && !notam.includes(t)) setNotam([...notam, t]);
+    setNotamInput('');
+  };
+
+  const assign = (callsign: string, placeId: string, designator: string) => {
+    setAssignments((prev) => ({
+      ...prev,
+      [callsign]: { placeId, designator, ts: Date.now() },
+    }));
+  };
+
+  const release = (callsign: string) => {
+    setAssignments((prev) => {
+      const next = { ...prev };
+      delete next[callsign];
+      return next;
+    });
+  };
+
+  const dataAge = fetchedAt ? Math.round((Date.now() - fetchedAt) / 1000) : null;
+  const utc = new Date().toISOString().slice(11, 19);
+
+  return (
+    <div className="app">
+      <header className="header">
+        <h1>Stands Finder <span className="dim">UUWV</span></h1>
+        <select value={AIRPORT_ICAO} disabled title="v1 — UUWW; добавление порта = файл данных">
+          <option>{AIRPORT_ICAO} — {airport.name}</option>
+        </select>
+        <div className="header-right">
+          <span className="dim">UTC {utc}</span>
+          <span className={dataAge != null && dataAge > 40 ? 'warn' : 'dim'}>
+            данные: {dataAge != null ? `${dataAge} с назад` : '—'}
+          </span>
+          <button onClick={refresh} disabled={loading}>{loading ? '…' : '↻'}</button>
+          <button onClick={() => setPaused(!paused)}>{paused ? '▶' : '⏸'}</button>
+        </div>
+      </header>
+
+      {error && <div className="error">Ошибка загрузки потока: {error}</div>}
+
+      <main className="main">
+        <aside className="col left">
+          <section>
+            <h2>НОТАМ-закрытия</h2>
+            <div className="row">
+              <input
+                value={notamInput}
+                placeholder="номер стоянки, напр. 32C"
+                onChange={(e) => setNotamInput(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && addNotam()}
+              />
+              <button onClick={addNotam}>+</button>
+            </div>
+            <div className="chips">
+              {notam.map((t) => (
+                <span key={t} className="chip" onClick={() => setNotam(notam.filter((x) => x !== t))}>
+                  {t} ×
+                </span>
+              ))}
+              {notam.length === 0 && <span className="dim">нет закрытий</span>}
+            </div>
+            <p className="hint">метка закрывается во всех перронах, где она есть</p>
+          </section>
+
+          <section>
+            <h2>Назначения</h2>
+            {Object.entries(assignments).length === 0 && <p className="dim">нет</p>}
+            <ul className="assign-list">
+              {Object.entries(assignments).map(([cs, a]) => (
+                <li key={cs}>
+                  <b>{cs}</b> → {a.designator} <span className="dim">({a.placeId})</span>
+                  <button className="mini" onClick={() => release(cs)}>освоб.</button>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
+            <h2>Параметры</h2>
+            <label>
+              порог «стоит», kt:{' '}
+              <input
+                type="number"
+                min={1}
+                max={10}
+                value={gsThreshold}
+                onChange={(e) => setGsThreshold(Number(e.target.value) || 3)}
+                className="num"
+              />
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={radiusOnly}
+                onChange={(e) => setRadiusOnly(e.target.checked)}
+              />{' '}
+              только ≤ {radiusNm} NM от КТА
+            </label>
+            {occupancy && (
+              <p className="hint">
+                стоят: {occupancy.occupied.size} на местах · {occupancy.atStartup.length} на
+                точках запуска · {occupancy.unclassified.length} вне разметки
+              </p>
+            )}
+          </section>
+        </aside>
+
+        <section className="col center">
+          <h2>
+            Прибывания ({arrivals.length}
+            {radiusOnly ? `, ≤${radiusNm} NM` : ''})
+          </h2>
+          <table className="list">
+            <thead>
+              <tr>
+                <th>позывной</th>
+                <th>тип</th>
+                <th>вылет</th>
+                <th>дист.</th>
+                <th>GS</th>
+                <th>назн.</th>
+              </tr>
+            </thead>
+            <tbody>
+              {arrivals.map(({ pilot, dist }) => {
+                const res = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
+                const a = assignments[pilot.callsign];
+                return (
+                  <tr
+                    key={pilot.callsign}
+                    className={selected === pilot.callsign ? 'selected' : ''}
+                    onClick={() => setSelected(pilot.callsign)}
+                  >
+                    <td>{pilot.callsign}</td>
+                    <td>
+                      {pilot.flight_plan?.aircraft_short || '?'}
+                      {VIA_TAG[res.via] && <span className="tag">{VIA_TAG[res.via]}</span>}
+                    </td>
+                    <td>{pilot.flight_plan?.departure || '—'}</td>
+                    <td>{dist.toFixed(1)}</td>
+                    <td>{Math.round(Number(pilot.groundspeed))}</td>
+                    <td>{a ? a.designator : ''}</td>
+                  </tr>
+                );
+              })}
+              {arrivals.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="dim">
+                    нет прибывающих бортов
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </section>
+
+        <section className="col right">
+          <h2>Борт</h2>
+          {!selectedPilot && <p className="dim">выбери борт из списка</p>}
+          {selectedPilot && recs && (
+            <>
+              <div className="card">
+                <div className="callsign">{selectedPilot.callsign}</div>
+                <div>
+                  тип {selectedPilot.flight_plan?.aircraft || '?'}{' '}
+                  {selectedPilot.flight_plan?.aircraft_short &&
+                    `(ICAO ${selectedPilot.flight_plan.aircraft_short})`}
+                </div>
+                <div className="dim">
+                  вылет {selectedPilot.flight_plan?.departure || '—'} · ППП/
+                  ППП {selectedPilot.flight_plan?.flight_rules || '?'} · GS{' '}
+                  {Math.round(Number(selectedPilot.groundspeed))} kt · ALT{' '}
+                  {selectedPilot.altitude} ft
+                </div>
+                <div className="dim">
+                  RSD-борт: {selectedPilot.callsign.startsWith('RSD') ? 'да' : 'нет'}
+                </div>
+                {recs.resolved.via === 'manual' && (
+                  <div className="warn">
+                    тип вне справочника — выбери стоянку вручную из перрона
+                  </div>
+                )}
+                {recs.resolved.via === 'rotor' && (
+                  <div className="warn">вертолёт — автоматических рекомендаций нет</div>
+                )}
+              </div>
+              <h3>Рекомендованные стоянки</h3>
+              <table className="list">
+                <tbody>
+                  {recs.recs.map((r) => {
+                    const occ = occupancy?.occupied.get(r.place.id);
+                    const assignedHere = selectedPilot.callsign && assignments[selectedPilot.callsign]?.placeId === r.place.id;
+                    return (
+                      <tr key={r.place.id + r.variant.designator} className={occ ? 'occ' : ''}>
+                        <td>
+                          <b>{r.place.id}</b>
+                          <div className="dim">
+                            {r.place.apron_name}
+                            {r.place.terminal ? ` · ${r.place.terminal}` : ''}
+                            {r.place.apron_number ? ` · ${r.place.apron_number}` : ''}
+                          </div>
+                        </td>
+                        <td>{r.place.kind ?? '—'}</td>
+                        <td>
+                          <b>{r.variant.designator}</b>
+                          {r.variant.temporary && <span className="tag">врем.</span>}
+                          {r.variant.seasonal && <span className="tag">сезон.</span>}
+                          {r.reason && <div className="dim">{r.reason}</div>}
+                        </td>
+                        <td>{r.distanceNm.toFixed(1)}</td>
+                        <td>
+                          {occ ? (
+                            <span className="occ-label">занят {occ.callsign}</span>
+                          ) : assignedHere ? (
+                            <span className="ok">назначен</span>
+                          ) : (
+                            <button
+                              className="mini"
+                              onClick={() =>
+                                assign(selectedPilot.callsign, r.place.id, r.variant.designator)
+                              }
+                            >
+                              занять
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                  {recs.recs.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="dim">
+                        нет кандидатов по типу/доступу — проверь фильтры
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </>
+          )}
+        </section>
+      </main>
+
+      <footer className="footer">
+        <span>
+          Данные: <a href="https://data.vatsim.net/" target="_blank" rel="noreferrer">VATSIM Data API v3</a>
+          {data?.general?.update_timestamp ? ` (обновлено ${data.general.update_timestamp.slice(11, 19)}Z)` : ''}
+          {' · '}датасет стоянок {DATA.meta.version} от {DATA.meta.generated}
+        </span>
+        <span>фан-проект для VATSIM · не для реальной навигации · <a href="https://github.com/4lexcha/uuwv-stands" target="_blank" rel="noreferrer">repo</a></span>
+      </footer>
+    </div>
+  );
+}

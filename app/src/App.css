@@ -1,0 +1,133 @@
+/* Stands Finder — тёмная тема позиций EuroScope */
+:root {
+  --bg: #1c1e19;
+  --panel: #23261f;
+  --panel2: #2a2d25;
+  --border: #3a3d33;
+  --text: #cfd3c4;
+  --dim: #8a8e7e;
+  --accent: #d9a441;
+  --ok: #7ba05b;
+  --warn: #c96f4a;
+  --occ: #8a4a42;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Bahnschrift, 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.app { display: flex; flex-direction: column; min-height: 100vh; }
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+.header h1 { font-size: 16px; margin: 0; letter-spacing: 0.5px; }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+select, input, button {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 3px 8px;
+  font: inherit;
+}
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.mini { padding: 1px 6px; font-size: 11px; }
+
+.main {
+  display: grid;
+  grid-template-columns: 230px 1fr 400px;
+  gap: 10px;
+  padding: 10px;
+  flex: 1;
+  align-items: start;
+}
+
+.col {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 10px;
+}
+.col h2 { font-size: 12px; margin: 0 0 8px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+.col h3 { font-size: 11px; color: var(--dim); margin: 14px 0 6px; }
+.col section + section { margin-top: 16px; }
+
+.row { display: flex; gap: 6px; }
+.row input { flex: 1; min-width: 0; }
+.num { width: 44px; }
+.col label { display: block; margin: 6px 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.chip {
+  background: var(--occ);
+  border-radius: 3px;
+  padding: 2px 7px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.hint { color: var(--dim); font-size: 11px; margin: 6px 0 0; }
+.dim { color: var(--dim); }
+.warn { color: var(--warn); font-size: 12px; margin-top: 4px; }
+.ok { color: var(--ok); }
+.error {
+  margin: 0;
+  padding: 6px 14px;
+  background: var(--occ);
+  color: #f0d9d4;
+}
+
+table.list { width: 100%; border-collapse: collapse; }
+.list th {
+  text-align: left;
+  font-size: 11px;
+  color: var(--dim);
+  font-weight: normal;
+  border-bottom: 1px solid var(--border);
+  padding: 3px 6px;
+}
+.list td { padding: 4px 6px; border-bottom: 1px solid var(--border); cursor: pointer; vertical-align: top; }
+.list tbody tr:hover { background: var(--panel2); }
+.list tr.selected { background: #33362c; }
+.list tr.occ td { color: var(--dim); }
+
+.card { background: var(--panel2); border: 1px solid var(--border); border-radius: 4px; padding: 8px 10px; }
+.card .callsign { font-size: 18px; font-weight: bold; letter-spacing: 1px; }
+
+.tag {
+  margin-left: 5px;
+  font-size: 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0 4px;
+  color: var(--dim);
+}
+.occ-label { color: var(--occ); }
+.assign-list { list-style: none; margin: 0; padding: 0; }
+.assign-list li { padding: 3px 0; display: flex; gap: 6px; align-items: center; }
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--dim);
+  font-size: 11px;
+}
+.footer a { color: var(--dim); }

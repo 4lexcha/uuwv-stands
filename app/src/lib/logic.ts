@@ -1,0 +1,197 @@
+// Логика рекомендаций — ТЗ §6: прибытия, матчинг типов, занятость, кандидаты.
+import type {
+  AirportData,
+  Pilot,
+  Place,
+  TypeReference,
+  Variant,
+} from '../types';
+import { distM, distNm, standRadiusM, STARTUP_RADIUS_M } from './geo';
+import typeRef from '../../../data/type-reference.json';
+
+const tr = typeRef as unknown as TypeReference;
+const CODE_ORDER = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+export interface ResolvedType {
+  short: string;
+  // тип из списков стоянок, если совпал точно/через алиас
+  specType: string | null;
+  via: 'exact' | 'alias' | 'code' | 'rotor' | 'manual' | 'unknown';
+  code: string | null;
+}
+
+// Слой 1: точное; 2: алиас; 3: код ИКАО по размаху; 4: rotor/manual (ручной выбор).
+export function resolveAircraft(short: string | undefined, specTypes: Set<string>): ResolvedType {
+  if (!short) return { short: '', specType: null, via: 'unknown', code: null };
+  if (specTypes.has(short)) return { short, specType: short, via: 'exact', code: tr.wing_code[short] ?? null };
+  const alias = tr.aliases[short];
+  if (alias && specTypes.has(alias)) {
+    return { short, specType: alias, via: 'alias', code: tr.wing_code[alias] ?? tr.wing_code[short] ?? null };
+  }
+  if (tr.rotorcraft.includes(short)) return { short, specType: null, via: 'rotor', code: null };
+  const code = tr.wing_code[short] ?? null;
+  if (code) return { short, specType: null, via: 'code', code };
+  return { short, specType: null, via: 'manual', code: null };
+}
+
+export function variantMaxCode(v: Variant): string | null {
+  let best: string | null = null;
+  for (const t of v.types) {
+    const c = tr.wing_code[t];
+    if (c && (best === null || CODE_ORDER.indexOf(c) > CODE_ORDER.indexOf(best))) best = c;
+  }
+  return best;
+}
+
+function codeAccepts(variantMax: string | null, pilotCode: string): boolean {
+  if (!variantMax) return false;
+  return CODE_ORDER.indexOf(variantMax) >= CODE_ORDER.indexOf(pilotCode);
+}
+
+// --- занятость ---
+
+export interface Occupancy {
+  occupied: Map<string, Pilot>; // placeId -> борт
+  atStartup: Pilot[];
+  unclassified: Pilot[];
+}
+
+// Стоящий борт (GS <= порога) занимает ближайшую стоянку, ЕСЛИ он не на точке
+// запуска (выталкивание: на стартовой точке стоянка уже свободна — ТЗ §6.3).
+export function classifyOccupancy(
+  pilots: Pilot[],
+  airport: AirportData,
+  arp: [number, number],
+  radiusNm: number,
+  gsThreshold: number,
+): Occupancy {
+  const occupied = new Map<string, Pilot>();
+  const atStartup: Pilot[] = [];
+  const unclassified: Pilot[] = [];
+  for (const p of pilots) {
+    const gs = Number(p.groundspeed ?? 99);
+    if (gs > gsThreshold) continue;
+    if (distNm(arp[0], arp[1], p.latitude, p.longitude) > radiusNm) continue;
+    let bestPlace: { id: string; d: number } | null = null;
+    for (const place of airport.places) {
+      if (place.lat == null || place.lon == null || place.closed) continue;
+      const d = distM(arp[0] * 0 + p.latitude, p.longitude, place.lat, place.lon);
+      if (d <= standRadiusM(place.kind) && (!bestPlace || d < bestPlace.d)) {
+        bestPlace = { id: place.id, d };
+      }
+    }
+    let startupD = Infinity;
+    for (const s of airport.startups) {
+      const d = distM(p.latitude, p.longitude, s.lat, s.lon);
+      if (d <= STARTUP_RADIUS_M && d < startupD) startupD = d;
+    }
+    if (startupD <= STARTUP_RADIUS_M && (!bestPlace || startupD <= bestPlace.d)) {
+      atStartup.push(p);
+      continue;
+    }
+    if (bestPlace) {
+      const prev = occupied.get(bestPlace.id);
+      if (!prev || gs < Number(prev.groundspeed ?? 99)) occupied.set(bestPlace.id, p);
+    } else {
+      unclassified.push(p);
+    }
+  }
+  return { occupied, atStartup, unclassified };
+}
+
+// --- НОТАМ (ручные закрытия, метки применяются ко всем перронам) ---
+
+export function notamCloses(variant: Variant, place: Place, tokens: Set<string>): boolean {
+  if (tokens.has(place.label) || tokens.has(place.id)) return true;
+  return tokens.has(variant.designator);
+}
+
+// --- рекомендации ---
+
+export interface Recommendation {
+  place: Place;
+  variant: Variant;
+  distanceNm: number;
+  reason: string;
+}
+
+const KIND_RANK: Record<string, number> = { gate: 0, remote: 1, cargo: 2 };
+
+function seasonOpen(seasonal: string | undefined): boolean {
+  if (!seasonal) return true;
+  // формат: "только 15 APR - 15 OCT"
+  const m = seasonal.match(/(\d{1,2})\s*([A-Z]{3})\s*-\s*(\d{1,2})\s*([A-Z]{3})/i);
+  if (!m) return true;
+  const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  const from = months.indexOf(m[2].toUpperCase());
+  const to = months.indexOf(m[4].toUpperCase());
+  if (from < 0 || to < 0) return true;
+  const now = new Date().getUTCMonth();
+  return from <= now && now <= to;
+}
+
+export function recommendFor(
+  pilot: Pilot,
+  airport: AirportData,
+  specTypes: Set<string>,
+  occupied: Map<string, Pilot>,
+  notamTokens: Set<string>,
+): { recs: Recommendation[]; resolved: ResolvedType } {
+  const resolved = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
+  const isRsd = pilot.callsign.startsWith('RSD');
+  const recs: Recommendation[] = [];
+  for (const place of airport.places) {
+    if (place.closed) continue;
+    if (place.access === 'RSD' && !isRsd) continue;
+    if (place.lat == null || place.lon == null) continue;
+    const d = distNm(pilot.latitude, pilot.longitude, place.lat, place.lon);
+    for (const v of place.variants) {
+      if (v.closed || v.closed_notam) continue;
+      if (notamCloses(v, place, notamTokens)) continue;
+      if (!seasonOpen(v.seasonal)) continue;
+      let reason = '';
+      if (resolved.via === 'exact' || resolved.via === 'alias') {
+        if (!v.types.includes(resolved.specType!)) continue;
+        reason = resolved.via === 'alias' ? `алиас ${resolved.short} → ${resolved.specType}` : '';
+      } else if (resolved.via === 'code') {
+        const vmax = variantMaxCode(v);
+        if (!codeAccepts(vmax, resolved.code!)) continue;
+        reason = `по классу ${resolved.code} (тип вне спеков)`;
+      } else {
+        continue; // rotor/manual — ручной выбор
+      }
+      recs.push({
+        place,
+        variant: v,
+        distanceNm: d,
+        reason,
+      });
+    }
+  }
+  recs.sort((a, b) => {
+    const ka = KIND_RANK[a.place.kind ?? ''] ?? 3;
+    const kb = KIND_RANK[b.place.kind ?? ''] ?? 3;
+    if (ka !== kb) return ka - kb;
+    return a.distanceNm - b.distanceNm;
+  });
+  // дедупликация по месту: лучший вариант (первый после сортировки)
+  const seen = new Set<string>();
+  const unique = recs.filter((r) => {
+    if (seen.has(r.place.id)) return false;
+    seen.add(r.place.id);
+    return true;
+  });
+  return { recs: unique.slice(0, 12), resolved };
+}
+
+// --- спец-справочник всех типов мест (для слоя точного совпадения) ---
+
+export function collectSpecTypes(airport: AirportData): Set<string> {
+  const s = new Set<string>();
+  for (const p of airport.places) {
+    for (const v of p.variants) {
+      for (const t of v.types) s.add(t);
+    }
+  }
+  return s;
+}
