@@ -110,8 +110,9 @@ def main() -> int:
         sec = a.get("v1_section")
         sections[aid] = load_v1_section(v1, icao, sec) if sec else ({}, {})
 
-    # --- ese-записи по перронам с геометрией ese (VNKOVO3, SLO) ---
+    # --- ese-записи по перронам с геометрией ese (VNKOVO2, VNKOVO3, SLO) ---
     ese_boxes = {
+        "VNKOVO2": [55.5930, 55.5960, 37.2820, 37.2930],
         "VNKOVO3": [55.5910, 55.5982, 37.2390, 37.2605],
         "SLO": [55.5995, 55.6030, 37.2620, 37.2660],
         "VNKOVO5": [55.5955, 55.5985, 37.2950, 37.3000],
@@ -179,26 +180,26 @@ def main() -> int:
         mk_place(place)
         stats["v1_places"] += 1
 
-    # --- 2. Внуково-2: геометрия из таблицы АИП, доступ RSD ---
-    for des, (lat, lon) in sorted(aip["v2_stands"].items()):
-        place = {
-            "id": f"VNKOVO2/{des}", "label": des, "apron": "VNKOVO2",
-            "apron_name": aprons["VNKOVO2"]["name"], "terminal": "GOV",
-            "access": "RSD", "geometry_source": "aip",
-            "lat": lat, "lon": lon,
-            "variants": [{"designator": des, "types": [], "aip_verified": True}],
-        }
-        mk_place(place)
-        stats["v2_places"] += 1
-    for des in aip.get("v2_known_no_geometry", []):
-        places.append({
-            "id": f"VNKOVO2/{des}", "label": des, "apron": "VNKOVO2",
-            "apron_name": aprons["VNKOVO2"]["name"], "terminal": "GOV",
-            "access": "RSD", "geometry_source": "none", "lat": None, "lon": None,
-            "variants": [{"designator": des, "types": [], "aip_verified": True,
-                          "no_geometry": True}],
-        })
-        stats["v2_no_geometry"] += 1
+    # --- 2. Ограничения АИП (WARNING) поверх правил v0.1 для Внуково-1 ---
+    restr = aip.get("vnukovo1_restrictions", {})
+    prohibited = set(restr.get("prohibited_parking", []))
+    seasonal = restr.get("seasonal", {})
+    temporary = restr.get("temporary", {})
+    for p in places:
+        if p["apron"] != "VNKOVO1":
+            continue
+        for v in p["variants"]:
+            if v["designator"] in prohibited and not v.get("closed"):
+                v["closed"] = True
+                v["closed_source"] = "AIP WARNING #22"
+            if v["designator"] in seasonal:
+                v["seasonal"] = seasonal[v["designator"]]
+            if v["designator"] in temporary:
+                v["temporary"] = True
+                v["temporary_note"] = temporary[v["designator"]]
+        if p["label"] in prohibited:
+            p["closed"] = True
+            p["closed_source"] = "AIP WARNING #22"
 
     # --- 3-5. Внуково-3, СЛО, Внуково-5: геометрия ese (+ АИП-переопределения) ---
     for (aid, label), recs in sorted(ese_grouped.items()):
@@ -216,8 +217,12 @@ def main() -> int:
                         "aip_verified": True, **attrs,
                     })
         if not variants:
-            variants.append({"designator": label, "types": [], "aip_verified": False})
-            stats["game_only"] += 1
+            # нет v1-правил: верификация по признаку перрона (Внуково-2 - АИП-перрон,
+            # верифицирован; СЛО - ждёт переноса в АИП)
+            verified = bool(a.get("verified"))
+            variants.append({"designator": label, "types": [], "aip_verified": verified})
+            if not verified:
+                stats["game_only"] += 1
         place = {
             "id": f"{aid}/{label}", "label": label, "apron": aid,
             "apron_name": a["name"],
@@ -275,7 +280,7 @@ def main() -> int:
 
     out = {
         "meta": {
-            "version": "2.1-draft3",
+            "version": "2.1-draft4",
             "generated": str(date.today()),
             "sources": {
                 "aip_rules": args.v1,
@@ -307,7 +312,7 @@ def main() -> int:
     total_verified = sum(1 for p in places
                          if p["geometry_source"] in ("aip",) or
                          any(v["aip_verified"] for v in p["variants"]))
-    print(f"# stands v2 {icao} (draft3): {len(places)} мест\n")
+    print(f"# stands v2 {icao} (draft4): {len(places)} мест\n")
     for aid in ("VNKOVO1", "VNKOVO2", "VNKOVO3", "SLO", "VNKOVO5"):
         n = sum(1 for p in places if p["apron"] == aid)
         print(f"  {aid}: {n} мест")

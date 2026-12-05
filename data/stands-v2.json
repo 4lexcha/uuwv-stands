@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.1-draft3",
+  "version": "2.1-draft4",
   "generated": "2026-12-05",
   "sources": {
    "aip_rules": "stands.json",
@@ -35,7 +35,7 @@
      ],
      "access": "RSD",
      "v1_section": null,
-     "note": "Стоянки 1, 1A, 2-10 (11 в надписи PCN отсутствует). Координаты есть для 2-10; 1 и 1A - без координат, в рекомендации не попадают. Посадка-высадка должностных лиц и делегаций."
+     "note": "Стоянки в метках Евроскопа 1-9 (нумерация АИП обратна: АИП 10-2). RSD сами определяют стоянку - спеки типов не нужны (решение владельца). 1/1A АИП в игре не существуют."
     },
     {
      "id": "VNKOVO3",
@@ -2455,7 +2455,8 @@
        ],
        "aip_verified": true,
        "coords_inherited": false,
-       "closed": true
+       "closed": true,
+       "seasonal": "только 15 APR - 15 OCT (WARNING #38)"
       }
      ],
      "kind": "remote"
@@ -3613,7 +3614,9 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "temporary": true,
+       "temporary_note": "temporary parking stand; типы: A318/A319/A320/B727/B737-семейство/RRJ-95/An-140/148/24/28/72/74/Il-114/Tu-134/Yak-40/Yak-42 и др. (длина <=39.47 м, размах <=35.80 м) - WARNING #12"
       }
      ],
      "kind": "remote"
@@ -3700,7 +3703,9 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "temporary": true,
+       "temporary_note": "temporary parking stand; те же ограничения - WARNING #12"
       }
      ],
      "kind": "remote"
@@ -3977,7 +3982,9 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "closed": true,
+       "closed_source": "AIP WARNING #22"
       },
       {
        "designator": "67A",
@@ -3989,7 +3996,9 @@
        "closed": true
       }
      ],
-     "kind": "remote"
+     "kind": "remote",
+     "closed": true,
+     "closed_source": "AIP WARNING #22"
     },
     {
      "id": "VNKOVO1/68",
@@ -4013,7 +4022,9 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "closed": true,
+       "closed_source": "AIP WARNING #22"
       },
       {
        "designator": "68A",
@@ -4025,7 +4036,9 @@
        "closed": true
       }
      ],
-     "kind": "remote"
+     "kind": "remote",
+     "closed": true,
+     "closed_source": "AIP WARNING #22"
     },
     {
      "id": "VNKOVO1/69",
@@ -4049,7 +4062,9 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "closed": true,
+       "closed_source": "AIP WARNING #22"
       },
       {
        "designator": "69A",
@@ -4061,7 +4076,9 @@
        "closed": true
       }
      ],
-     "kind": "remote"
+     "kind": "remote",
+     "closed": true,
+     "closed_source": "AIP WARNING #22"
     },
     {
      "id": "VNKOVO1/70",
@@ -4134,215 +4151,6 @@
       }
      ],
      "kind": "remote"
-    },
-    {
-     "id": "VNKOVO2/10",
-     "label": "10",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "aip",
-     "lat": 55.594864,
-     "lon": 37.292356,
-     "variants": [
-      {
-       "designator": "10",
-       "types": [],
-       "aip_verified": true
-      }
-     ],
-     "kind": null
-    },
-    {
-     "id": "VNKOVO2/2",
-     "label": "2",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "aip",
-     "lat": 55.593586,
-     "lon": 37.283325,
-     "variants": [
-      {
-       "designator": "2",
-       "types": [],
-       "aip_verified": true
-      }
-     ],
-     "kind": null
-    },
-    {
-     "id": "VNKOVO2/3",
-     "label": "3",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "aip",
-     "lat": 55.593814,
-     "lon": 37.284317,
-     "variants": [
-      {
-       "designator": "3",
-       "types": [],
-       "aip_verified": true
-      }
-     ],
-     "kind": null
-    },
-    {
-     "id": "VNKOVO2/4",
-     "label": "4",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "aip",
-     "lat": 55.594056,
-     "lon": 37.285167,
-     "variants": [
-      {
-       "designator": "4",
-       "types": [],
-       "aip_verified": true
-      }
-     ],
-     "kind": null
-    },
-    {
-     "id": "VNKOVO2/5",
-     "label": "5",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "aip",
-     "lat": 55.594219,
-     "lon": 37.286056,
-     "variants": [
-      {
-       "designator": "5",
-       "types": [],
-       "aip_verified": true
-      }
-     ],
-     "kind": null
-    },
-    {
-     "id": "VNKOVO2/6",
-     "label": "6",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "aip",
-     "lat": 55.594389,
-     "lon": 37.286808,
-     "variants": [
-      {
-       "designator": "6",
-       "types": [],
-       "aip_verified": true
-      }
-     ],
-     "kind": null
-    },
-    {
-     "id": "VNKOVO2/7",
-     "label": "7",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "aip",
-     "lat": 55.594556,
-     "lon": 37.287558,
-     "variants": [
-      {
-       "designator": "7",
-       "types": [],
-       "aip_verified": true
-      }
-     ],
-     "kind": null
-    },
-    {
-     "id": "VNKOVO2/8",
-     "label": "8",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "aip",
-     "lat": 55.594392,
-     "lon": 37.290256,
-     "variants": [
-      {
-       "designator": "8",
-       "types": [],
-       "aip_verified": true
-      }
-     ],
-     "kind": null
-    },
-    {
-     "id": "VNKOVO2/9",
-     "label": "9",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "aip",
-     "lat": 55.594633,
-     "lon": 37.291319,
-     "variants": [
-      {
-       "designator": "9",
-       "types": [],
-       "aip_verified": true
-      }
-     ],
-     "kind": null
-    },
-    {
-     "id": "VNKOVO2/1",
-     "label": "1",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "none",
-     "lat": null,
-     "lon": null,
-     "variants": [
-      {
-       "designator": "1",
-       "types": [],
-       "aip_verified": true,
-       "no_geometry": true
-      }
-     ]
-    },
-    {
-     "id": "VNKOVO2/1A",
-     "label": "1A",
-     "apron": "VNKOVO2",
-     "apron_name": "Внуково-2 (правительственный)",
-     "terminal": "GOV",
-     "access": "RSD",
-     "geometry_source": "none",
-     "lat": null,
-     "lon": null,
-     "variants": [
-      {
-       "designator": "1A",
-       "types": [],
-       "aip_verified": true,
-       "no_geometry": true
-      }
-     ]
     },
     {
      "id": "SLO/83",
@@ -4420,6 +4228,186 @@
        "designator": "86",
        "types": [],
        "aip_verified": false
+      }
+     ],
+     "kind": null
+    },
+    {
+     "id": "VNKOVO2/1",
+     "label": "1",
+     "apron": "VNKOVO2",
+     "apron_name": "Внуково-2 (правительственный)",
+     "terminal": "GOV",
+     "apron_number": null,
+     "access": "RSD",
+     "geometry_source": "ese",
+     "lat": 55.595101,
+     "lon": 37.292258,
+     "variants": [
+      {
+       "designator": "1",
+       "types": [],
+       "aip_verified": true
+      }
+     ],
+     "kind": null
+    },
+    {
+     "id": "VNKOVO2/2",
+     "label": "2",
+     "apron": "VNKOVO2",
+     "apron_name": "Внуково-2 (правительственный)",
+     "terminal": "GOV",
+     "apron_number": null,
+     "access": "RSD",
+     "geometry_source": "ese",
+     "lat": 55.59483,
+     "lon": 37.291213,
+     "variants": [
+      {
+       "designator": "2",
+       "types": [],
+       "aip_verified": true
+      }
+     ],
+     "kind": null
+    },
+    {
+     "id": "VNKOVO2/3",
+     "label": "3",
+     "apron": "VNKOVO2",
+     "apron_name": "Внуково-2 (правительственный)",
+     "terminal": "GOV",
+     "apron_number": null,
+     "access": "RSD",
+     "geometry_source": "ese",
+     "lat": 55.594599,
+     "lon": 37.290164,
+     "variants": [
+      {
+       "designator": "3",
+       "types": [],
+       "aip_verified": true
+      }
+     ],
+     "kind": null
+    },
+    {
+     "id": "VNKOVO2/4",
+     "label": "4",
+     "apron": "VNKOVO2",
+     "apron_name": "Внуково-2 (правительственный)",
+     "terminal": "GOV",
+     "apron_number": null,
+     "access": "RSD",
+     "geometry_source": "ese",
+     "lat": 55.594782,
+     "lon": 37.287446,
+     "variants": [
+      {
+       "designator": "4",
+       "types": [],
+       "aip_verified": true
+      }
+     ],
+     "kind": null
+    },
+    {
+     "id": "VNKOVO2/5",
+     "label": "5",
+     "apron": "VNKOVO2",
+     "apron_name": "Внуково-2 (правительственный)",
+     "terminal": "GOV",
+     "apron_number": null,
+     "access": "RSD",
+     "geometry_source": "ese",
+     "lat": 55.594614,
+     "lon": 37.286711,
+     "variants": [
+      {
+       "designator": "5",
+       "types": [],
+       "aip_verified": true
+      }
+     ],
+     "kind": null
+    },
+    {
+     "id": "VNKOVO2/6",
+     "label": "6",
+     "apron": "VNKOVO2",
+     "apron_name": "Внуково-2 (правительственный)",
+     "terminal": "GOV",
+     "apron_number": null,
+     "access": "RSD",
+     "geometry_source": "ese",
+     "lat": 55.594444,
+     "lon": 37.285952,
+     "variants": [
+      {
+       "designator": "6",
+       "types": [],
+       "aip_verified": true
+      }
+     ],
+     "kind": null
+    },
+    {
+     "id": "VNKOVO2/7",
+     "label": "7",
+     "apron": "VNKOVO2",
+     "apron_name": "Внуково-2 (правительственный)",
+     "terminal": "GOV",
+     "apron_number": null,
+     "access": "RSD",
+     "geometry_source": "ese",
+     "lat": 55.594216,
+     "lon": 37.284979,
+     "variants": [
+      {
+       "designator": "7",
+       "types": [],
+       "aip_verified": true
+      }
+     ],
+     "kind": null
+    },
+    {
+     "id": "VNKOVO2/8",
+     "label": "8",
+     "apron": "VNKOVO2",
+     "apron_name": "Внуково-2 (правительственный)",
+     "terminal": "GOV",
+     "apron_number": null,
+     "access": "RSD",
+     "geometry_source": "ese",
+     "lat": 55.593974,
+     "lon": 37.283923,
+     "variants": [
+      {
+       "designator": "8",
+       "types": [],
+       "aip_verified": true
+      }
+     ],
+     "kind": null
+    },
+    {
+     "id": "VNKOVO2/9",
+     "label": "9",
+     "apron": "VNKOVO2",
+     "apron_name": "Внуково-2 (правительственный)",
+     "terminal": "GOV",
+     "apron_number": null,
+     "access": "RSD",
+     "geometry_source": "ese",
+     "lat": 55.593762,
+     "lon": 37.283064,
+     "variants": [
+      {
+       "designator": "9",
+       "types": [],
+       "aip_verified": true
       }
      ],
      "kind": null
@@ -10287,69 +10275,6 @@
      "kind": "stand",
      "lat": 55.60566638888889,
      "lon": 37.277882222222225,
-     "cluster": 1
-    },
-    {
-     "label": "1",
-     "kind": "stand",
-     "lat": 55.59510138888889,
-     "lon": 37.29225833333333,
-     "cluster": 1
-    },
-    {
-     "label": "2",
-     "kind": "stand",
-     "lat": 55.59483,
-     "lon": 37.29121277777777,
-     "cluster": 1
-    },
-    {
-     "label": "3",
-     "kind": "stand",
-     "lat": 55.59459916666667,
-     "lon": 37.290163888888884,
-     "cluster": 1
-    },
-    {
-     "label": "4",
-     "kind": "stand",
-     "lat": 55.59478166666667,
-     "lon": 37.28744583333333,
-     "cluster": 1
-    },
-    {
-     "label": "5",
-     "kind": "stand",
-     "lat": 55.594613611111114,
-     "lon": 37.28671055555555,
-     "cluster": 1
-    },
-    {
-     "label": "6",
-     "kind": "stand",
-     "lat": 55.59444416666667,
-     "lon": 37.28595166666666,
-     "cluster": 1
-    },
-    {
-     "label": "7",
-     "kind": "stand",
-     "lat": 55.59421583333334,
-     "lon": 37.28497861111111,
-     "cluster": 1
-    },
-    {
-     "label": "8",
-     "kind": "stand",
-     "lat": 55.59397388888889,
-     "lon": 37.283923333333334,
-     "cluster": 1
-    },
-    {
-     "label": "9",
-     "kind": "stand",
-     "lat": 55.593762222222225,
-     "lon": 37.28306416666666,
      "cluster": 1
     }
    ]
