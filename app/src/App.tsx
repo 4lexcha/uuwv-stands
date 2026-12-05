@@ -15,14 +15,14 @@ import type { WakeCat } from './lib/logic';
 import { parseNotamBrief } from './lib/notam';
 import { distNm } from './lib/geo';
 
-// Иконки глобального типа (Light / Medium / Heavy / Jumbo)
+// Иконки глобального типа: иконка только для Light / Heavy / Jumbo;
+// Medium — обычный тип, без значка (решение владельца 05.12.2026)
 function TypeIcon({ cat }: { cat: WakeCat }) {
-  const title = { L: 'Light', M: 'Medium', H: 'Heavy', J: 'Jumbo' }[cat];
-  const paths: Record<WakeCat, JSX.Element> = {
+  if (cat === 'M') return <span className="dim">·</span>;
+  const title = { L: 'Light', M: '', H: 'Heavy', J: 'Jumbo' }[cat];
+  const paths: Partial<Record<WakeCat, JSX.Element>> = {
     // перо (Light)
     L: <path d="M13.5 2.5C9.5 2.5 4.5 6.5 3 12c-.3 1.2.6 2 1.8 1.7l2.7-.8-.9 2.6c-.4 1.1.7 1.9 1.7 1.4C11 15 14.5 9 13.5 2.5z M3.5 15.5 11 8l-7.5 5.5z" />,
-    // полумесяц (Medium)
-    M: <path d="M14.5 2.5c-.8 5.5-4.5 9.5-10.5 10.5 3.5 2.5 8.5 1 10.5-3 .9-1.9 1-5.3 0-7.5z M2.5 15.5c3-1 6-3.5 7.5-6.5-2.5 1.5-5 4-7.5 6.5z" />,
     // гиря KG (Heavy)
     H: (
       <>
