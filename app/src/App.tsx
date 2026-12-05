@@ -27,13 +27,12 @@ const TEST_ARP: Record<string, [number, number]> = {
   LFPG: [49.0097, 2.5479], // Шарль-де-Голль
 };
 
-const VIA_TAG: Record<string, string> = {
-  exact: '',
-  alias: 'алиас',
-  code: 'класс',
-  rotor: 'верт.',
-  manual: 'ручной',
-  unknown: '?',
+const APRON_SHORT: Record<string, string> = {
+  VNKOVO1: 'Внуково-1 (Main)',
+  VNKOVO3: 'Внуково-3',
+  VNKOVO2: 'Внуково-2',
+  SLO: 'СЛО Россия',
+  VNKOVO5: 'Внуково-5 (МЧС)',
 };
 
 function ls<T>(key: string, fallback: T): T {
@@ -60,12 +59,12 @@ export default function App() {
   const [radiusOnly, setRadiusOnly] = useState(true);
   const [testMode, setTestMode] = useState(() => ls(LS_TEST_ON, false));
   const [testIcao, setTestIcao] = useState(() => ls<string>(LS_TEST_ICAO, 'EGGL'));
-
-  useEffect(() => localStorage.setItem(LS_TEST_ON, JSON.stringify(testMode)), [testMode]);
-  useEffect(() => localStorage.setItem(LS_TEST_ICAO, JSON.stringify(testIcao)), [testIcao]);
+  const [apronFilter, setApronFilter] = useState('VNKOVO1');
 
   useEffect(() => localStorage.setItem(LS_NOTAM, JSON.stringify(notam)), [notam]);
   useEffect(() => localStorage.setItem(LS_ASSIGN, JSON.stringify(assignments)), [assignments]);
+  useEffect(() => localStorage.setItem(LS_TEST_ON, JSON.stringify(testMode)), [testMode]);
+  useEffect(() => localStorage.setItem(LS_TEST_ICAO, JSON.stringify(testIcao)), [testIcao]);
 
   const notamSet = useMemo(() => new Set(notam), [notam]);
   const arp = airport.arp ?? [0, 0];
@@ -113,6 +112,20 @@ export default function App() {
         : null,
     [selectedPilot, airport, specTypes, occupancy, notamSet, assignments],
   );
+
+  // Панель «Стоянки»: места перрона со статусами (занятость/назначения/закрытия)
+  const standsList = useMemo(() => {
+    const places =
+      apronFilter === 'ALL'
+        ? airport.places
+        : airport.places.filter((p) => p.apron === apronFilter);
+    return [...places].sort((a, b) => {
+      const na = parseInt(a.label, 10);
+      const nb = parseInt(b.label, 10);
+      if (Number.isNaN(na) || Number.isNaN(nb)) return a.label.localeCompare(b.label);
+      return na - nb;
+    });
+  }, [airport, apronFilter]);
 
   const addNotam = () => {
     const t = notamInput.trim().toUpperCase();
@@ -243,7 +256,7 @@ export default function App() {
 
         <section className="col center">
           <h2>
-            Прибывания {testMode ? `${arrivalIcao} → ${AIRPORT_ICAO} ` : ''}
+            Прибытия {testMode ? `${arrivalIcao} → ${AIRPORT_ICAO} ` : ''}
             ({arrivals.length}
             {radiusOnly ? `, ≤${radiusNm} NM` : ''})
           </h2>
@@ -289,14 +302,11 @@ export default function App() {
               )}
             </tbody>
           </table>
-        </section>
 
-        <section className="col right">
-          <h2>Борт</h2>
-          {!selectedPilot && <p className="dim">выбери борт из списка</p>}
+          {/* Карточка борта — динамическим окном под списком прибытий (владелец, 05.12.2026) */}
           {selectedPilot && recs && (
             <>
-              <div className="card">
+              <div className="card" style={{ marginTop: 12 }}>
                 <div className="callsign">{selectedPilot.callsign}</div>
                 <div>
                   тип {selectedPilot.flight_plan?.aircraft || '?'}{' '}
@@ -304,8 +314,8 @@ export default function App() {
                     `(ICAO ${selectedPilot.flight_plan.aircraft_short})`}
                 </div>
                 <div className="dim">
-                  вылет {selectedPilot.flight_plan?.departure || '—'} · ППП/
-                  ППП {selectedPilot.flight_plan?.flight_rules || '?'} · GS{' '}
+                  вылет {selectedPilot.flight_plan?.departure || '—'} · правила{' '}
+                  {selectedPilot.flight_plan?.flight_rules || '?'} (ППП/ВПП) · GS{' '}
                   {Math.round(Number(selectedPilot.groundspeed))} kt · ALT{' '}
                   {selectedPilot.altitude} ft
                 </div>
@@ -379,6 +389,64 @@ export default function App() {
             </>
           )}
         </section>
+
+        <section className="col right">
+          <h2>Стоянки</h2>
+          <select value={apronFilter} onChange={(e) => setApronFilter(e.target.value)}>
+            <option value="ALL">все перроны</option>
+            {airport.aprons.map((a) => (
+              <option key={a.id} value={a.id}>
+                {APRON_SHORT[a.id] ?? a.name}
+              </option>
+            ))}
+          </select>
+          <table className="list">
+            <thead>
+              <tr>
+                <th>ст.</th>
+                <th>вид</th>
+                <th>варианты</th>
+                <th>статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              {standsList.map((p) => {
+                const occ = occupancy?.occupied.get(p.id);
+                const assignedCs = Object.entries(assignments).find(
+                  ([, a]) => a.placeId === p.id,
+                )?.[0];
+                let status = <span className="ok">свободна</span>;
+                if (p.closed) {
+                  status = <span className="occ-label">закрыта ({p.closed_source ?? 'АИП'})</span>;
+                } else if (occ) {
+                  status = <span className="occ-label">занята {occ.callsign}</span>;
+                } else if (assignedCs) {
+                  status = <span className="warn">назначена {assignedCs}</span>;
+                }
+                return (
+                  <tr key={p.id}>
+                    <td>
+                      <b>{p.label}</b>
+                      {p.access === 'RSD' && <span className="tag">RSD</span>}
+                    </td>
+                    <td>{p.kind ?? '—'}</td>
+                    <td className="dim">
+                      {p.variants
+                        .map(
+                          (v) =>
+                            v.designator +
+                            (v.temporary ? ' (врем.)' : '') +
+                            (v.seasonal ? ' (сезон.)' : ''),
+                        )
+                        .join(', ')}
+                    </td>
+                    <td>{status}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </section>
       </main>
 
       <footer className="footer">
@@ -392,3 +460,12 @@ export default function App() {
     </div>
   );
 }
+
+const VIA_TAG: Record<string, string> = {
+  exact: '',
+  alias: 'алиас',
+  code: 'класс',
+  rotor: 'верт.',
+  manual: 'ручной',
+  unknown: '?',
+};

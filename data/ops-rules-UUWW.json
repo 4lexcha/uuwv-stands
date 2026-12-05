@@ -1,18 +1,40 @@
 {
-  "icao": "UUWW",
-  "updated": "2026-12-05",
-  "source": "Правила операций от владельца (05.12.2026, тред теста на живом потоке)",
-  "gate_scope": {
-    "dom_prefix": "U",
-    "note": "Внуково-1: у гейтов разделение прилётов — местные (departure начинается с U) = стоянки 1-17, международные = 18-31. Только для kind=gate; удалённые стоянки — без разделения."
-  },
-  "operator_kind": {
-    "PBD": "remote"
-  },
-  "operator_kind_note": "Победа (PBD) — всегда на перроне (удалённая стоянка), не у гейта. Коды эксплуатантов с фиксированным видом стоянки пополняются владельцем.",
-  "charter": {
-    "remarks_keywords": ["CHARTER", "CHTR"],
-    "operators": [],
-    "note": "У гейтов только регулярные рейсы: чартеры — перрон/удалённые. Список operators (ICAO-коды чартерных эксплуатантов) заполняется владельцем; remarks-скан — дополнительный сигнал, не единственный."
-  }
+ "icao": "UUWW",
+ "updated": "2026-12-05",
+ "source": "Правила операций от владельца (05.12.2026, тред теста на живом потоке)",
+ "gate_scope": {
+  "dom_prefix": "U",
+  "note": "Внуково-1: у гейтов разделение прилётов — местные (departure начинается с U) = стоянки 1-17, международные = 18-31. Только для kind=gate; удалённые стоянки — без разделения."
+ },
+ "operator_kind": {
+  "PBD": "remote",
+  "RWZ": "remote",
+  "AZS": "remote",
+  "IFL": "remote",
+  "NWS": "remote",
+  "RFF": "remote",
+  "IRA": "remote"
+ },
+ "operator_kind_note": "PBD Победа + черновик чартерных (RWZ Red Wings, AZS Azur Air, IFL iFly, NWS Nordwind, RFF Royal Flight, IRA IrAero) — все только remote. Сверить коды!",
+ "charter": {
+  "remarks_keywords": [
+   "CHARTER",
+   "CHTR"
+  ],
+  "operators": [
+   "RWZ",
+   "AZS",
+   "IFL",
+   "NWS",
+   "RFF",
+   "IRA"
+  ],
+  "note": "У гейтов только регулярные: чартеры и low-cost идут на remote. Коды в operators и operator_kind — черновик владельца на сверку (05.12.2026); ошибки кода = регулярный рейс уйдёт на перрон.",
+  "draft_unverified": [
+   "Smartavia (ICAO уточнить: SBI занят S7!) — low-cost Внуково",
+   "Pegas Fly (PGL?)",
+   "Турецкие чартеры в RU: PGT, CND, FHY",
+   "Ту-204/214 спецрейсы (T204-семейство по бортам, не по оператору)"
+  ]
+ }
 }
