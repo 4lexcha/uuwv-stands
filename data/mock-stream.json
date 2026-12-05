@@ -1,0 +1,534 @@
+{
+ "note": "Мок-поток для режима «симуляция прибытия» (галка в приложении): 30 прилётов UUWW с максимальной диверсикой (классы A-F, регулярные/чартеры/лоукост/грузовые/спец RSD-RFF) + 3 стоящих борта для теста занятости. Позиции прилётов — 5-100 NM от КТА по азимутам; спец-борта синтезированы (RSD/RFF/AZS/IFL/ABD204), остальные — живые борта потока 05.12.2026.",
+ "generated": "2026-12-05",
+ "pilots": [
+  {
+   "callsign": "BOX266",
+   "latitude": 55.69471,
+   "longitude": 37.26808,
+   "altitude": 574,
+   "groundspeed": 581,
+   "heading": 234,
+   "flight_plan": {
+    "aircraft": "B77L/H",
+    "aircraft_short": "B77L",
+    "departure": "EDDP",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "GEC8405",
+   "latitude": 55.75486,
+   "longitude": 37.2835,
+   "altitude": 935,
+   "groundspeed": 586,
+   "heading": 273,
+   "flight_plan": {
+    "aircraft": "B77L/H",
+    "aircraft_short": "B77L",
+    "departure": "ZSPD",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "CLX95U",
+   "latitude": 55.7751,
+   "longitude": 37.47929,
+   "altitude": 1266,
+   "groundspeed": 509,
+   "heading": 307,
+   "flight_plan": {
+    "aircraft": "B744/H",
+    "aircraft_short": "B744",
+    "departure": "KORD",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "RFF803",
+   "latitude": 55.83195,
+   "longitude": 37.50948,
+   "altitude": 1610,
+   "groundspeed": 327,
+   "heading": 144,
+   "flight_plan": {
+    "aircraft": "IL76/H",
+    "aircraft_short": "IL76",
+    "departure": "FEFF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "RSD088",
+   "latitude": 55.81471,
+   "longitude": 37.64253,
+   "altitude": 1800,
+   "groundspeed": 267,
+   "heading": 130,
+   "flight_plan": {
+    "aircraft": "A319/M",
+    "aircraft_short": "A319",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "RSD204",
+   "latitude": 55.78229,
+   "longitude": 37.8754,
+   "altitude": 2319,
+   "groundspeed": 286,
+   "heading": 169,
+   "flight_plan": {
+    "aircraft": "B744/H",
+    "aircraft_short": "B744",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "PBD762",
+   "latitude": 55.78585,
+   "longitude": 37.89654,
+   "altitude": 2392,
+   "groundspeed": 0,
+   "heading": 47,
+   "flight_plan": {
+    "aircraft": "B738/M",
+    "aircraft_short": "B738",
+    "departure": "OMDW",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "PBD566",
+   "latitude": 55.60567,
+   "longitude": 38.15449,
+   "altitude": 2988,
+   "groundspeed": 169,
+   "heading": 13,
+   "flight_plan": {
+    "aircraft": "B738/M",
+    "aircraft_short": "B738",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "PBD156",
+   "latitude": 55.48068,
+   "longitude": 38.19467,
+   "altitude": 3204,
+   "groundspeed": 168,
+   "heading": 241,
+   "flight_plan": {
+    "aircraft": "B738/M",
+    "aircraft_short": "B738",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "NWS732",
+   "latitude": 55.43228,
+   "longitude": 38.27469,
+   "altitude": 3540,
+   "groundspeed": 234,
+   "heading": 203,
+   "flight_plan": {
+    "aircraft": "B738/M",
+    "aircraft_short": "B738",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "AZS2811",
+   "latitude": 55.3178,
+   "longitude": 38.28511,
+   "altitude": 3824,
+   "groundspeed": 178,
+   "heading": 19,
+   "flight_plan": {
+    "aircraft": "B763/H",
+    "aircraft_short": "B763",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "IFL251",
+   "latitude": 55.05943,
+   "longitude": 38.09928,
+   "altitude": 4282,
+   "groundspeed": 276,
+   "heading": 322,
+   "flight_plan": {
+    "aircraft": "A319/M",
+    "aircraft_short": "A319",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "AFL214",
+   "latitude": 55.05875,
+   "longitude": 38.09781,
+   "altitude": 4281,
+   "groundspeed": 249,
+   "heading": 272,
+   "flight_plan": {
+    "aircraft": "A320/M",
+    "aircraft_short": "A320",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "DLH2AW",
+   "latitude": 54.89246,
+   "longitude": 37.9061,
+   "altitude": 4752,
+   "groundspeed": 184,
+   "heading": 109,
+   "flight_plan": {
+    "aircraft": "A320/M",
+    "aircraft_short": "A320",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "UAE129",
+   "latitude": 54.72677,
+   "longitude": 37.37321,
+   "altitude": 5245,
+   "groundspeed": 333,
+   "heading": 33,
+   "flight_plan": {
+    "aircraft": "B77W/H",
+    "aircraft_short": "B77W",
+    "departure": "OMDB",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "QTR54N",
+   "latitude": 54.73101,
+   "longitude": 37.07343,
+   "altitude": 5253,
+   "groundspeed": 175,
+   "heading": 82,
+   "flight_plan": {
+    "aircraft": "B77W/H",
+    "aircraft_short": "B77W",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "KLM604",
+   "latitude": 54.66317,
+   "longitude": 37.03348,
+   "altitude": 5674,
+   "groundspeed": 225,
+   "heading": 179,
+   "flight_plan": {
+    "aircraft": "B738/M",
+    "aircraft_short": "B738",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "BAW67",
+   "latitude": 54.72765,
+   "longitude": 36.30215,
+   "altitude": 6179,
+   "groundspeed": 217,
+   "heading": 197,
+   "flight_plan": {
+    "aircraft": "B77W/H",
+    "aircraft_short": "B77W",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "NJE052",
+   "latitude": 54.7715,
+   "longitude": 36.11775,
+   "altitude": 6324,
+   "groundspeed": 178,
+   "heading": 238,
+   "flight_plan": {
+    "aircraft": "C56X/L",
+    "aircraft_short": "C56X",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "EJA251",
+   "latitude": 54.70142,
+   "longitude": 36.01388,
+   "altitude": 6873,
+   "groundspeed": 212,
+   "heading": 126,
+   "flight_plan": {
+    "aircraft": "CL60/L",
+    "aircraft_short": "CL60",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "RA2171",
+   "latitude": 54.849,
+   "longitude": 35.66541,
+   "altitude": 7068,
+   "groundspeed": 251,
+   "heading": 162,
+   "flight_plan": {
+    "aircraft": "C172/L",
+    "aircraft_short": "C172",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "N2814D",
+   "latitude": 55.22947,
+   "longitude": 35.19097,
+   "altitude": 7398,
+   "groundspeed": 159,
+   "heading": 301,
+   "flight_plan": {
+    "aircraft": "P28A/L",
+    "aircraft_short": "P28A",
+    "departure": "EDDF",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "FDX5105",
+   "latitude": 55.31389,
+   "longitude": 35.06178,
+   "altitude": 7689,
+   "groundspeed": 242,
+   "heading": 267,
+   "flight_plan": {
+    "aircraft": "B77L/H",
+    "aircraft_short": "B77L",
+    "departure": "CDG",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "ABD511",
+   "latitude": 55.52047,
+   "longitude": 34.96258,
+   "altitude": 7846,
+   "groundspeed": 233,
+   "heading": 281,
+   "flight_plan": {
+    "aircraft": "B744/H",
+    "aircraft_short": "B744",
+    "departure": "PVG",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "VDA6500",
+   "latitude": 55.84992,
+   "longitude": 34.80256,
+   "altitude": 8509,
+   "groundspeed": 276,
+   "heading": 279,
+   "flight_plan": {
+    "aircraft": "AN124/J",
+    "aircraft_short": "AN124",
+    "departure": "LGG",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "IBE234",
+   "latitude": 56.23158,
+   "longitude": 35.01606,
+   "altitude": 8540,
+   "groundspeed": 284,
+   "heading": 299,
+   "flight_plan": {
+    "aircraft": "A321/M",
+    "aircraft_short": "A321",
+    "departure": "LEMD",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "SAS1122",
+   "latitude": 56.60351,
+   "longitude": 35.36481,
+   "altitude": 8841,
+   "groundspeed": 239,
+   "heading": 315,
+   "flight_plan": {
+    "aircraft": "A20N/M",
+    "aircraft_short": "A20N",
+    "departure": "EKCH",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "FIN79",
+   "latitude": 56.94235,
+   "longitude": 35.99754,
+   "altitude": 9146,
+   "groundspeed": 214,
+   "heading": 325,
+   "flight_plan": {
+    "aircraft": "A321/M",
+    "aircraft_short": "A321",
+    "departure": "EFHK",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "ETD456",
+   "latitude": 57.03925,
+   "longitude": 36.00302,
+   "altitude": 9654,
+   "groundspeed": 284,
+   "heading": 337,
+   "flight_plan": {
+    "aircraft": "B788/H",
+    "aircraft_short": "B788",
+    "departure": "OMAA",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "RLU188",
+   "latitude": 57.2585,
+   "longitude": 36.75136,
+   "altitude": 10112,
+   "groundspeed": 153,
+   "heading": 341,
+   "flight_plan": {
+    "aircraft": "CRJ2/L",
+    "aircraft_short": "CRJ2",
+    "departure": "ULAM",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "SDM515",
+   "latitude": 55.603883,
+   "longitude": 37.281364,
+   "altitude": 0,
+   "groundspeed": 0,
+   "heading": 0,
+   "flight_plan": {
+    "aircraft": "B744/H",
+    "aircraft_short": "B744",
+    "departure": "EDDM",
+    "arrival": "UUEE",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "AFL214",
+   "latitude": 55.601683,
+   "longitude": 37.282364,
+   "altitude": 0,
+   "groundspeed": 0,
+   "heading": 0,
+   "flight_plan": {
+    "aircraft": "A320/M",
+    "aircraft_short": "A320",
+    "departure": "UUWW",
+    "arrival": "UUEE",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "ABD204",
+   "latitude": 55.601447,
+   "longitude": 37.277814,
+   "altitude": 0,
+   "groundspeed": 0,
+   "heading": 0,
+   "flight_plan": {
+    "aircraft": "IL76/H",
+    "aircraft_short": "IL76",
+    "departure": "UUWW",
+    "arrival": "UUEE",
+    "flight_rules": "I",
+    "remarks": "CARGO"
+   }
+  }
+ ]
+}

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import standsData from '../../data/stands-v2.json';
 import airportsArpData from '../../data/airports-arp.json';
-import type { AirportData, Pilot, StandsData } from './types';
+import mockStreamData from '../../data/mock-stream.json';
+import type { AirportData, Pilot, StandsData, VatsimData } from './types';
 import { useVatsim } from './lib/vatsim';
 import {
   classifyOccupancy,
@@ -51,6 +52,12 @@ export default function App() {
   const airport: AirportData = DATA.airports[AIRPORT_ICAO];
   const specTypes = useMemo(() => collectSpecTypes(airport), [airport]);
 
+  // Режим «симуляция прибытия»: поток из data/mock-stream.json вместо живого VATSIM
+  const [simMode, setSimMode] = useState(false);
+  const effective: VatsimData | null = simMode
+    ? { ...(mockStreamData as unknown as VatsimData), general: data?.general }
+    : data;
+
   const [selected, setSelected] = useState<string | null>(null);
   const [assignments, setAssignments] = useState<
     Record<string, { placeId: string; designator: string; ts: number }>
@@ -83,8 +90,8 @@ export default function App() {
   const radiusNm = airport.arrival_radius_nm ?? 15;
 
   const occupancy = useMemo(
-    () => (data ? classifyOccupancy(data.pilots, airport, arp, radiusNm) : null),
-    [data, airport, arp, radiusNm],
+    () => (effective ? classifyOccupancy(effective.pilots, airport, arp, radiusNm) : null),
+    [effective, airport, arp, radiusNm],
   );
 
   const arrivalIcao = testMode ? testIcao.trim().toUpperCase() : AIRPORT_ICAO;
@@ -94,8 +101,8 @@ export default function App() {
     : arp;
 
   const arrivals = useMemo(() => {
-    if (!data) return [];
-    const base = data.pilots.filter((p) => p.flight_plan?.arrival === arrivalIcao);
+    if (!effective) return [];
+    const base = effective.pilots.filter((p) => p.flight_plan?.arrival === arrivalIcao);
     if (!radiusCenter) {
       // нет КТА — без фильтра радиуса; первыми стоящие (GS меньше — ближе к делу)
       return base
@@ -109,11 +116,11 @@ export default function App() {
       }))
       .filter((x) => (radiusOnly ? x.dist <= radiusNm : true))
       .sort((a, b) => a.dist - b.dist);
-  }, [data, arp, arrivalIcao, radiusCenter, radiusNm, radiusOnly]);
+  }, [effective, arp, arrivalIcao, radiusCenter, radiusNm, radiusOnly]);
 
   const selectedPilot: Pilot | null =
     (data && arrivals.find((a) => a.pilot.callsign === selected)?.pilot) ||
-    (data && selected ? data.pilots.find((p) => p.callsign === selected) ?? null : null);
+    (effective && selected ? effective.pilots.find((p) => p.callsign === selected) ?? null : null);
 
   const recs = useMemo(
     () =>
@@ -196,6 +203,14 @@ export default function App() {
           <option>{AIRPORT_ICAO} — {airport.name}</option>
         </select>
         <div className="header-right">
+          <label className="test-toggle" title="поток из data/mock-stream.json (30 прилётов с диверсикой + стоящие) вместо живого VATSIM">
+            <input
+              type="checkbox"
+              checked={simMode}
+              onChange={(e) => setSimMode(e.target.checked)}
+            />{' '}
+            симуляция прибытия
+          </label>
           <label className="test-toggle" title="тест: прибытия чужого порта обрабатываются как прибытия в Внуково">
             <input
               type="checkbox"
@@ -385,7 +400,7 @@ export default function App() {
                       {pilot.flight_plan?.aircraft_short || '?'}
                       {tag && <span className="tag">{tag}</span>}
                     </td>
-                    <td>{wake && <span className="tag">{wake}</span>}</td>
+                    <td className="wake-col">{wake && <span className="tag">{wake}</span>}</td>
                     <td>{pilot.flight_plan?.departure || '—'}</td>
                     <td>{Number.isNaN(dist) ? '—' : dist.toFixed(1)}</td>
                     <td>{Math.round(Number(pilot.groundspeed))}</td>
