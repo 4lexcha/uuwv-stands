@@ -14,6 +14,17 @@ const DATA = standsData as unknown as StandsData;
 const AIRPORT_ICAO = 'UUWW'; // v1 — один порт, контракт под список (ТЗ §5)
 const LS_NOTAM = `standsfinder:notam:${AIRPORT_ICAO}`;
 const LS_ASSIGN = `standsfinder:assign:${AIRPORT_ICAO}`;
+const LS_TEST_ON = `standsfinder:test:on:${AIRPORT_ICAO}`;
+const LS_TEST_ICAO = `standsfinder:test:icao:${AIRPORT_ICAO}`;
+
+// Тест-режим: прибытия чужого порта обрабатываются как прибытия в Внуково
+// (решение владельца 05.12.2026, для оживлённого теста на живом потоке).
+const TEST_ARP: Record<string, [number, number]> = {
+  EGGL: [53.8659, -1.6606], // Лидс/Брэдфорд
+  EGLL: [51.47, -0.4543], // Хитроу
+  EDDF: [50.0379, 8.5622], // Франкфурт
+  LFPG: [49.0097, 2.5479], // Шарль-де-Голль
+};
 
 const VIA_TAG: Record<string, string> = {
   exact: '',
@@ -46,6 +57,11 @@ export default function App() {
   >(() => ls(LS_ASSIGN, {}));
   const [gsThreshold, setGsThreshold] = useState(3);
   const [radiusOnly, setRadiusOnly] = useState(true);
+  const [testMode, setTestMode] = useState(() => ls(LS_TEST_ON, false));
+  const [testIcao, setTestIcao] = useState(() => ls<string>(LS_TEST_ICAO, 'EGGL'));
+
+  useEffect(() => localStorage.setItem(LS_TEST_ON, JSON.stringify(testMode)), [testMode]);
+  useEffect(() => localStorage.setItem(LS_TEST_ICAO, JSON.stringify(testIcao)), [testIcao]);
 
   useEffect(() => localStorage.setItem(LS_NOTAM, JSON.stringify(notam)), [notam]);
   useEffect(() => localStorage.setItem(LS_ASSIGN, JSON.stringify(assignments)), [assignments]);
@@ -62,17 +78,20 @@ export default function App() {
     [data, airport, arp, radiusNm, gsThreshold],
   );
 
+  const arrivalIcao = testMode ? testIcao.trim().toUpperCase() : AIRPORT_ICAO;
+  const radiusCenter: [number, number] = testMode ? (TEST_ARP[arrivalIcao] ?? arp) : arp;
+
   const arrivals = useMemo(() => {
     if (!data) return [];
     return data.pilots
-      .filter((p) => p.flight_plan?.arrival === AIRPORT_ICAO)
+      .filter((p) => p.flight_plan?.arrival === arrivalIcao)
       .map((p) => ({
         pilot: p,
-        dist: distNm(arp[0], arp[1], p.latitude, p.longitude),
+        dist: distNm(radiusCenter[0], radiusCenter[1], p.latitude, p.longitude),
       }))
       .filter((x) => (radiusOnly ? x.dist <= radiusNm : true))
       .sort((a, b) => a.dist - b.dist);
-  }, [data, arp, radiusNm, radiusOnly]);
+  }, [data, arp, arrivalIcao, radiusCenter, radiusNm, radiusOnly]);
 
   const selectedPilot: Pilot | null =
     (data && arrivals.find((a) => a.pilot.callsign === selected)?.pilot) ||
@@ -118,6 +137,23 @@ export default function App() {
           <option>{AIRPORT_ICAO} — {airport.name}</option>
         </select>
         <div className="header-right">
+          <label className="test-toggle" title="тест: прибытия чужого порта обрабатываются как прибытия в Внуково">
+            <input
+              type="checkbox"
+              checked={testMode}
+              onChange={(e) => setTestMode(e.target.checked)}
+            />{' '}
+            тест-порт
+          </label>
+          {testMode && (
+            <input
+              className="num"
+              maxLength={4}
+              value={testIcao}
+              onChange={(e) => setTestIcao(e.target.value.toUpperCase())}
+              title="ICAO тест-порта (EGGL — Лидс, EGLL — Хитроу, EDDF — Франкфурт, LFPG — Шарль-де-Голль)"
+            />
+          )}
           <span className="dim">UTC {utc}</span>
           <span className={dataAge != null && dataAge > 40 ? 'warn' : 'dim'}>
             данные: {dataAge != null ? `${dataAge} с назад` : '—'}
@@ -198,7 +234,8 @@ export default function App() {
 
         <section className="col center">
           <h2>
-            Прибывания ({arrivals.length}
+            Прибывания {testMode ? `${arrivalIcao} → ${AIRPORT_ICAO} ` : ''}
+            ({arrivals.length}
             {radiusOnly ? `, ≤${radiusNm} NM` : ''})
           </h2>
           <table className="list">
