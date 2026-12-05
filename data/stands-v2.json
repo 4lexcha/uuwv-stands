@@ -1,2136 +1,201 @@
 {
  "meta": {
-  "version": "2.0-draft1",
+  "version": "2.0-draft2",
   "generated": "2026-12-05",
   "sources": {
-   "aip": "stands.json",
+   "aip_rules": "stands.json",
    "geometry": "UUWV.ese [FREETEXT] (VATSIM Moscow FIR build)",
+   "aprons": "data/aip-UUWW.json",
    "principle": "ТЗ 1.2: АИП = правила, ese = геометрия, пересечение = выборка v1"
   }
  },
  "airports": {
   "UUWW": {
    "name": "Внуково",
-   "zones": {
-    "V1": {
-     "name": "Внуково-1: терминалы A+B (северо-восток)",
-     "v1_section": "terminal1"
+   "aprons": [
+    {
+     "id": "VNKOVO1",
+     "name": "Внуково-1",
+     "terminals": [
+      "A",
+      "B",
+      "D",
+      "VIP",
+      "CARGO"
+     ],
+     "access": null,
+     "v1_section": "terminal1",
+     "note": "Разметка диапазонов A / B / VIP / CARGO внутри перрона — владелец уточняет; предварительно CARGO = 32-34 (северо-восток)"
     },
-    "V3": {
-     "name": "Внуково-3 (юго-запад)",
-     "v1_section": "terminal3"
+    {
+     "id": "SW",
+     "name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminals": [
+      "GOV (Внуково-2)",
+      "BIZ (Внуково-3, перроны 1-4)"
+     ],
+     "access": null,
+     "v1_section": "terminal3",
+     "note": "Сплит Внуково-2 / Внуково-3 по диапазонам стоянок — владелец уточняет; после сплита Внуково-2 получает access RSD"
     },
-    "D": {
-     "name": "Терминал D (юго-восток)",
-     "v1_section": null
+    {
+     "id": "SLO",
+     "name": "ФГБУ СЛО Россия (база обслуживания Внуково-2)",
+     "terminals": [],
+     "access": "RSD",
+     "v1_section": null,
+     "note": "Стоянки 83-86 — долговременная стоянка, ремонт и обслуживание для Внуково-2; посадка-высадка должностных лиц — на Внуково-2"
     },
-    "SLO": {
-     "name": "СЛО Россия (западная полоса)",
-     "v1_section": null
-    },
-    "MCHS": {
-     "name": "МЧС РФ (восточный перрон)",
-     "v1_section": null
+    {
+     "id": "VNKOVO5",
+     "name": "Внуково-5 (МЧС РФ)",
+     "terminals": [
+      "MCHS"
+     ],
+     "access": null,
+     "v1_section": null,
+     "note": "Координаты и классы стоянок — из таблицы АИП"
     }
+   ],
+   "access_rules": {
+    "note": "Доступ по коду эксплуатанта/позывному: только ИКАО RSD (позывной STATE AERO)",
+    "SLO": "RSD",
+    "VNKOVO2": "RSD"
    },
    "places": [
     {
      "id": "D/1",
      "label": "1",
-     "zone": "D",
-     "zone_name": "Терминал D (юго-восток)",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": "D",
+     "access": null,
      "lat": 55.595101,
      "lon": 37.292258,
-     "kind": null,
+     "kind": "gate",
      "variants": [
       {
        "designator": "1",
-       "types": [],
-       "aip_verified": false
+       "types": [
+        "A20N",
+        "A21N",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
       }
      ]
     },
     {
      "id": "D/2",
      "label": "2",
-     "zone": "D",
-     "zone_name": "Терминал D (юго-восток)",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": "D",
+     "access": null,
      "lat": 55.59483,
      "lon": 37.291213,
-     "kind": null,
+     "kind": "gate",
      "variants": [
       {
        "designator": "2",
-       "types": [],
-       "aip_verified": false
+       "types": [
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "B744",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
       }
      ]
     },
     {
      "id": "D/3",
      "label": "3",
-     "zone": "D",
-     "zone_name": "Терминал D (юго-восток)",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": "D",
+     "access": null,
      "lat": 55.594599,
      "lon": 37.290164,
-     "kind": null,
+     "kind": "gate",
      "variants": [
       {
        "designator": "3",
-       "types": [],
-       "aip_verified": false
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
       }
      ]
     },
     {
      "id": "D/4",
      "label": "4",
-     "zone": "D",
-     "zone_name": "Терминал D (юго-восток)",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": "D",
+     "access": null,
      "lat": 55.594782,
      "lon": 37.287446,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "4",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "D/5",
-     "label": "5",
-     "zone": "D",
-     "zone_name": "Терминал D (юго-восток)",
-     "lat": 55.594614,
-     "lon": 37.286711,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "5",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "D/6",
-     "label": "6",
-     "zone": "D",
-     "zone_name": "Терминал D (юго-восток)",
-     "lat": 55.594444,
-     "lon": 37.285952,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "6",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "D/7",
-     "label": "7",
-     "zone": "D",
-     "zone_name": "Терминал D (юго-восток)",
-     "lat": 55.594216,
-     "lon": 37.284979,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "7",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "D/8",
-     "label": "8",
-     "zone": "D",
-     "zone_name": "Терминал D (юго-восток)",
-     "lat": 55.593974,
-     "lon": 37.283923,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "8",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "D/9",
-     "label": "9",
-     "zone": "D",
-     "zone_name": "Терминал D (юго-восток)",
-     "lat": 55.593762,
-     "lon": 37.283064,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "9",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/501",
-     "label": "501",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.597014,
-     "lon": 37.296005,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "501",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/502",
-     "label": "502",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.597123,
-     "lon": 37.296955,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "502",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/503",
-     "label": "503",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.597412,
-     "lon": 37.297761,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "503",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/504",
-     "label": "504",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.597589,
-     "lon": 37.298507,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "504",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/505",
-     "label": "505",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.597747,
-     "lon": 37.299241,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "505",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/506",
-     "label": "506",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.597905,
-     "lon": 37.29995,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "506",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/507",
-     "label": "507",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.595874,
-     "lon": 37.296746,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "507",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/508",
-     "label": "508",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.596048,
-     "lon": 37.297492,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "508",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/509",
-     "label": "509",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.596236,
-     "lon": 37.298236,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "509",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "MCHS/510",
-     "label": "510",
-     "zone": "MCHS",
-     "zone_name": "МЧС РФ (восточный перрон)",
-     "lat": 55.596453,
-     "lon": 37.29891,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "510",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "SLO/83",
-     "label": "83",
-     "zone": "SLO",
-     "zone_name": "СЛО Россия (западная полоса)",
-     "lat": 55.600445,
-     "lon": 37.263141,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "83",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "SLO/84",
-     "label": "84",
-     "zone": "SLO",
-     "zone_name": "СЛО Россия (западная полоса)",
-     "lat": 55.601088,
-     "lon": 37.263611,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "84",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "SLO/85",
-     "label": "85",
-     "zone": "SLO",
-     "zone_name": "СЛО Россия (западная полоса)",
-     "lat": 55.601661,
-     "lon": 37.264004,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "85",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "SLO/86",
-     "label": "86",
-     "zone": "SLO",
-     "zone_name": "СЛО Россия (западная полоса)",
-     "lat": 55.602284,
-     "lon": 37.264535,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "86",
-       "types": [],
-       "aip_verified": false
-      }
-     ]
-    },
-    {
-     "id": "V1/1",
-     "label": "1",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602393,
-     "lon": 37.290404,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "1",
-       "types": [
-        "A20N",
-        "A21N",
-        "A306",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "B762",
-        "B763"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/10",
-     "label": "10",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603864,
-     "lon": 37.286187,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "10",
-       "types": [
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/11",
-     "label": "11",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603557,
-     "lon": 37.285825,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "11",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/12",
-     "label": "12",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.6031,
-     "lon": 37.285123,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "12",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/13",
-     "label": "13",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602704,
-     "lon": 37.284727,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "13",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/14",
-     "label": "14",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602155,
-     "lon": 37.284609,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "14",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A306",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A346",
-        "A359",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B741",
-        "B744",
-        "B747",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "B764",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      },
-      {
-       "designator": "14A",
-       "types": [],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      },
-      {
-       "designator": "14B",
-       "types": [],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/15",
-     "label": "15",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.601758,
-     "lon": 37.283766,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "15",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A306",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A346",
-        "A359",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B741",
-        "B744",
-        "B747",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "B764",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      },
-      {
-       "designator": "15A",
-       "types": [],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      },
-      {
-       "designator": "15B",
-       "types": [],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/16",
-     "label": "16",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.601519,
-     "lon": 37.282678,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "16",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/17",
-     "label": "17",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.601473,
-     "lon": 37.281481,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "17",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A306",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/18",
-     "label": "18",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.601769,
-     "lon": 37.280495,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "18",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A306",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A359",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B741",
-        "B744",
-        "B747",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "B764",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      },
-      {
-       "designator": "18A",
-       "types": [],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/19",
-     "label": "19",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602207,
-     "lon": 37.279933,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "19",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A306",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "B38M",
-        "B39M",
-        "B722",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B747",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "B764",
-        "B772",
-        "B77L",
-        "B788"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/2",
-     "label": "2",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602117,
-     "lon": 37.289694,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "2",
-       "types": [
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A359",
-        "B744",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/20",
-     "label": "20",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602724,
-     "lon": 37.279778,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "20",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/21",
-     "label": "21",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603198,
-     "lon": 37.279906,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "21",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "B762",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/22",
-     "label": "22",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603861,
-     "lon": 37.280359,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "22",
-       "types": [
-        "A306",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A346",
-        "A359",
-        "B741",
-        "B744",
-        "B747",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "B764",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/23",
-     "label": "23",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.604134,
-     "lon": 37.281355,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "23",
-       "types": [
-        "A306",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A346",
-        "A359",
-        "B741",
-        "B744",
-        "B747",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "B764",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788",
-        "IL62",
-        "IL76",
-        "IL96"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      },
-      {
-       "designator": "23A",
-       "types": [
-        "A21N",
-        "A306",
-        "A310",
-        "A321",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A346",
-        "A359",
-        "A388",
-        "B741",
-        "B744",
-        "B747",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "B764",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/24",
-     "label": "24",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.604344,
-     "lon": 37.28215,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "24",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      },
-      {
-       "designator": "24A",
-       "types": [
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A359",
-        "B744",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/25",
-     "label": "25",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.604518,
-     "lon": 37.282781,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "25",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/26",
-     "label": "26",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.604786,
-     "lon": 37.283443,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "26",
-       "types": [
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      },
-      {
-       "designator": "26A",
-       "types": [
-        "A21N",
-        "A306",
-        "A310",
-        "A321",
-        "B38M",
-        "B39M",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/27",
-     "label": "27",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.605058,
-     "lon": 37.283926,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "27",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/28",
-     "label": "28",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.605267,
-     "lon": 37.284522,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "28",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/29",
-     "label": "29",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.605741,
-     "lon": 37.284844,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "29",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/3",
-     "label": "3",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602117,
-     "lon": 37.288821,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "3",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A306",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "B762",
-        "B763"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/30",
-     "label": "30",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.606028,
-     "lon": 37.283964,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "30",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/31",
-     "label": "31",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.606381,
-     "lon": 37.283612,
-     "kind": "gate",
-     "variants": [
-      {
-       "designator": "31",
-       "types": [
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A359",
-        "B744",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788"
-       ],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      },
-      {
-       "designator": "31A",
-       "types": [],
-       "aip_verified": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/32",
-     "label": "32",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.606553,
-     "lon": 37.281769,
-     "kind": "cargo",
-     "variants": [
-      {
-       "designator": "32",
-       "types": [
-        "A124",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A359",
-        "AN12",
-        "AN22",
-        "B744",
-        "B772",
-        "B77L",
-        "B788",
-        "C130",
-        "C17",
-        "IL76",
-        "IL96"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "32C",
-       "types": [
-        "AT43",
-        "AT72",
-        "B732",
-        "B733",
-        "B735",
-        "CRJ2",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "32D",
-       "types": [],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "32E",
-       "types": [],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      }
-     ]
-    },
-    {
-     "id": "V1/33",
-     "label": "33",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.607005,
-     "lon": 37.280973,
-     "kind": "cargo",
-     "variants": [
-      {
-       "designator": "33",
-       "types": [
-        "A21N",
-        "A306",
-        "A310",
-        "A321",
-        "AN12",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "B764",
-        "IL76",
-        "SU95",
-        "T204"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "33A",
-       "types": [],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      }
-     ]
-    },
-    {
-     "id": "V1/34",
-     "label": "34",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.607376,
-     "lon": 37.280341,
-     "kind": "cargo",
-     "variants": [
-      {
-       "designator": "34",
-       "types": [
-        "A21N",
-        "A306",
-        "A321",
-        "AN12",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "B764",
-        "IL76",
-        "SU95",
-        "T204"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "34A",
-       "types": [
-        "A332",
-        "A333",
-        "A343",
-        "B772",
-        "B77L",
-        "B788",
-        "IL96"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "34B",
-       "types": [],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      }
-     ]
-    },
-    {
-     "id": "V1/35",
-     "label": "35",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.607728,
-     "lon": 37.27965,
-     "kind": "cargo",
-     "variants": [
-      {
-       "designator": "35",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "AN12",
-        "B38M",
-        "B39M",
-        "B722",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "B762",
-        "C130",
-        "C17",
-        "IL76",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "35A",
-       "types": [],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      }
-     ]
-    },
-    {
-     "id": "V1/36",
-     "label": "36",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.606983,
-     "lon": 37.277733,
-     "kind": "cargo",
-     "variants": [
-      {
-       "designator": "36",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      }
-     ]
-    },
-    {
-     "id": "V1/37",
-     "label": "37",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.6066,
-     "lon": 37.278405,
-     "kind": "cargo",
-     "variants": [
-      {
-       "designator": "37",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "37A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      }
-     ]
-    },
-    {
-     "id": "V1/37A",
-     "label": "37A",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.606218,
-     "lon": 37.279066,
-     "kind": "cargo",
-     "variants": [
-      {
-       "designator": "37A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      }
-     ]
-    },
-    {
-     "id": "V1/38",
-     "label": "38",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.605725,
-     "lon": 37.279611,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "38",
-       "types": [
-        "A21N",
-        "A306",
-        "A310",
-        "A321",
-        "B38M",
-        "B39M",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "38A",
-       "types": [
-        "A124",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A346",
-        "A359",
-        "A388",
-        "AN12",
-        "AN22",
-        "B744",
-        "B748",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788",
-        "IL96"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "38B",
-       "types": [
-        "A21N",
-        "A306",
-        "A310",
-        "A321",
-        "B38M",
-        "B39M",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "38C",
-       "types": [
-        "A124",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A346",
-        "A359",
-        "A388",
-        "AN12",
-        "AN22",
-        "B744",
-        "B748",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788",
-        "IL96"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "38D",
-       "types": [
-        "CRJ2"
-       ],
-       "aip_verified": true,
-       "closed": true
-      },
-      {
-       "designator": "38E",
-       "types": [
-        "CRJ2"
-       ],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/39",
-     "label": "39",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.605346,
-     "lon": 37.278948,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "39",
-       "types": [
-        "A21N",
-        "A306",
-        "A310",
-        "A321",
-        "B38M",
-        "B39M",
-        "B738",
-        "B739",
-        "B752",
-        "B753",
-        "B762",
-        "B763",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "39A",
-       "types": [
-        "CRJ2"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "39B",
-       "types": [
-        "CRJ2"
-       ],
-       "aip_verified": true,
-       "closed": true
-      },
-      {
-       "designator": "39C",
-       "types": [],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/4",
-     "label": "4",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602426,
-     "lon": 37.288026,
      "kind": "gate",
      "variants": [
       {
@@ -2177,501 +242,14 @@
      ]
     },
     {
-     "id": "V1/40",
-     "label": "40",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.604918,
-     "lon": 37.277939,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "40",
-       "types": [
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A359",
-        "B744",
-        "B772",
-        "B77L",
-        "B788"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "40A",
-       "types": [],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "40B",
-       "types": [],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/41",
-     "label": "41",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603783,
-     "lon": 37.277448,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "41",
-       "types": [
-        "AT43",
-        "AT72",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "41A",
-       "types": [
-        "AT43",
-        "AT72",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/42",
-     "label": "42",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603338,
-     "lon": 37.27732,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "42",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "42A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/43",
-     "label": "43",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602883,
-     "lon": 37.277331,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "43",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "43A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/44",
-     "label": "44",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602382,
-     "lon": 37.277275,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "44",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "44A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/45",
-     "label": "45",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.601906,
-     "lon": 37.277361,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "45",
-       "types": [
-        "A19N",
-        "A318",
-        "A319",
-        "AT72",
-        "B732",
-        "B733",
-        "B735",
-        "B736",
-        "B737",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "45A",
-       "types": [
-        "A19N",
-        "A318",
-        "A319",
-        "AT72",
-        "B732",
-        "B733",
-        "B735",
-        "B736",
-        "B737",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/46",
-     "label": "46",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.601397,
-     "lon": 37.277592,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "46",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "46A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/47",
-     "label": "47",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600338,
-     "lon": 37.279241,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "47",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/48",
-     "label": "48",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600142,
-     "lon": 37.280049,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "48",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/49",
-     "label": "49",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600039,
-     "lon": 37.280979,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "49",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/5",
+     "id": "D/5",
      "label": "5",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602941,
-     "lon": 37.288173,
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": "D",
+     "access": null,
+     "lat": 55.594614,
+     "lon": 37.286711,
      "kind": "gate",
      "variants": [
       {
@@ -2721,508 +299,14 @@
      ]
     },
     {
-     "id": "V1/50",
-     "label": "50",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600052,
-     "lon": 37.28191,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "50",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/51",
-     "label": "51",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600096,
-     "lon": 37.282846,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "51",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "51A",
-       "types": [
-        "AT43",
-        "AT72",
-        "B732",
-        "B735",
-        "CRJ2",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "closed": true
-      },
-      {
-       "designator": "51B",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A310",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/51A",
-     "label": "51A",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600149,
-     "lon": 37.283613,
-     "kind": null,
-     "variants": [
-      {
-       "designator": "51A",
-       "types": [
-        "AT43",
-        "AT72",
-        "B732",
-        "B735",
-        "CRJ2",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/52",
-     "label": "52",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.599431,
-     "lon": 37.284722,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "52",
-       "types": [
-        "AT43",
-        "AT72",
-        "B732",
-        "B733",
-        "B735",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/53",
-     "label": "53",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.599822,
-     "lon": 37.284494,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "53",
-       "types": [
-        "AT43",
-        "AT72",
-        "B732",
-        "B735",
-        "CRJ2",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/54",
-     "label": "54",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600216,
-     "lon": 37.285509,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "54",
-       "types": [
-        "AT43",
-        "AT72",
-        "B732",
-        "B735",
-        "CRJ2",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/55",
-     "label": "55",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600457,
-     "lon": 37.285945,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "55",
-       "types": [
-        "AT43",
-        "AT72",
-        "B732",
-        "B735",
-        "CRJ2"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/56",
-     "label": "56",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600798,
-     "lon": 37.286569,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "56",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "56A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/56A",
-     "label": "56A",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.601127,
-     "lon": 37.287168,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "56A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/57",
-     "label": "57",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.598844,
-     "lon": 37.282766,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "57",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "AT43",
-        "AT72",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/58",
-     "label": "58",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.598806,
-     "lon": 37.28208,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "58",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "AT43",
-        "AT72",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "58A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "AT43",
-        "AT72",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/59",
-     "label": "59",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.598775,
-     "lon": 37.281254,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "59",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "AT43",
-        "AT72",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "59A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "AT43",
-        "AT72",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/6",
+     "id": "D/6",
      "label": "6",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603419,
-     "lon": 37.288567,
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": "D",
+     "access": null,
+     "lat": 55.594444,
+     "lon": 37.285952,
      "kind": "gate",
      "variants": [
       {
@@ -3258,498 +342,14 @@
      ]
     },
     {
-     "id": "V1/60",
-     "label": "60",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.598802,
-     "lon": 37.280509,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "60",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "AT43",
-        "AT72",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "60A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "AT43",
-        "AT72",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/61",
-     "label": "61",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.598897,
-     "lon": 37.279639,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "61",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "AT43",
-        "AT72",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "61A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "AT43",
-        "AT72",
-        "B38M",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "61B",
-       "types": [],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/61B",
-     "label": "61B",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.599018,
-     "lon": 37.278976,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "61B",
-       "types": [],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/62",
-     "label": "62",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.599396,
-     "lon": 37.277467,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "62",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "62A",
-       "types": [
-        "A19N",
-        "A20N",
-        "A21N",
-        "A220",
-        "A318",
-        "A319",
-        "A320",
-        "A321",
-        "B38M",
-        "B39M",
-        "B722",
-        "B732",
-        "B733",
-        "B734",
-        "B735",
-        "B736",
-        "B737",
-        "B738",
-        "B739",
-        "B752",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "closed": true
-      },
-      {
-       "designator": "62B",
-       "types": [],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/62B",
-     "label": "62B",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.599161,
-     "lon": 37.278328,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "62B",
-       "types": [],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/63",
-     "label": "63",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.600158,
-     "lon": 37.275926,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "63",
-       "types": [
-        "A124",
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "A345",
-        "A359",
-        "B748",
-        "B772",
-        "B773",
-        "B77L",
-        "B788"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "63A",
-       "types": [
-        "A332",
-        "A333",
-        "A338",
-        "A343",
-        "AN12",
-        "AN22",
-        "B762",
-        "B763",
-        "B772",
-        "B788",
-        "IL76",
-        "IL96",
-        "SU95"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/64",
-     "label": "64",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.601797,
-     "lon": 37.275297,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "64",
-       "types": [
-        "A338",
-        "A343",
-        "A345",
-        "A359",
-        "AN12",
-        "AN22",
-        "B744",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788",
-        "C130",
-        "C17",
-        "IL76",
-        "IL96"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/65",
-     "label": "65",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.602594,
-     "lon": 37.275231,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "65",
-       "types": [
-        "A338",
-        "A343",
-        "A345",
-        "A359",
-        "AN12",
-        "AN22",
-        "B744",
-        "B772",
-        "B773",
-        "B77L",
-        "B77W",
-        "B788",
-        "C130",
-        "C17",
-        "IL76",
-        "IL96"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "65A",
-       "types": [],
-       "aip_verified": true,
-       "closed": true
-      },
-      {
-       "designator": "65B",
-       "types": [],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/66",
-     "label": "66",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603377,
-     "lon": 37.275346,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "66",
-       "types": [
-        "A21N",
-        "A306",
-        "A310",
-        "A321",
-        "AN12",
-        "AN72",
-        "B762",
-        "B763",
-        "B764",
-        "C130",
-        "C17",
-        "IL76"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      }
-     ]
-    },
-    {
-     "id": "V1/67",
-     "label": "67",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603964,
-     "lon": 37.276731,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "67",
-       "types": [
-        "AT43",
-        "AT72"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "67A",
-       "types": [],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/68",
-     "label": "68",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.604223,
-     "lon": 37.277196,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "68",
-       "types": [
-        "AT43",
-        "AT72"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "68A",
-       "types": [],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/69",
-     "label": "69",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.604449,
-     "lon": 37.277592,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "69",
-       "types": [
-        "AT43",
-        "AT72"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "69A",
-       "types": [],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/7",
+     "id": "D/7",
      "label": "7",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.603891,
-     "lon": 37.288009,
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": "D",
+     "access": null,
+     "lat": 55.594216,
+     "lon": 37.284979,
      "kind": "gate",
      "variants": [
       {
@@ -3775,66 +375,14 @@
      ]
     },
     {
-     "id": "V1/70",
-     "label": "70",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.605405,
-     "lon": 37.277614,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "70",
-       "types": [],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "70A",
-       "types": [],
-       "aip_verified": true,
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/71",
-     "label": "71",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.605666,
-     "lon": 37.277882,
-     "kind": "remote",
-     "variants": [
-      {
-       "designator": "71",
-       "types": [
-        "YK40"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "71A",
-       "types": [
-        "YK40"
-       ],
-       "aip_verified": true,
-       "kind": "remote",
-       "ops": "pax",
-       "closed": true
-      }
-     ]
-    },
-    {
-     "id": "V1/8",
+     "id": "D/8",
      "label": "8",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.604212,
-     "lon": 37.287456,
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": "D",
+     "access": null,
+     "lat": 55.593974,
+     "lon": 37.283923,
      "kind": "gate",
      "variants": [
       {
@@ -3864,12 +412,14 @@
      ]
     },
     {
-     "id": "V1/9",
+     "id": "D/9",
      "label": "9",
-     "zone": "V1",
-     "zone_name": "Внуково-1: терминалы A+B (северо-восток)",
-     "lat": 55.604131,
-     "lon": 37.286701,
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": "D",
+     "access": null,
+     "lat": 55.593762,
+     "lon": 37.283064,
      "kind": "gate",
      "variants": [
       {
@@ -3892,10 +442,84 @@
      ]
     },
     {
-     "id": "V3/1",
+     "id": "SLO/83",
+     "label": "83",
+     "apron": "SLO",
+     "apron_name": "ФГБУ СЛО Россия (база обслуживания Внуково-2)",
+     "terminal": null,
+     "access": "RSD",
+     "lat": 55.600445,
+     "lon": 37.263141,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "83",
+       "types": [],
+       "aip_verified": false
+      }
+     ]
+    },
+    {
+     "id": "SLO/84",
+     "label": "84",
+     "apron": "SLO",
+     "apron_name": "ФГБУ СЛО Россия (база обслуживания Внуково-2)",
+     "terminal": null,
+     "access": "RSD",
+     "lat": 55.601088,
+     "lon": 37.263611,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "84",
+       "types": [],
+       "aip_verified": false
+      }
+     ]
+    },
+    {
+     "id": "SLO/85",
+     "label": "85",
+     "apron": "SLO",
+     "apron_name": "ФГБУ СЛО Россия (база обслуживания Внуково-2)",
+     "terminal": null,
+     "access": "RSD",
+     "lat": 55.601661,
+     "lon": 37.264004,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "85",
+       "types": [],
+       "aip_verified": false
+      }
+     ]
+    },
+    {
+     "id": "SLO/86",
+     "label": "86",
+     "apron": "SLO",
+     "apron_name": "ФГБУ СЛО Россия (база обслуживания Внуково-2)",
+     "terminal": null,
+     "access": "RSD",
+     "lat": 55.602284,
+     "lon": 37.264535,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "86",
+       "types": [],
+       "aip_verified": false
+      }
+     ]
+    },
+    {
+     "id": "SW/1",
      "label": "1",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592851,
      "lon": 37.244995,
      "kind": "remote",
@@ -3910,10 +534,12 @@
      ]
     },
     {
-     "id": "V3/10",
+     "id": "SW/10",
      "label": "10",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592516,
      "lon": 37.245836,
      "kind": "remote",
@@ -3928,10 +554,12 @@
      ]
     },
     {
-     "id": "V3/12",
+     "id": "SW/12",
      "label": "12",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592942,
      "lon": 37.247009,
      "kind": "remote",
@@ -3960,10 +588,12 @@
      ]
     },
     {
-     "id": "V3/13",
+     "id": "SW/13",
      "label": "13",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592757,
      "lon": 37.247745,
      "kind": "remote",
@@ -3992,10 +622,12 @@
      ]
     },
     {
-     "id": "V3/14",
+     "id": "SW/14",
      "label": "14",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592576,
      "lon": 37.248493,
      "kind": "remote",
@@ -4024,10 +656,12 @@
      ]
     },
     {
-     "id": "V3/15",
+     "id": "SW/15",
      "label": "15",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592391,
      "lon": 37.249243,
      "kind": "remote",
@@ -4056,10 +690,12 @@
      ]
     },
     {
-     "id": "V3/16",
+     "id": "SW/16",
      "label": "16",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591688,
      "lon": 37.248954,
      "kind": "remote",
@@ -4074,10 +710,12 @@
      ]
     },
     {
-     "id": "V3/17",
+     "id": "SW/17",
      "label": "17",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591752,
      "lon": 37.248518,
      "kind": "remote",
@@ -4092,10 +730,12 @@
      ]
     },
     {
-     "id": "V3/18",
+     "id": "SW/18",
      "label": "18",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591805,
      "lon": 37.247975,
      "kind": "remote",
@@ -4110,10 +750,12 @@
      ]
     },
     {
-     "id": "V3/19",
+     "id": "SW/19",
      "label": "19",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592001,
      "lon": 37.24754,
      "kind": "remote",
@@ -4128,10 +770,12 @@
      ]
     },
     {
-     "id": "V3/2",
+     "id": "SW/2",
      "label": "2",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592491,
      "lon": 37.244721,
      "kind": "remote",
@@ -4160,10 +804,12 @@
      ]
     },
     {
-     "id": "V3/20",
+     "id": "SW/20",
      "label": "20",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592106,
      "lon": 37.247106,
      "kind": "remote",
@@ -4178,10 +824,12 @@
      ]
     },
     {
-     "id": "V3/21",
+     "id": "SW/21",
      "label": "21",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592214,
      "lon": 37.246704,
      "kind": "remote",
@@ -4196,10 +844,12 @@
      ]
     },
     {
-     "id": "V3/22",
+     "id": "SW/22",
      "label": "22",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592304,
      "lon": 37.24634,
      "kind": "remote",
@@ -4214,10 +864,12 @@
      ]
     },
     {
-     "id": "V3/23",
+     "id": "SW/23",
      "label": "23",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591776,
      "lon": 37.245957,
      "kind": "remote",
@@ -4232,10 +884,12 @@
      ]
     },
     {
-     "id": "V3/24",
+     "id": "SW/24",
      "label": "24",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591686,
      "lon": 37.246328,
      "kind": "remote",
@@ -4250,10 +904,12 @@
      ]
     },
     {
-     "id": "V3/25",
+     "id": "SW/25",
      "label": "25",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591593,
      "lon": 37.246703,
      "kind": "remote",
@@ -4268,10 +924,12 @@
      ]
     },
     {
-     "id": "V3/26",
+     "id": "SW/26",
      "label": "26",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591505,
      "lon": 37.24707,
      "kind": "remote",
@@ -4286,10 +944,12 @@
      ]
     },
     {
-     "id": "V3/29",
+     "id": "SW/29",
      "label": "29",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591098,
      "lon": 37.246265,
      "kind": "remote",
@@ -4304,10 +964,12 @@
      ]
     },
     {
-     "id": "V3/3",
+     "id": "SW/3",
      "label": "3",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592203,
      "lon": 37.244524,
      "kind": "remote",
@@ -4336,10 +998,12 @@
      ]
     },
     {
-     "id": "V3/30",
+     "id": "SW/30",
      "label": "30",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591187,
      "lon": 37.245889,
      "kind": "remote",
@@ -4354,10 +1018,12 @@
      ]
     },
     {
-     "id": "V3/31",
+     "id": "SW/31",
      "label": "31",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591277,
      "lon": 37.245524,
      "kind": "remote",
@@ -4372,10 +1038,12 @@
      ]
     },
     {
-     "id": "V3/32",
+     "id": "SW/32",
      "label": "32",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592128,
      "lon": 37.241248,
      "kind": "remote",
@@ -4390,10 +1058,12 @@
      ]
     },
     {
-     "id": "V3/33",
+     "id": "SW/33",
      "label": "33",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592099,
      "lon": 37.239751,
      "kind": "remote",
@@ -4408,10 +1078,12 @@
      ]
     },
     {
-     "id": "V3/34",
+     "id": "SW/34",
      "label": "34",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592419,
      "lon": 37.24002,
      "kind": "remote",
@@ -4426,10 +1098,12 @@
      ]
     },
     {
-     "id": "V3/35",
+     "id": "SW/35",
      "label": "35",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.593646,
      "lon": 37.253994,
      "kind": "remote",
@@ -4503,10 +1177,12 @@
      ]
     },
     {
-     "id": "V3/36",
+     "id": "SW/36",
      "label": "36",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.59384,
      "lon": 37.253243,
      "kind": "remote",
@@ -4579,10 +1255,12 @@
      ]
     },
     {
-     "id": "V3/37",
+     "id": "SW/37",
      "label": "37",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594006,
      "lon": 37.252641,
      "kind": "remote",
@@ -4655,10 +1333,12 @@
      ]
     },
     {
-     "id": "V3/39",
+     "id": "SW/39",
      "label": "39",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594257,
      "lon": 37.251611,
      "kind": "remote",
@@ -4731,10 +1411,12 @@
      ]
     },
     {
-     "id": "V3/4",
+     "id": "SW/4",
      "label": "4",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591925,
      "lon": 37.244318,
      "kind": "remote",
@@ -4749,10 +1431,12 @@
      ]
     },
     {
-     "id": "V3/41",
+     "id": "SW/41",
      "label": "41",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594579,
      "lon": 37.250306,
      "kind": "remote",
@@ -4833,10 +1517,12 @@
      ]
     },
     {
-     "id": "V3/42",
+     "id": "SW/42",
      "label": "42",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594772,
      "lon": 37.249476,
      "kind": "remote",
@@ -4895,10 +1581,12 @@
      ]
     },
     {
-     "id": "V3/43",
+     "id": "SW/43",
      "label": "43",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595679,
      "lon": 37.250228,
      "kind": "remote",
@@ -4972,10 +1660,12 @@
      ]
     },
     {
-     "id": "V3/44",
+     "id": "SW/44",
      "label": "44",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595406,
      "lon": 37.251261,
      "kind": "remote",
@@ -5062,10 +1752,12 @@
      ]
     },
     {
-     "id": "V3/46",
+     "id": "SW/46",
      "label": "46",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595069,
      "lon": 37.252605,
      "kind": "remote",
@@ -5152,10 +1844,12 @@
      ]
     },
     {
-     "id": "V3/48",
+     "id": "SW/48",
      "label": "48",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594731,
      "lon": 37.253971,
      "kind": "remote",
@@ -5228,10 +1922,12 @@
      ]
     },
     {
-     "id": "V3/5",
+     "id": "SW/5",
      "label": "5",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591696,
      "lon": 37.244146,
      "kind": "remote",
@@ -5246,10 +1942,12 @@
      ]
     },
     {
-     "id": "V3/50",
+     "id": "SW/50",
      "label": "50",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594496,
      "lon": 37.255013,
      "kind": "remote",
@@ -5322,10 +2020,12 @@
      ]
     },
     {
-     "id": "V3/51",
+     "id": "SW/51",
      "label": "51",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594346,
      "lon": 37.255628,
      "kind": "remote",
@@ -5398,10 +2098,12 @@
      ]
     },
     {
-     "id": "V3/52",
+     "id": "SW/52",
      "label": "52",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594164,
      "lon": 37.256374,
      "kind": "remote",
@@ -5474,10 +2176,12 @@
      ]
     },
     {
-     "id": "V3/53",
+     "id": "SW/53",
      "label": "53",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594014,
      "lon": 37.256986,
      "kind": "remote",
@@ -5550,10 +2254,12 @@
      ]
     },
     {
-     "id": "V3/54",
+     "id": "SW/54",
      "label": "54",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.596051,
      "lon": 37.250503,
      "kind": "remote",
@@ -5629,10 +2335,12 @@
      ]
     },
     {
-     "id": "V3/55",
+     "id": "SW/55",
      "label": "55",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595865,
      "lon": 37.251264,
      "kind": "remote",
@@ -5723,10 +2431,12 @@
      ]
     },
     {
-     "id": "V3/56",
+     "id": "SW/56",
      "label": "56",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595711,
      "lon": 37.251897,
      "kind": "remote",
@@ -5815,10 +2525,12 @@
      ]
     },
     {
-     "id": "V3/57",
+     "id": "SW/57",
      "label": "57",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595579,
      "lon": 37.252604,
      "kind": "remote",
@@ -5903,10 +2615,12 @@
      ]
     },
     {
-     "id": "V3/58",
+     "id": "SW/58",
      "label": "58",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595402,
      "lon": 37.253283,
      "kind": "remote",
@@ -5996,10 +2710,12 @@
      ]
     },
     {
-     "id": "V3/59",
+     "id": "SW/59",
      "label": "59",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595241,
      "lon": 37.253961,
      "kind": "remote",
@@ -6075,10 +2791,12 @@
      ]
     },
     {
-     "id": "V3/6",
+     "id": "SW/6",
      "label": "6",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591532,
      "lon": 37.245086,
      "kind": "remote",
@@ -6093,10 +2811,12 @@
      ]
     },
     {
-     "id": "V3/60",
+     "id": "SW/60",
      "label": "60",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595069,
      "lon": 37.254654,
      "kind": "remote",
@@ -6172,10 +2892,12 @@
      ]
     },
     {
-     "id": "V3/61",
+     "id": "SW/61",
      "label": "61",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594868,
      "lon": 37.255378,
      "kind": "remote",
@@ -6251,10 +2973,12 @@
      ]
     },
     {
-     "id": "V3/62",
+     "id": "SW/62",
      "label": "62",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594708,
      "lon": 37.256022,
      "kind": "remote",
@@ -6330,10 +3054,12 @@
      ]
     },
     {
-     "id": "V3/63",
+     "id": "SW/63",
      "label": "63",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594519,
      "lon": 37.256764,
      "kind": "remote",
@@ -6409,10 +3135,12 @@
      ]
     },
     {
-     "id": "V3/64",
+     "id": "SW/64",
      "label": "64",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594363,
      "lon": 37.257403,
      "kind": "remote",
@@ -6488,10 +3216,12 @@
      ]
     },
     {
-     "id": "V3/65",
+     "id": "SW/65",
      "label": "65",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.594236,
      "lon": 37.258117,
      "kind": "remote",
@@ -6547,10 +3277,12 @@
      ]
     },
     {
-     "id": "V3/66",
+     "id": "SW/66",
      "label": "66",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.596063,
      "lon": 37.255226,
      "kind": "remote",
@@ -6625,10 +3357,12 @@
      ]
     },
     {
-     "id": "V3/67",
+     "id": "SW/67",
      "label": "67",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595876,
      "lon": 37.255978,
      "kind": "remote",
@@ -6703,10 +3437,12 @@
      ]
     },
     {
-     "id": "V3/68",
+     "id": "SW/68",
      "label": "68",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595726,
      "lon": 37.256591,
      "kind": "remote",
@@ -6788,10 +3524,12 @@
      ]
     },
     {
-     "id": "V3/69",
+     "id": "SW/69",
      "label": "69",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595538,
      "lon": 37.257356,
      "kind": "remote",
@@ -6866,10 +3604,12 @@
      ]
     },
     {
-     "id": "V3/7",
+     "id": "SW/7",
      "label": "7",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.591778,
      "lon": 37.245273,
      "kind": "remote",
@@ -6884,10 +3624,12 @@
      ]
     },
     {
-     "id": "V3/70",
+     "id": "SW/70",
      "label": "70",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595385,
      "lon": 37.257981,
      "kind": "remote",
@@ -6969,10 +3711,12 @@
      ]
     },
     {
-     "id": "V3/71",
+     "id": "SW/71",
      "label": "71",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.5952,
      "lon": 37.258754,
      "kind": "remote",
@@ -7047,10 +3791,12 @@
      ]
     },
     {
-     "id": "V3/72",
+     "id": "SW/72",
      "label": "72",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595041,
      "lon": 37.25939,
      "kind": "remote",
@@ -7132,10 +3878,12 @@
      ]
     },
     {
-     "id": "V3/73",
+     "id": "SW/73",
      "label": "73",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.596472,
      "lon": 37.255496,
      "kind": "remote",
@@ -7226,10 +3974,12 @@
      ]
     },
     {
-     "id": "V3/74",
+     "id": "SW/74",
      "label": "74",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.596265,
      "lon": 37.256341,
      "kind": "remote",
@@ -7320,10 +4070,12 @@
      ]
     },
     {
-     "id": "V3/75",
+     "id": "SW/75",
      "label": "75",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.596078,
      "lon": 37.2571,
      "kind": "remote",
@@ -7426,10 +4178,12 @@
      ]
     },
     {
-     "id": "V3/76",
+     "id": "SW/76",
      "label": "76",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595872,
      "lon": 37.25806,
      "kind": "remote",
@@ -7523,10 +4277,12 @@
      ]
     },
     {
-     "id": "V3/77",
+     "id": "SW/77",
      "label": "77",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595672,
      "lon": 37.258876,
      "kind": "remote",
@@ -7620,10 +4376,12 @@
      ]
     },
     {
-     "id": "V3/78",
+     "id": "SW/78",
      "label": "78",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595447,
      "lon": 37.259807,
      "kind": "remote",
@@ -7717,10 +4475,12 @@
      ]
     },
     {
-     "id": "V3/8",
+     "id": "SW/8",
      "label": "8",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592023,
      "lon": 37.24546,
      "kind": "remote",
@@ -7735,10 +4495,12 @@
      ]
     },
     {
-     "id": "V3/9",
+     "id": "SW/9",
      "label": "9",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.592267,
      "lon": 37.245645,
      "kind": "remote",
@@ -7753,10 +4515,12 @@
      ]
     },
     {
-     "id": "V3/90",
+     "id": "SW/90",
      "label": "90",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.597809,
      "lon": 37.250198,
      "kind": "remote",
@@ -7815,10 +4579,12 @@
      ]
     },
     {
-     "id": "V3/92",
+     "id": "SW/92",
      "label": "92",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.597333,
      "lon": 37.249828,
      "kind": "remote",
@@ -7876,10 +4642,12 @@
      ]
     },
     {
-     "id": "V3/93",
+     "id": "SW/93",
      "label": "93",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.596943,
      "lon": 37.249542,
      "kind": "remote",
@@ -8024,10 +4792,12 @@
      ]
     },
     {
-     "id": "V3/94",
+     "id": "SW/94",
      "label": "94",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.596566,
      "lon": 37.249239,
      "kind": "remote",
@@ -8097,10 +4867,12 @@
      ]
     },
     {
-     "id": "V3/95",
+     "id": "SW/95",
      "label": "95",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.596041,
      "lon": 37.248853,
      "kind": "remote",
@@ -8240,10 +5012,12 @@
      ]
     },
     {
-     "id": "V3/96",
+     "id": "SW/96",
      "label": "96",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595686,
      "lon": 37.248588,
      "kind": "remote",
@@ -8313,10 +5087,12 @@
      ]
     },
     {
-     "id": "V3/97",
+     "id": "SW/97",
      "label": "97",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595395,
      "lon": 37.248441,
      "kind": "remote",
@@ -8364,10 +5140,12 @@
      ]
     },
     {
-     "id": "V3/98",
+     "id": "SW/98",
      "label": "98",
-     "zone": "V3",
-     "zone_name": "Внуково-3 (юго-запад)",
+     "apron": "SW",
+     "apron_name": "Юго-западный куст: Внуково-2 + Внуково-3",
+     "terminal": null,
+     "access": null,
      "lat": 55.595117,
      "lon": 37.248161,
      "kind": "remote",
@@ -8447,6 +5225,3857 @@
        "ops": "pax"
       }
      ]
+    },
+    {
+     "id": "VNKOVO1/1",
+     "label": "1",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602393,
+     "lon": 37.290404,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "1",
+       "types": [
+        "A20N",
+        "A21N",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/10",
+     "label": "10",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603864,
+     "lon": 37.286187,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "10",
+       "types": [
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/11",
+     "label": "11",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603557,
+     "lon": 37.285825,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "11",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/12",
+     "label": "12",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.6031,
+     "lon": 37.285123,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "12",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/13",
+     "label": "13",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602704,
+     "lon": 37.284727,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "13",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/14",
+     "label": "14",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602155,
+     "lon": 37.284609,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "14",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A346",
+        "A359",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B741",
+        "B744",
+        "B747",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      },
+      {
+       "designator": "14A",
+       "types": [],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      },
+      {
+       "designator": "14B",
+       "types": [],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/15",
+     "label": "15",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.601758,
+     "lon": 37.283766,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "15",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A346",
+        "A359",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B741",
+        "B744",
+        "B747",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      },
+      {
+       "designator": "15A",
+       "types": [],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      },
+      {
+       "designator": "15B",
+       "types": [],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/16",
+     "label": "16",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.601519,
+     "lon": 37.282678,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "16",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/17",
+     "label": "17",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.601473,
+     "lon": 37.281481,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "17",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/18",
+     "label": "18",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.601769,
+     "lon": 37.280495,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "18",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B741",
+        "B744",
+        "B747",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      },
+      {
+       "designator": "18A",
+       "types": [],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/19",
+     "label": "19",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602207,
+     "lon": 37.279933,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "19",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "B38M",
+        "B39M",
+        "B722",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B747",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "B772",
+        "B77L",
+        "B788"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/2",
+     "label": "2",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602117,
+     "lon": 37.289694,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "2",
+       "types": [
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "B744",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/20",
+     "label": "20",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602724,
+     "lon": 37.279778,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "20",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/21",
+     "label": "21",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603198,
+     "lon": 37.279906,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "21",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B762",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/22",
+     "label": "22",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603861,
+     "lon": 37.280359,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "22",
+       "types": [
+        "A306",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A346",
+        "A359",
+        "B741",
+        "B744",
+        "B747",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/23",
+     "label": "23",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.604134,
+     "lon": 37.281355,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "23",
+       "types": [
+        "A306",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A346",
+        "A359",
+        "B741",
+        "B744",
+        "B747",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788",
+        "IL62",
+        "IL76",
+        "IL96"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      },
+      {
+       "designator": "23A",
+       "types": [
+        "A21N",
+        "A306",
+        "A310",
+        "A321",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A346",
+        "A359",
+        "A388",
+        "B741",
+        "B744",
+        "B747",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/24",
+     "label": "24",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.604344,
+     "lon": 37.28215,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "24",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      },
+      {
+       "designator": "24A",
+       "types": [
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "B744",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/25",
+     "label": "25",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.604518,
+     "lon": 37.282781,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "25",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/26",
+     "label": "26",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.604786,
+     "lon": 37.283443,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "26",
+       "types": [
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      },
+      {
+       "designator": "26A",
+       "types": [
+        "A21N",
+        "A306",
+        "A310",
+        "A321",
+        "B38M",
+        "B39M",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/27",
+     "label": "27",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.605058,
+     "lon": 37.283926,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "27",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/28",
+     "label": "28",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.605267,
+     "lon": 37.284522,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "28",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/29",
+     "label": "29",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.605741,
+     "lon": 37.284844,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "29",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/3",
+     "label": "3",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602117,
+     "lon": 37.288821,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "3",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/30",
+     "label": "30",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.606028,
+     "lon": 37.283964,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "30",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/31",
+     "label": "31",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.606381,
+     "lon": 37.283612,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "31",
+       "types": [
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "B744",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      },
+      {
+       "designator": "31A",
+       "types": [],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "intl",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/32",
+     "label": "32",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.606553,
+     "lon": 37.281769,
+     "kind": "cargo",
+     "variants": [
+      {
+       "designator": "32",
+       "types": [
+        "A124",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "AN12",
+        "AN22",
+        "B744",
+        "B772",
+        "B77L",
+        "B788",
+        "C130",
+        "C17",
+        "IL76",
+        "IL96"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      },
+      {
+       "designator": "32C",
+       "types": [
+        "AT43",
+        "AT72",
+        "B732",
+        "B733",
+        "B735",
+        "CRJ2",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      },
+      {
+       "designator": "32D",
+       "types": [],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      },
+      {
+       "designator": "32E",
+       "types": [],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/33",
+     "label": "33",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.607005,
+     "lon": 37.280973,
+     "kind": "cargo",
+     "variants": [
+      {
+       "designator": "33",
+       "types": [
+        "A21N",
+        "A306",
+        "A310",
+        "A321",
+        "AN12",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "IL76",
+        "SU95",
+        "T204"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      },
+      {
+       "designator": "33A",
+       "types": [],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/34",
+     "label": "34",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.607376,
+     "lon": 37.280341,
+     "kind": "cargo",
+     "variants": [
+      {
+       "designator": "34",
+       "types": [
+        "A21N",
+        "A306",
+        "A321",
+        "AN12",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "B764",
+        "IL76",
+        "SU95",
+        "T204"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      },
+      {
+       "designator": "34A",
+       "types": [
+        "A332",
+        "A333",
+        "A343",
+        "B772",
+        "B77L",
+        "B788",
+        "IL96"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      },
+      {
+       "designator": "34B",
+       "types": [],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/35",
+     "label": "35",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.607728,
+     "lon": 37.27965,
+     "kind": "cargo",
+     "variants": [
+      {
+       "designator": "35",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "AN12",
+        "B38M",
+        "B39M",
+        "B722",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B762",
+        "C130",
+        "C17",
+        "IL76",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      },
+      {
+       "designator": "35A",
+       "types": [],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/36",
+     "label": "36",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.606983,
+     "lon": 37.277733,
+     "kind": "cargo",
+     "variants": [
+      {
+       "designator": "36",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/37",
+     "label": "37",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.6066,
+     "lon": 37.278405,
+     "kind": "cargo",
+     "variants": [
+      {
+       "designator": "37",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      },
+      {
+       "designator": "37A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/37A",
+     "label": "37A",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.606218,
+     "lon": 37.279066,
+     "kind": "cargo",
+     "variants": [
+      {
+       "designator": "37A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "cargo",
+       "ops": "cargo"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/38",
+     "label": "38",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.605725,
+     "lon": 37.279611,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "38",
+       "types": [
+        "A21N",
+        "A306",
+        "A310",
+        "A321",
+        "B38M",
+        "B39M",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "38A",
+       "types": [
+        "A124",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A346",
+        "A359",
+        "A388",
+        "AN12",
+        "AN22",
+        "B744",
+        "B748",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788",
+        "IL96"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "38B",
+       "types": [
+        "A21N",
+        "A306",
+        "A310",
+        "A321",
+        "B38M",
+        "B39M",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "38C",
+       "types": [
+        "A124",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A346",
+        "A359",
+        "A388",
+        "AN12",
+        "AN22",
+        "B744",
+        "B748",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788",
+        "IL96"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "38D",
+       "types": [
+        "CRJ2"
+       ],
+       "aip_verified": true,
+       "closed": true
+      },
+      {
+       "designator": "38E",
+       "types": [
+        "CRJ2"
+       ],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/39",
+     "label": "39",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.605346,
+     "lon": 37.278948,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "39",
+       "types": [
+        "A21N",
+        "A306",
+        "A310",
+        "A321",
+        "B38M",
+        "B39M",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "39A",
+       "types": [
+        "CRJ2"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "39B",
+       "types": [
+        "CRJ2"
+       ],
+       "aip_verified": true,
+       "closed": true
+      },
+      {
+       "designator": "39C",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/4",
+     "label": "4",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602426,
+     "lon": 37.288026,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "4",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B762"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      },
+      {
+       "designator": "4A",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      },
+      {
+       "designator": "4B",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/40",
+     "label": "40",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.604918,
+     "lon": 37.277939,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "40",
+       "types": [
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "B744",
+        "B772",
+        "B77L",
+        "B788"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "40A",
+       "types": [],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "40B",
+       "types": [],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/41",
+     "label": "41",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603783,
+     "lon": 37.277448,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "41",
+       "types": [
+        "AT43",
+        "AT72",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "41A",
+       "types": [
+        "AT43",
+        "AT72",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/42",
+     "label": "42",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603338,
+     "lon": 37.27732,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "42",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "42A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/43",
+     "label": "43",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602883,
+     "lon": 37.277331,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "43",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "43A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/44",
+     "label": "44",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602382,
+     "lon": 37.277275,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "44",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "44A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/45",
+     "label": "45",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.601906,
+     "lon": 37.277361,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "45",
+       "types": [
+        "A19N",
+        "A318",
+        "A319",
+        "AT72",
+        "B732",
+        "B733",
+        "B735",
+        "B736",
+        "B737",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "45A",
+       "types": [
+        "A19N",
+        "A318",
+        "A319",
+        "AT72",
+        "B732",
+        "B733",
+        "B735",
+        "B736",
+        "B737",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/46",
+     "label": "46",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.601397,
+     "lon": 37.277592,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "46",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "46A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/47",
+     "label": "47",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600338,
+     "lon": 37.279241,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "47",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/48",
+     "label": "48",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600142,
+     "lon": 37.280049,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "48",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/49",
+     "label": "49",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600039,
+     "lon": 37.280979,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "49",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/5",
+     "label": "5",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602941,
+     "lon": 37.288173,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "5",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A306",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "B753",
+        "B762",
+        "B763"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      },
+      {
+       "designator": "5A",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      },
+      {
+       "designator": "5B",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/50",
+     "label": "50",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600052,
+     "lon": 37.28191,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "50",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/51",
+     "label": "51",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600096,
+     "lon": 37.282846,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "51",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "51A",
+       "types": [
+        "AT43",
+        "AT72",
+        "B732",
+        "B735",
+        "CRJ2",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "closed": true
+      },
+      {
+       "designator": "51B",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/51A",
+     "label": "51A",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600149,
+     "lon": 37.283613,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "51A",
+       "types": [
+        "AT43",
+        "AT72",
+        "B732",
+        "B735",
+        "CRJ2",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/52",
+     "label": "52",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.599431,
+     "lon": 37.284722,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "52",
+       "types": [
+        "AT43",
+        "AT72",
+        "B732",
+        "B733",
+        "B735",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/53",
+     "label": "53",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.599822,
+     "lon": 37.284494,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "53",
+       "types": [
+        "AT43",
+        "AT72",
+        "B732",
+        "B735",
+        "CRJ2",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/54",
+     "label": "54",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600216,
+     "lon": 37.285509,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "54",
+       "types": [
+        "AT43",
+        "AT72",
+        "B732",
+        "B735",
+        "CRJ2",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/55",
+     "label": "55",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600457,
+     "lon": 37.285945,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "55",
+       "types": [
+        "AT43",
+        "AT72",
+        "B732",
+        "B735",
+        "CRJ2"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/56",
+     "label": "56",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600798,
+     "lon": 37.286569,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "56",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "56A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/56A",
+     "label": "56A",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.601127,
+     "lon": 37.287168,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "56A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/57",
+     "label": "57",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.598844,
+     "lon": 37.282766,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "57",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "AT43",
+        "AT72",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/58",
+     "label": "58",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.598806,
+     "lon": 37.28208,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "58",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "AT43",
+        "AT72",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "58A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "AT43",
+        "AT72",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/59",
+     "label": "59",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.598775,
+     "lon": 37.281254,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "59",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "AT43",
+        "AT72",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "59A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "AT43",
+        "AT72",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/6",
+     "label": "6",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603419,
+     "lon": 37.288567,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "6",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A310",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/60",
+     "label": "60",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.598802,
+     "lon": 37.280509,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "60",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "AT43",
+        "AT72",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "60A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "AT43",
+        "AT72",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/61",
+     "label": "61",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.598897,
+     "lon": 37.279639,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "61",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "AT43",
+        "AT72",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "61A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "AT43",
+        "AT72",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "61B",
+       "types": [],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/61B",
+     "label": "61B",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.599018,
+     "lon": 37.278976,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "61B",
+       "types": [],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/62",
+     "label": "62",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.599396,
+     "lon": 37.277467,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "62",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "62A",
+       "types": [
+        "A19N",
+        "A20N",
+        "A21N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "B38M",
+        "B39M",
+        "B722",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "B739",
+        "B752",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "closed": true
+      },
+      {
+       "designator": "62B",
+       "types": [],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/62B",
+     "label": "62B",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.599161,
+     "lon": 37.278328,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "62B",
+       "types": [],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/63",
+     "label": "63",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.600158,
+     "lon": 37.275926,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "63",
+       "types": [
+        "A124",
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "B748",
+        "B772",
+        "B773",
+        "B77L",
+        "B788"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "63A",
+       "types": [
+        "A332",
+        "A333",
+        "A338",
+        "A343",
+        "AN12",
+        "AN22",
+        "B762",
+        "B763",
+        "B772",
+        "B788",
+        "IL76",
+        "IL96",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/64",
+     "label": "64",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.601797,
+     "lon": 37.275297,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "64",
+       "types": [
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "AN12",
+        "AN22",
+        "B744",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788",
+        "C130",
+        "C17",
+        "IL76",
+        "IL96"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/65",
+     "label": "65",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.602594,
+     "lon": 37.275231,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "65",
+       "types": [
+        "A338",
+        "A343",
+        "A345",
+        "A359",
+        "AN12",
+        "AN22",
+        "B744",
+        "B772",
+        "B773",
+        "B77L",
+        "B77W",
+        "B788",
+        "C130",
+        "C17",
+        "IL76",
+        "IL96"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "65A",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      },
+      {
+       "designator": "65B",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/66",
+     "label": "66",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603377,
+     "lon": 37.275346,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "66",
+       "types": [
+        "A21N",
+        "A306",
+        "A310",
+        "A321",
+        "AN12",
+        "AN72",
+        "B762",
+        "B763",
+        "B764",
+        "C130",
+        "C17",
+        "IL76"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/67",
+     "label": "67",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603964,
+     "lon": 37.276731,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "67",
+       "types": [
+        "AT43",
+        "AT72"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "67A",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/68",
+     "label": "68",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.604223,
+     "lon": 37.277196,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "68",
+       "types": [
+        "AT43",
+        "AT72"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "68A",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/69",
+     "label": "69",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.604449,
+     "lon": 37.277592,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "69",
+       "types": [
+        "AT43",
+        "AT72"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "69A",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/7",
+     "label": "7",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.603891,
+     "lon": 37.288009,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "7",
+       "types": [
+        "A318",
+        "A319",
+        "A320",
+        "AT72",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/70",
+     "label": "70",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.605405,
+     "lon": 37.277614,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "70",
+       "types": [],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "70A",
+       "types": [],
+       "aip_verified": true,
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/71",
+     "label": "71",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.605666,
+     "lon": 37.277882,
+     "kind": "remote",
+     "variants": [
+      {
+       "designator": "71",
+       "types": [
+        "YK40"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax"
+      },
+      {
+       "designator": "71A",
+       "types": [
+        "YK40"
+       ],
+       "aip_verified": true,
+       "kind": "remote",
+       "ops": "pax",
+       "closed": true
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/8",
+     "label": "8",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.604212,
+     "lon": 37.287456,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "8",
+       "types": [
+        "A19N",
+        "A20N",
+        "A220",
+        "A318",
+        "A319",
+        "A320",
+        "B38M",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "B736",
+        "B737",
+        "B738",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO1/9",
+     "label": "9",
+     "apron": "VNKOVO1",
+     "apron_name": "Внуково-1",
+     "terminal": null,
+     "access": null,
+     "lat": 55.604131,
+     "lon": 37.286701,
+     "kind": "gate",
+     "variants": [
+      {
+       "designator": "9",
+       "types": [
+        "A318",
+        "A319",
+        "A320",
+        "B732",
+        "B733",
+        "B734",
+        "B735",
+        "SU95"
+       ],
+       "aip_verified": true,
+       "kind": "gate",
+       "scope": "dom",
+       "ops": "pax"
+      }
+     ]
+    },
+    {
+     "id": "VNKOVO5/501",
+     "label": "501",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.597244,
+     "lon": 37.295681,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "501",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "D",
+     "classes": "Tu-214 and below"
+    },
+    {
+     "id": "VNKOVO5/502",
+     "label": "502",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.597436,
+     "lon": 37.296553,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "502",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "E",
+     "classes": "Il-96 and below"
+    },
+    {
+     "id": "VNKOVO5/503",
+     "label": "503",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.597633,
+     "lon": 37.297417,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "503",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "D",
+     "classes": "Tu-214 and below"
+    },
+    {
+     "id": "VNKOVO5/504",
+     "label": "504",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.597794,
+     "lon": 37.298272,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "504",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "D",
+     "classes": "Tu-214 and below"
+    },
+    {
+     "id": "VNKOVO5/505",
+     "label": "505",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.597958,
+     "lon": 37.299125,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "505",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "D",
+     "classes": "Tu-214 and below"
+    },
+    {
+     "id": "VNKOVO5/506",
+     "label": "506",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.598011,
+     "lon": 37.299697,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "506",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "C",
+     "classes": "An-148 and below"
+    },
+    {
+     "id": "VNKOVO5/507",
+     "label": "507",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.597225,
+     "lon": 37.296492,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "507",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "D",
+     "classes": "Tu-214 and below"
+    },
+    {
+     "id": "VNKOVO5/508",
+     "label": "508",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.597333,
+     "lon": 37.297239,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "508",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "D",
+     "classes": "Tu-214 and below"
+    },
+    {
+     "id": "VNKOVO5/509",
+     "label": "509",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.597383,
+     "lon": 37.297978,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "509",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "D",
+     "classes": "Tu-214 and below"
+    },
+    {
+     "id": "VNKOVO5/510",
+     "label": "510",
+     "apron": "VNKOVO5",
+     "apron_name": "Внуково-5 (МЧС РФ)",
+     "terminal": null,
+     "access": null,
+     "lat": 55.597514,
+     "lon": 37.298708,
+     "kind": null,
+     "variants": [
+      {
+       "designator": "510",
+       "types": [],
+       "aip_verified": true,
+       "aip_source": "AIP override"
+      }
+     ],
+     "max_code": "C",
+     "classes": "An-148 and below"
     }
    ],
    "startups": [
@@ -8680,16 +9309,16 @@
     }
    ],
    "aip_only_no_geometry": [
-    "V3:11",
-    "V3:27",
-    "V3:28",
-    "V3:38",
-    "V3:40",
-    "V3:40A",
-    "V3:45",
-    "V3:47",
-    "V3:49",
-    "V3:91"
+    "SW:11",
+    "SW:27",
+    "SW:28",
+    "SW:38",
+    "SW:40",
+    "SW:40A",
+    "SW:45",
+    "SW:47",
+    "SW:49",
+    "SW:91"
    ],
    "unassigned_geometry": []
   }
