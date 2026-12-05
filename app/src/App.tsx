@@ -24,7 +24,11 @@ const TEST_ARP: Record<string, [number, number]> = {
   EGGL: [53.8659, -1.6606], // Лидс/Брэдфорд
   EGLL: [51.47, -0.4543], // Хитроу
   EDDF: [50.0379, 8.5622], // Франкфурт
+  EDDM: [48.3538, 11.7861], // Мюнхен
   LFPG: [49.0097, 2.5479], // Шарль-де-Голль
+  EHAM: [52.3105, 4.7683], // Амстердам
+  LOWW: [48.1103, 16.5697], // Вена
+  LTFM: [40.9769, 28.8146], // Стамбул
 };
 
 const APRON_SHORT: Record<string, string> = {
@@ -79,12 +83,22 @@ export default function App() {
   );
 
   const arrivalIcao = testMode ? testIcao.trim().toUpperCase() : AIRPORT_ICAO;
-  const radiusCenter: [number, number] = testMode ? (TEST_ARP[arrivalIcao] ?? arp) : arp;
+  // КТА тест-порта: если порта нет в ARP-карте — радиус-фильтр отключается (ТЗ-фолбэк)
+  const testArp = testMode ? TEST_ARP[arrivalIcao] : undefined;
+  const radiusCenter: [number, number] | null = testMode
+    ? testArp ?? null
+    : arp;
 
   const arrivals = useMemo(() => {
     if (!data) return [];
-    return data.pilots
-      .filter((p) => p.flight_plan?.arrival === arrivalIcao)
+    const base = data.pilots.filter((p) => p.flight_plan?.arrival === arrivalIcao);
+    if (!radiusCenter) {
+      // нет КТА — без фильтра радиуса; первыми стоящие (GS меньше — ближе к делу)
+      return base
+        .map((pilot) => ({ pilot, dist: NaN }))
+        .sort((a, b) => Number(a.pilot.groundspeed) - Number(b.pilot.groundspeed));
+    }
+    return base
       .map((p) => ({
         pilot: p,
         dist: distNm(radiusCenter[0], radiusCenter[1], p.latitude, p.longitude),
@@ -169,11 +183,11 @@ export default function App() {
           </label>
           {testMode && (
             <input
-              className="num"
+              className="icao"
               maxLength={4}
               value={testIcao}
               onChange={(e) => setTestIcao(e.target.value.toUpperCase())}
-              title="ICAO тест-порта (EGGL — Лидс, EGLL — Хитроу, EDDF — Франкфурт, LFPG — Шарль-де-Голль)"
+              title="ICAO тест-порта: EGGL Лидс · EGLL Хитроу · EDDF Франкфурт · EDDM Мюнхен · LFPG Шарль-де-Голль · EHAM Амстердам · LOWW Вена · LTFM Стамбул. Порты вне карты — без радиус-фильтра."
             />
           )}
           <span className="dim">UTC {utc}</span>
@@ -258,7 +272,8 @@ export default function App() {
           <h2>
             Прибытия {testMode ? `${arrivalIcao} → ${AIRPORT_ICAO} ` : ''}
             ({arrivals.length}
-            {radiusOnly ? `, ≤${radiusNm} NM` : ''})
+            {radiusOnly && radiusCenter ? `, ≤${radiusNm} NM` : ''}
+            {testMode && !radiusCenter ? ', КТА нет в карте — без радиуса' : ''})
           </h2>
           <table className="list">
             <thead>
@@ -287,7 +302,7 @@ export default function App() {
                       {VIA_TAG[res.via] && <span className="tag">{VIA_TAG[res.via]}</span>}
                     </td>
                     <td>{pilot.flight_plan?.departure || '—'}</td>
-                    <td>{dist.toFixed(1)}</td>
+                    <td>{Number.isNaN(dist) ? '—' : dist.toFixed(1)}</td>
                     <td>{Math.round(Number(pilot.groundspeed))}</td>
                     <td>{a ? a.designator : ''}</td>
                   </tr>

@@ -69,6 +69,7 @@ button.mini { padding: 1px 6px; font-size: 11px; }
 .row { display: flex; gap: 6px; }
 .row input { flex: 1; min-width: 0; }
 .num { width: 44px; }
+.icao { width: 62px; letter-spacing: 1px; text-transform: uppercase; }
 .col label { display: block; margin: 6px 0; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
