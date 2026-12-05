@@ -109,6 +109,8 @@ table.list { width: 100%; border-collapse: collapse; }
   padding: 3px 6px;
 }
 .list td { padding: 4px 6px; border-bottom: 1px solid var(--border); cursor: pointer; vertical-align: top; }
+.wake { color: var(--accent); }
+.wake svg { display: block; }
 .list tbody tr:hover { background: var(--panel2); }
 .list tr.selected { background: #33362c; }
 .list tr.occ td { color: var(--dim); }

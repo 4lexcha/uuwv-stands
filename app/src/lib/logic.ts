@@ -168,7 +168,7 @@ export function recommendFor(
   notamTokens: Set<string>,
   ops: OpsRules,
   assignments: Record<string, { placeId: string; designator: string; ts: number }>,
-): { recs: Recommendation[]; resolved: ResolvedType; debug: { raw: number; unique: number } } {
+): { recs: Recommendation[]; resolved: ResolvedType; debug: { raw: number; unique: number; fallback?: boolean } } {
   const resolved = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
   const isRsd = pilot.callsign.startsWith('RSD');
   const { charter, via: charterVia } = detectCharter(pilot, ops);
@@ -267,14 +267,66 @@ export function recommendFor(
     seen.add(r.place.id);
     return true;
   });
+  // фулпруф: пусто после всех фильтров — весь свободный пул вне типовых ограничений
+  let finalRecs = unique.slice(0, 12);
+  if (finalRecs.length === 0) {
+    finalRecs = fallbackRecs(pilot, airport, occupied, assignedPlaceIds, notamTokens).slice(0, 12);
+  }
   return {
-    recs: unique.slice(0, 12),
+    recs: finalRecs,
     resolved,
-    debug: { raw: recs.length, unique: unique.length },
+    debug: { raw: recs.length, unique: unique.length, fallback: finalRecs.length > 0 && unique.length === 0 },
   };
 }
 
-// --- спец-справочник всех типов мест (для слоя точного совпадения) ---
+// --- глобальный тип (wake): из суффикса флейтплана /L /M /H /J, иначе из кода ИКАО ---
+
+export type WakeCat = 'L' | 'M' | 'H' | 'J';
+
+export function wakeCategory(p: Pilot): WakeCat {
+  const acft = (p.flight_plan?.aircraft ?? '').toUpperCase();
+  const m = acft.match(/\/([LMHJ])\s*$/);
+  if (m) return m[1] as WakeCat;
+  const short = p.flight_plan?.aircraft_short ?? '';
+  const code = tr.wing_code[short];
+  if (code === 'A' || code === 'B') return 'L';
+  if (code === 'F') return 'J';
+  if (code === 'D' || code === 'E') return 'H';
+  return 'M';
+}
+
+// --- фулпруф: если после всех фильтров пусто — весь свободный пул (вне типовых ограничений) ---
+
+function fallbackRecs(
+  pilot: Pilot,
+  airport: AirportData,
+  occupied: Map<string, { pilot: Pilot; designator: string }>,
+  assignedPlaceIds: Set<string>,
+  notamTokens: Set<string>,
+): Recommendation[] {
+  const recs: Recommendation[] = [];
+  for (const place of airport.places) {
+    if (place.closed) continue;
+    if (occupied.has(place.id) || assignedPlaceIds.has(place.id)) continue;
+    if (place.access === 'RSD' && !pilot.callsign.startsWith('RSD')) continue;
+    if (place.lat == null || place.lon == null) continue;
+    const d = distNm(pilot.latitude, pilot.longitude, place.lat, place.lon);
+    for (const v of place.variants) {
+      if (v.closed || v.closed_notam) continue;
+      if (notamCloses(v, place, notamTokens)) continue;
+      if (!seasonOpen(v.seasonal)) continue;
+      recs.push({ place, variant: v, distanceNm: d, reason: 'вне типовых ограничений', apronPriority: 0 });
+      break;
+    }
+  }
+  recs.sort((a, b) => {
+    const ka = KIND_RANK[a.place.kind ?? ''] ?? 3;
+    const kb = KIND_RANK[b.place.kind ?? ''] ?? 3;
+    if (ka !== kb) return ka - kb;
+    return a.distanceNm - b.distanceNm;
+  });
+  return recs;
+}
 
 export function collectSpecTypes(airport: AirportData): Set<string> {
   const s = new Set<string>();

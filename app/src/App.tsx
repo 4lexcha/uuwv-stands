@@ -9,9 +9,37 @@ import {
   detectCharter,
   recommendFor,
   resolveAircraft,
+  wakeCategory,
 } from './lib/logic';
+import type { WakeCat } from './lib/logic';
 import { parseNotamBrief } from './lib/notam';
 import { distNm } from './lib/geo';
+
+// Иконки глобального типа (Light / Medium / Heavy / Jumbo)
+function TypeIcon({ cat }: { cat: WakeCat }) {
+  const title = { L: 'Light', M: 'Medium', H: 'Heavy', J: 'Jumbo' }[cat];
+  const paths: Record<WakeCat, JSX.Element> = {
+    // перо (Light)
+    L: <path d="M13.5 2.5C9.5 2.5 4.5 6.5 3 12c-.3 1.2.6 2 1.8 1.7l2.7-.8-.9 2.6c-.4 1.1.7 1.9 1.7 1.4C11 15 14.5 9 13.5 2.5z M3.5 15.5 11 8l-7.5 5.5z" />,
+    // полумесяц (Medium)
+    M: <path d="M14.5 2.5c-.8 5.5-4.5 9.5-10.5 10.5 3.5 2.5 8.5 1 10.5-3 .9-1.9 1-5.3 0-7.5z M2.5 15.5c3-1 6-3.5 7.5-6.5-2.5 1.5-5 4-7.5 6.5z" />,
+    // гиря KG (Heavy)
+    H: (
+      <>
+        <path d="M6 1.5h4c.6 0 1 .4 1 1v2.6c1.8.9 3 2.8 3 4.9 0 3.3-2.7 6-6 6s-6-2.7-6-6c0-2.1 1.2-4 3-4.9V2.5c0-.6.4-1 1-1z" />
+        <text x="8" y="11.5" textAnchor="middle" fontSize="5" fontWeight="bold" fill="var(--bg)" stroke="none">KG</text>
+      </>
+    ),
+    // слон (Jumbo)
+    J: <path d="M12.5 5.5c0-2.3-2-4.2-4.4-4.2-2.5 0-4.5 1.9-4.6 4.3v4.9c0 .4-.3.7-.7.7-.4 0-.7-.3-.8-.7.5-.6.5-1.5-.2-1.9-.6-.4-1.4-.2-1.8.4-.3.5-.2 1.2.2 1.6.5.5 1.3.9 2.4.9.6 1.4 1.9 2.3 3.5 2.3v-1.6c-.6 0-1-.4-1-1v-.9h1.2v1.6c0 .9.8 1.6 1.7 1.6v-2.7c2.5-.4 4.5-2.4 4.5-5z" />,
+  };
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" stroke="none">
+      <title>{title}</title>
+      {paths[cat]}
+    </svg>
+  );
+}
 
 const DATA = standsData as unknown as StandsData;
 // КТА (ARP) любого порта мира — справочник OurAirports (public domain), data/airports-arp.json
@@ -344,6 +372,7 @@ export default function App() {
             <thead>
               <tr>
                 <th>позывной</th>
+                <th></th>
                 <th>тип</th>
                 <th>вылет</th>
                 <th>дист.</th>
@@ -355,6 +384,7 @@ export default function App() {
               {arrivals.map(({ pilot, dist }) => {
                 const res = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
                 const a = assignments[pilot.callsign];
+                const cat = wakeCategory(pilot);
                 const tag =
                   res.via === 'code'
                     ? `класс ${res.code}`
@@ -372,6 +402,9 @@ export default function App() {
                     onClick={() => selectPilot(pilot.callsign)}
                   >
                     <td>{pilot.callsign}</td>
+                    <td className="wake" title={{ L: 'Light', M: 'Medium', H: 'Heavy', J: 'Jumbo' }[cat]}>
+                      <TypeIcon cat={cat} />
+                    </td>
                     <td>
                       {pilot.flight_plan?.aircraft_short || '?'}
                       {tag && <span className="tag">{tag}</span>}
@@ -385,7 +418,7 @@ export default function App() {
               })}
               {arrivals.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="dim">
+                  <td colSpan={7} className="dim">
                     нет прибывающих бортов
                   </td>
                 </tr>
