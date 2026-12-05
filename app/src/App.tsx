@@ -350,8 +350,8 @@ export default function App() {
             <thead>
               <tr>
                 <th>позывной</th>
-                <th></th>
                 <th>тип</th>
+                <th></th>
                 <th>вылет</th>
                 <th>дист.</th>
                 <th>GS</th>
@@ -385,7 +385,7 @@ export default function App() {
                       {pilot.flight_plan?.aircraft_short || '?'}
                       {tag && <span className="tag">{tag}</span>}
                     </td>
-                    <td className={wake ? 'wake' : 'dim'}>{wake}</td>
+                    <td>{wake && <span className="tag">{wake}</span>}</td>
                     <td>{pilot.flight_plan?.departure || '—'}</td>
                     <td>{Number.isNaN(dist) ? '—' : dist.toFixed(1)}</td>
                     <td>{Math.round(Number(pilot.groundspeed))}</td>
