@@ -1,0 +1,16 @@
+# --- зависимости и сборка
+node_modules/
+dist/
+
+# --- окружение
+.env
+.env.*
+*.local
+
+# --- служебное
+coverage/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
