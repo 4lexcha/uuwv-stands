@@ -51,7 +51,6 @@ export default function App() {
   const [assignments, setAssignments] = useState<
     Record<string, { placeId: string; designator: string; ts: number }>
   >(() => ls(LS_ASSIGN, {}));
-  const [gsThreshold, setGsThreshold] = useState(3);
   const [radiusOnly, setRadiusOnly] = useState(true);
   const [testMode, setTestMode] = useState(() => ls(LS_TEST_ON, false));
   const [testIcao, setTestIcao] = useState(() => ls<string>(LS_TEST_ICAO, 'EGGL'));
@@ -87,11 +86,8 @@ export default function App() {
   const radiusNm = airport.arrival_radius_nm ?? 15;
 
   const occupancy = useMemo(
-    () =>
-      data
-        ? classifyOccupancy(data.pilots, airport, arp, radiusNm, gsThreshold)
-        : null,
-    [data, airport, arp, radiusNm, gsThreshold],
+    () => (data ? classifyOccupancy(data.pilots, airport, arp, radiusNm) : null),
+    [data, airport, arp, radiusNm],
   );
 
   const arrivalIcao = testMode ? testIcao.trim().toUpperCase() : AIRPORT_ICAO;
@@ -281,19 +277,7 @@ export default function App() {
                   {t} ×
                 </span>
               ))}
-              {notam.length === 0 && <span className="dim">нет закрытий</span>}
             </div>
-            <p className="hint">метка закрывается во всех перронах, где она есть</p>
-            <p className="hint">
-              актуальные НОТАМы:{' '}
-              <a href={`https://notamet.com/notams/${AIRPORT_ICAO}`} target="_blank" rel="noreferrer">
-                notamet.com/{AIRPORT_ICAO} ↗
-              </a>{' '}
-              ·{' '}
-              <a href="https://notams.aim.faa.gov/notamSearch/nsapp.html#/" target="_blank" rel="noreferrer">
-                FAA FNS ↗
-              </a>
-            </p>
           </section>
 
           <section>
@@ -324,17 +308,6 @@ export default function App() {
           <section>
             <h2>Параметры</h2>
             <label>
-              порог «стоит», kt:{' '}
-              <input
-                type="number"
-                min={1}
-                max={10}
-                value={gsThreshold}
-                onChange={(e) => setGsThreshold(Number(e.target.value) || 3)}
-                className="num"
-              />
-            </label>
-            <label>
               <input
                 type="checkbox"
                 checked={radiusOnly}
@@ -344,8 +317,8 @@ export default function App() {
             </label>
             {occupancy && (
               <p className="hint">
-                стоят: {occupancy.occupied.size} на местах · {occupancy.atStartup.length} на
-                точках запуска · {occupancy.unclassified.length} вне разметки
+                занято мест: {occupancy.occupied.size} · на точках запуска:{' '}
+                {occupancy.atStartup.length} · вне разметки: {occupancy.unclassified.length}
               </p>
             )}
           </section>
@@ -460,6 +433,7 @@ export default function App() {
                     const occ = occupancy?.occupied.get(r.place.id);
                     return (
                       <tr key={r.place.id + r.variant.designator} className={occ ? 'occ' : ''}>
+                        <td className="dim">{APRON_SHORT[r.place.apron] ?? r.place.apron}</td>
                         <td>
                           <span className="dim">{r.place.kind ?? '—'}</span>{' '}
                           <b>{r.variant.designator}</b>
@@ -500,6 +474,7 @@ export default function App() {
           <table className="list">
             <thead>
               <tr>
+                <th>перрон</th>
                 <th>ст.</th>
                 <th>вид</th>
                 <th>варианты</th>
@@ -524,6 +499,7 @@ export default function App() {
                 }
                 return (
                   <tr key={p.id}>
+                    <td className="dim">{APRON_SHORT[p.apron] ?? p.apron}</td>
                     <td>
                       <b>{p.label}</b>
                       {p.access === 'RSD' && <span className="tag">RSD</span>}

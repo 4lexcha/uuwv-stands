@@ -56,21 +56,18 @@ export interface Occupancy {
   unclassified: Pilot[];
 }
 
-// Стоящий борт (GS <= порога) занимает ближайшую стоянку, ЕСЛИ он не на точке
-// запуска (выталкивание: на стартовой точке стоянка уже свободна — ТЗ §6.3).
+// Борт в радиусе стоянки занимает её (решение владельца 05.12.2026: без порога GS),
+// ЕСЛИ он не на точке запуска (выталкивание: на стартовой точке стоянка уже свободна).
 export function classifyOccupancy(
   pilots: Pilot[],
   airport: AirportData,
   arp: [number, number],
   radiusNm: number,
-  gsThreshold: number,
 ): Occupancy {
   const occupied = new Map<string, { pilot: Pilot; designator: string }>();
   const atStartup: Pilot[] = [];
   const unclassified: Pilot[] = [];
   for (const p of pilots) {
-    const gs = Number(p.groundspeed ?? 99);
-    if (gs > gsThreshold) continue;
     if (distNm(arp[0], arp[1], p.latitude, p.longitude) > radiusNm) continue;
     let bestPlace: { id: string; d: number; des: string } | null = null;
     for (const place of airport.places) {
