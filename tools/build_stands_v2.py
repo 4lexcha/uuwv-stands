@@ -292,6 +292,8 @@ def main() -> int:
         "airports": {
             icao: {
                 "name": v1["airports"][icao]["name"],
+                "arp": aip.get("airport", {}).get("arp"),
+                "arrival_radius_nm": aip.get("airport", {}).get("arrival_radius_nm"),
                 "aprons": [
                     {"id": aid, "name": a["name"], "terminals": a.get("terminals", []),
                      "access": a.get("access"), "v1_section": a.get("v1_section"),
