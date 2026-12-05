@@ -163,7 +163,7 @@ export function recommendFor(
   notamTokens: Set<string>,
   ops: OpsRules,
   assignments: Record<string, { placeId: string; designator: string; ts: number }>,
-): { recs: Recommendation[]; resolved: ResolvedType } {
+): { recs: Recommendation[]; resolved: ResolvedType; debug: { raw: number; unique: number } } {
   const resolved = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
   const isRsd = pilot.callsign.startsWith('RSD');
   const { charter, via: charterVia } = detectCharter(pilot, ops);
@@ -177,7 +177,8 @@ export function recommendFor(
   const recs: Recommendation[] = [];
   for (const place of airport.places) {
     if (place.closed) continue;
-    if (assignedPlaceIds.has(place.id)) continue;
+    // занятая (реально стоящим бортом) и назначенная стоянки исчезают из доступных
+    if (occupied.has(place.id) || assignedPlaceIds.has(place.id)) continue;
     if (place.access === 'RSD' && !isRsd) continue;
     if (place.lat == null || place.lon == null) continue;
     const d = distNm(pilot.latitude, pilot.longitude, place.lat, place.lon);
@@ -238,7 +239,7 @@ export function recommendFor(
     recs: unique.slice(0, 12),
     resolved,
     debug: { raw: recs.length, unique: unique.length },
-  } as ReturnType<() => { recs: Recommendation[]; resolved: ResolvedType; debug?: { raw: number; unique: number } }>;
+  };
 }
 
 // --- спец-справочник всех типов мест (для слоя точного совпадения) ---

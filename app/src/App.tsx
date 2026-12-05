@@ -225,7 +225,7 @@ export default function App() {
             <ul className="assign-list">
               {Object.entries(assignments).map(([cs, a]) => (
                 <li key={cs}>
-                  <b>{cs}</b> → {a.designator} <span className="dim">({a.placeId})</span>
+                  <b>{cs}</b> → {a.designator}
                   <button className="mini" onClick={() => release(cs)}>освоб.</button>
                 </li>
               ))}
