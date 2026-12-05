@@ -190,14 +190,6 @@ export default function App() {
 
   return (
     <div className="app">
-      {/* symbol-определения wake-иконок (трассировка референсов) */}
-      <svg width="0" height="0" style={{ position: 'absolute' }}>
-        <defs>
-          <symbol id="wakeL" viewBox="0 0 24 24"><path d={WAKE_PATHS.L} /></symbol>
-          <symbol id="wakeH" viewBox="0 0 24 24"><path d={WAKE_PATHS.H} /></symbol>
-          <symbol id="wakeJ" viewBox="0 0 24 24"><path d={WAKE_PATHS.J} /></symbol>
-        </defs>
-      </svg>
       <header className="header">
         <h1>Stands Finder <span className="dim">UUWV</span></h1>
         <select value={AIRPORT_ICAO} disabled title="v1 — UUWW; добавление порта = файл данных">
