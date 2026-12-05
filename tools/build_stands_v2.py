@@ -97,6 +97,7 @@ def main() -> int:
     ap.add_argument("--v1", required=True)
     ap.add_argument("--aip", required=True)
     ap.add_argument("--ops", default="data/ops-rules-UUWW.json")
+    ap.add_argument("--notams", default="data/notams-cache.json")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
@@ -110,6 +111,11 @@ def main() -> int:
         ops_rules = json.load(open(args.ops, encoding="utf-8"))
     except FileNotFoundError:
         print(f"  (ops-файл {args.ops} не найден — правила операций не включены)")
+    notam_cache = {}
+    try:
+        notam_cache = json.load(open(args.notams, encoding="utf-8"))
+    except FileNotFoundError:
+        print(f"  (notams-файл {args.notams} не найден — НОТАМ-кеш не включён)")
 
     sections: dict[str, tuple[dict, dict]] = {}
     for aid, a in aprons.items():
@@ -250,6 +256,32 @@ def main() -> int:
         mk_place(place)
         stats[f"{aid}_places"] += 1
 
+    # --- 6. НОТАМ-закрытия из локального кеша (решение владельца 05.12.2026) ---
+    notam_applied = []
+    for n in (notam_cache.get("airports", {}).get(icao, {}) or {}).get("notams", []):
+        for des in n.get("standClosures", []):
+            target = next((p for p in places if p["label"] == des), None)
+            if target is None:
+                # дескриптор-вариант (55A/55C/56A/56B) — закрываем вариант места-родителя
+                parent = SUBSTAND_RE.match(des)
+                parent_label = parent.group(1) if parent else None
+                target = next((p for p in places if p["label"] == parent_label), None)
+                if target is not None:
+                    for v in target["variants"]:
+                        if v["designator"] == des:
+                            v["closed_notam"] = True
+                            v["closed_notam_source"] = f"NOTAM {n['id']}"
+                    notam_applied.append(f"{target['id']}/{des}")
+                    continue
+                continue
+            target["closed_notam"] = True
+            target["closed_notam_source"] = f"NOTAM {n['id']}"
+            for v in target["variants"]:
+                v["closed_notam"] = True
+                v["closed_notam_source"] = f"NOTAM {n['id']}"
+            notam_applied.append(target["id"])
+    stats["notam_closed"] = len(notam_applied)
+
     # --- отчёт ---
     used_v1_rules: set[str] = set()
     for p in places:
@@ -308,6 +340,12 @@ def main() -> int:
                 ],
                 "access_rules": aip.get("access_rules", {}),
                 "ops_rules": ops_rules,
+                "notam_cache": {
+                    "updated": notam_cache.get("updated"),
+                    "source": notam_cache.get("source"),
+                    "checked": notam_cache.get("airports", {}).get(icao, {}).get("checked"),
+                    "closures": notam_applied,
+                },
                 "places": places,
                 "startups": draft["startups"],
                 "aip_only_no_geometry": aip_only,

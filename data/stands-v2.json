@@ -127,6 +127,22 @@
      "note": "Грузовые эксплуатанты (по коду в позывном) — только cargo-стоянки; остальным бортам cargo-стоянки недоступны. ABD AirBridgeCargo, VDA Volga-Dnepr. Черновик на сверку владельца (05.12.2026)."
     }
    },
+   "notam_cache": {
+    "updated": "2026-12-05",
+    "source": "FAA FNS notams.aim.faa.gov/notamSearch (browser)",
+    "checked": "2026-12-05",
+    "closures": [
+     "VNKOVO1/52",
+     "VNKOVO1/53",
+     "VNKOVO1/54",
+     "VNKOVO1/55",
+     "VNKOVO1/56",
+     "VNKOVO1/55/55A",
+     "VNKOVO1/55/55C",
+     "VNKOVO1/56/56A",
+     "VNKOVO1/56/56B"
+    ]
+   },
    "places": [
     {
      "id": "VNKOVO1/1",
@@ -3194,10 +3210,14 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "closed_notam": true,
+       "closed_notam_source": "NOTAM A8245/26"
       }
      ],
-     "kind": "remote"
+     "kind": "remote",
+     "closed_notam": true,
+     "closed_notam_source": "NOTAM A8245/26"
     },
     {
      "id": "VNKOVO1/53",
@@ -3225,10 +3245,14 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "closed_notam": true,
+       "closed_notam_source": "NOTAM A8245/26"
       }
      ],
-     "kind": "remote"
+     "kind": "remote",
+     "closed_notam": true,
+     "closed_notam_source": "NOTAM A8245/26"
     },
     {
      "id": "VNKOVO1/54",
@@ -3256,10 +3280,14 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "closed_notam": true,
+       "closed_notam_source": "NOTAM A8245/26"
       }
      ],
-     "kind": "remote"
+     "kind": "remote",
+     "closed_notam": true,
+     "closed_notam_source": "NOTAM A8245/26"
     },
     {
      "id": "VNKOVO1/55",
@@ -3286,10 +3314,14 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "closed_notam": true,
+       "closed_notam_source": "NOTAM A8245/26"
       }
      ],
-     "kind": "remote"
+     "kind": "remote",
+     "closed_notam": true,
+     "closed_notam_source": "NOTAM A8245/26"
     },
     {
      "id": "VNKOVO1/56",
@@ -3328,7 +3360,9 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "closed_notam": true,
+       "closed_notam_source": "NOTAM A8245/26"
       },
       {
        "designator": "56A",
@@ -3356,10 +3390,14 @@
        "aip_verified": true,
        "coords_inherited": false,
        "kind": "remote",
-       "ops": "pax"
+       "ops": "pax",
+       "closed_notam": true,
+       "closed_notam_source": "NOTAM A8245/26"
       }
      ],
-     "kind": "remote"
+     "kind": "remote",
+     "closed_notam": true,
+     "closed_notam_source": "NOTAM A8245/26"
     },
     {
      "id": "VNKOVO1/57",

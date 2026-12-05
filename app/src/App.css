@@ -80,6 +80,13 @@ button.mini { padding: 1px 6px; font-size: 11px; }
   cursor: pointer;
   font-size: 12px;
 }
+.notam-paste {
+  width: 100%;
+  font-family: 'JetBrains Mono', Consolas, monospace;
+  font-size: 11px;
+  resize: vertical;
+  margin-bottom: 6px;
+}
 
 .hint { color: var(--dim); font-size: 11px; margin: 6px 0 0; }
 .dim { color: var(--dim); }

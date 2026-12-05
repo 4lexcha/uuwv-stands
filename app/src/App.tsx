@@ -10,6 +10,7 @@ import {
   recommendFor,
   resolveAircraft,
 } from './lib/logic';
+import { parseNotamBrief } from './lib/notam';
 import { distNm } from './lib/geo';
 
 const DATA = standsData as unknown as StandsData;
@@ -20,6 +21,7 @@ const LS_NOTAM = `standsfinder:notam:${AIRPORT_ICAO}`;
 const LS_ASSIGN = `standsfinder:assign:${AIRPORT_ICAO}`;
 const LS_TEST_ON = `standsfinder:test:on:${AIRPORT_ICAO}`;
 const LS_TEST_ICAO = `standsfinder:test:icao:${AIRPORT_ICAO}`;
+const LS_NOTAM_AUTO = `standsfinder:notam-auto:${AIRPORT_ICAO}`;
 
 const APRON_SHORT: Record<string, string> = {
   VNKOVO1: 'Внуково-1 (Main)',
@@ -61,13 +63,26 @@ export default function App() {
       ),
     [],
   );
+  const [notamMode, setNotamMode] = useState(false);
+  const [notamPaste, setNotamPaste] = useState('');
+  const [autoNotam, setAutoNotam] = useState<{ updated: string; designators: string[]; ids: string[] } | null>(
+    () => ls(LS_NOTAM_AUTO, null as { updated: string; designators: string[]; ids: string[] } | null),
+  );
+  useEffect(() => localStorage.setItem(LS_NOTAM_AUTO, JSON.stringify(autoNotam)), [autoNotam]);
 
   useEffect(() => localStorage.setItem(LS_NOTAM, JSON.stringify(notam)), [notam]);
   useEffect(() => localStorage.setItem(LS_ASSIGN, JSON.stringify(assignments)), [assignments]);
   useEffect(() => localStorage.setItem(LS_TEST_ON, JSON.stringify(testMode)), [testMode]);
   useEffect(() => localStorage.setItem(LS_TEST_ICAO, JSON.stringify(testIcao)), [testIcao]);
 
-  const notamSet = useMemo(() => new Set(notam), [notam]);
+  const notamSet = useMemo(
+    () => new Set([...notam, ...(autoNotam?.designators ?? [])]),
+    [notam, autoNotam],
+  );
+  const autoNotamIds = useMemo(
+    () => new Set(autoNotam?.designators.flatMap((d) => [`AUTO/${d}`, d]) ?? []),
+    [autoNotam],
+  );
   const arp = airport.arp ?? [0, 0];
   const radiusNm = airport.arrival_radius_nm ?? 15;
 
@@ -206,6 +221,51 @@ export default function App() {
         <aside className="col left">
           <section>
             <h2>НОТАМ-закрытия</h2>
+            <p className="hint">
+              НОТАМ: проверено {airport.notam_cache?.checked ?? '—'}
+              {(airport.notam_cache?.closures?.length ?? 0) > 0 &&
+                ` · закрытий в датасете: ${airport.notam_cache!.closures!.length}`}
+              {autoNotam &&
+                ` · локальное обновление: ${autoNotam.updated.slice(0, 10)} (${autoNotam.designators.length})`}
+            </p>
+            <label>
+              <input
+                type="checkbox"
+                checked={notamMode}
+                onChange={(e) => setNotamMode(e.target.checked)}
+              />{' '}
+              режим загрузки НОТАМ
+            </label>
+            {notamMode && (
+              <div>
+                <textarea
+                  className="notam-paste"
+                  rows={8}
+                  placeholder="полный брифинг НОТАМ порта (paste из FAA FNS) — парсеру нужны условия с STAND(S) ... CLSD"
+                  value={notamPaste}
+                  onChange={(e) => setNotamPaste(e.target.value)}
+                />
+                <div className="row">
+                  <button
+                    onClick={() => {
+                      const cls = parseNotamBrief(notamPaste);
+                      if (!cls.length) return;
+                      const designators = [...new Set(cls.flatMap((c) => c.designators))];
+                      const ids = cls.map((c) => c.id);
+                      setAutoNotam({ updated: new Date().toISOString(), designators, ids });
+                      setNotamPaste('');
+                      setNotamMode(false);
+                    }}
+                  >
+                    применить
+                  </button>
+                  {autoNotam && (
+                    <button onClick={() => setAutoNotam(null)}>сбросить локальное</button>
+                  )}
+                </div>
+                <p className="hint">закрытия (STANDS ... CLSD) применяются ко всем перронам</p>
+              </div>
+            )}
             <div className="row">
               <input
                 value={notamInput}
@@ -455,6 +515,8 @@ export default function App() {
                 let status = <span className="ok">свободна</span>;
                 if (p.closed) {
                   status = <span className="occ-label">закрыта ({p.closed_source ?? 'АИП'})</span>;
+                } else if (p.closed_notam || autoNotamIds.has(p.label)) {
+                  status = <span className="occ-label">закрыта (НОТАМ)</span>;
                 } else if (occ) {
                   status = <span className="occ-label">занята {occ.pilot.callsign}</span>;
                 } else if (assignedCs) {

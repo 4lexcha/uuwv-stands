@@ -33,6 +33,8 @@ export interface Place {
   variants: Variant[];
   closed?: boolean;
   closed_source?: string;
+  closed_notam?: boolean;
+  closed_notam_source?: string;
   max_code?: string;
   classes?: string;
 }
@@ -63,6 +65,13 @@ export interface AirportData {
     gate_scope?: { dom_prefix?: string };
     operator_kind?: Record<string, string>;
     charter?: { remarks_keywords?: string[]; operators?: string[] };
+    cargo?: { operators?: string[] };
+  };
+  notam_cache?: {
+    updated?: string;
+    source?: string;
+    checked?: string;
+    closures?: string[];
   };
   places: Place[];
   startups: Startup[];

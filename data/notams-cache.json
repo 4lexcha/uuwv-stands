@@ -1,0 +1,49 @@
+{
+  "note": "Локальный кеш НОТАМ (владелец 05.12.2026): снимается вручную с FAA FNS (browser-режим), фильтруется до стояночно-релевантного. Обновление в приложении — галка 'режим загрузки НОТАМ' + paste полного брифинга. Датум съёма — 2026-12-05.",
+  "updated": "2026-12-05",
+  "source": "FAA FNS notams.aim.faa.gov/notamSearch (browser)",
+  "airports": {
+    "UUWW": {
+      "checked": "2026-12-05",
+      "notams": [
+        {
+          "id": "A8245/26",
+          "start": "2026-11-23",
+          "end": "2027-03-31",
+          "relevant": true,
+          "text": "A8245/26 NOTAMN Q)UUWV/QMAXX/IV/NBO/A/000/999/5536N03717E005 A)UUWW B)2611230840 C)2703312100 E)1. CLSD FOR TAX AND TOWING: - TWY A9, - TWY B4, - TWY C5, - TWY M3 (SEGMENT FM TWY A3 TO TWY A5 AND FM TWY A5 TO TWY A7), - TWY M4 (SEGMENT FM TWY B2 TO TWY B5). 2. APN VNUKOVO 1: STANDS 52-56A CLSD.",
+          "standClosures": ["52", "53", "54", "55", "56", "55A", "55C", "56A", "56B"]
+        }
+      ],
+      "other": [
+        "A4885/26 AIP SUP 02/26 (не стояночный)",
+        "A6151/26 PROC AN-124/B747-8 STAND 63 towing-only (процедура)",
+        "A6237/26 HEL LDG SITE VNUKOVO-3 CLSD (вертолётная площадка)",
+        "G0131/26, G0132/26 навигация",
+        "A2972/26 TWY B8 CLSD (рулёжная)",
+        "A3153/26 DME, A3352/26 D-ATIS, A4521/26 ALTN-ограничения",
+        "A4586/26 RWY 19 CLSD FOR LDG (ВПП)",
+        "SWUU1902 SNOWTAM",
+        "H5322/26, H5323/26 airspace closure (зона)"
+      ]
+    },
+    "UUDD": {
+      "checked": "2026-12-05",
+      "notams": [],
+      "other": [
+        "U1684/26 тарифы; A6957/26 DVOR/DME; G0143/26 GBAS; G0190/26 GNSS",
+        "A3563/26 RWY 13L/31R + TWY B1/B11 CLSD (ВПП/рулёвые — не стоянки)"
+      ]
+    },
+    "UUEE": {
+      "checked": "2026-12-05",
+      "notams": [],
+      "other": [
+        "A7731/26 AIP SUP; A8543/26 DVOR/DME; A7979/26 SID speeds; A4013/26 AIS/MET",
+        "A8494/26 TAX RTE AT1-4 (процедура); A7567/26 STAND 149A PERMITTED (разрешение)",
+        "A7453/26, A7247/26 де-айсинг; A3214/26 ATS частоты",
+        "A8376/26 RWY 06L/24R CLSD (ВПП)"
+      ]
+    }
+  }
+}
