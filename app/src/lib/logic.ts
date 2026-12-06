@@ -114,7 +114,7 @@ export interface OpsRules {
   operator_kind?: Record<string, string>;
   operator_apron?: Record<string, string>;
   charter?: { remarks_keywords?: string[]; operators?: string[] };
-  cargo?: { operators?: string[] };
+  cargo?: { operators?: string[]; types?: string[] };
   regular_operators?: string[];
 }
 
@@ -216,12 +216,20 @@ export function recommendFor(
       // где АИП-строка есть, она правит: pax-типы на 32A/33-37A разрешены строкой
       // АИП (06.12: «перечень доступных стоянок В737-800» включает 32A, 33-37A),
       // cargo-типы получают свои удалённые (An-124: 32, 38A, 38C, 63)
+      // грузовой рейс — по эксплуатанту ИЛИ по всегда-грузовому типу (06.12):
+      // тип открывает cargo-места (RFF/RSD Ил-76), но операторная изоляция
+      // «только cargo-стоянки» остаётся у грузовых эксплуатантов
       const isCargo = kind === 'cargo' || v.ops === 'cargo';
-      const isCargoFlight = (ops.cargo?.operators ?? []).includes(opPrefix);
+      const isCargoFlightOp = (ops.cargo?.operators ?? []).includes(opPrefix);
+      const cargoTypes = ops.cargo?.types ?? [];
+      const isCargoFlight =
+        isCargoFlightOp ||
+        cargoTypes.includes(resolved.specType ?? '') ||
+        cargoTypes.includes(resolved.short);
       const typed = v.types.length > 0;
       if (!typed) {
         if (isCargo && !isCargoFlight) continue;
-        if (isCargoFlight && !isCargo) continue;
+        if (isCargoFlightOp && !isCargo) continue;
       }
       // приоритет перрона (владелец 06.12.2026): RSD — Внуково-2/СЛО первыми,
       // RFF — Внуково-5 первым (операторный перрон — приоритет, не эксклюзив:
@@ -236,10 +244,12 @@ export function recommendFor(
         apronPriority = place.apron === 'VNKOVO5' ? -1 : 1;
       } else if (forcedApron) {
         apronPriority = place.apron === forcedApron ? -1 : 1;
+      } else if (isRegular) {
+        // регулярный эксплуатант выше класс-правила A/B (владелец 06.12: RLU188
+        // CRJ2 — класс B, но Руслайн регулярная пассажирская -> Внуково-1 первым)
+        apronPriority = place.apron === 'VNKOVO1' ? -1 : 1;
       } else if (resolved.code === 'A' || resolved.code === 'B') {
         apronPriority = place.apron === 'VNKOVO3' ? -1 : 1;
-      } else if (isRegular) {
-        apronPriority = place.apron === 'VNKOVO1' ? -1 : 1;
       } else {
         apronPriority = place.apron === 'VNKOVO3' ? -1 : 1;
       }
@@ -284,8 +294,11 @@ export function recommendFor(
   // дедупликация по месту: лучший вариант (первый после сортировки)
   const seen = new Set<string>();
   const unique = recs.filter((r) => {
-    if (seen.has(r.place.id)) return false;
-    seen.add(r.place.id);
+    // дедуп по месту И варианту: 38A и 38C — разные позиции одного места,
+    // обе должны попадать в список (владелец 06.12)
+    const key = `${r.place.id}/${r.variant.designator}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
     return true;
   });
   // фулпруф: пусто после всех фильтров — весь свободный пул вне типовых ограничений
