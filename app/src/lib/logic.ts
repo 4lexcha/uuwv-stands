@@ -171,6 +171,7 @@ export function recommendFor(
 ): { recs: Recommendation[]; resolved: ResolvedType; debug: { raw: number; unique: number; fallback?: boolean } } {
   const resolved = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
   const isRsd = pilot.callsign.startsWith('RSD');
+  const isRff = pilot.callsign.startsWith('RFF');
   const { charter, via: charterVia } = detectCharter(pilot, ops);
   const opPrefix = operatorPrefix(pilot.callsign);
   const forcedKind = ops.operator_kind?.[opPrefix] ?? null;
@@ -185,9 +186,10 @@ export function recommendFor(
     if (place.closed) continue;
     // занятая (реально стоящим бортом) и назначенная стоянки исчезают из доступных
     if (occupied.has(place.id) || assignedPlaceIds.has(place.id)) continue;
+    // доступ по перрону (владелец 06.12.2026): Внуково-2 и СЛО — только RSD,
+    // Внуково-5 — только RFF; все остальные перроны — без ограничения доступа
     if (place.access === 'RSD' && !isRsd) continue;
-    // оператор с фиксированным перроном (RFF -> Внуково-5) — другие перроны недоступны
-    if (forcedApron && place.apron !== forcedApron) continue;
+    if (place.access === 'RFF' && !isRff) continue;
     if (place.lat == null || place.lon == null) continue;
     const d = distNm(pilot.latitude, pilot.longitude, place.lat, place.lon);
     for (const v of place.variants) {
@@ -221,11 +223,20 @@ export function recommendFor(
         if (isCargo && !isCargoFlight) continue;
         if (isCargoFlight && !isCargo) continue;
       }
-      // приоритет перрона (владелец 05.12.2026): классы A/B и бизнес-авиация — Внуково-3
-      // первым делом; Внуково-1 — для регулярных перевозок
+      // приоритет перрона (владелец 06.12.2026): RSD — Внуково-2/СЛО первыми,
+      // RFF — Внуково-5 первым (операторный перрон — приоритет, не эксклюзив:
+      // RFF/RSD могут вставать на Внуково-1/Внуково-3 по типу и размеру);
+      // классы A/B и бизнес-авиация — Внуково-3 первым делом; Внуково-1 —
+      // для регулярных перевозок
       const isRegular = (ops.regular_operators ?? []).includes(opPrefix);
       let apronPriority = 0; // 0 — без приоритета (после приоритетных)
-      if (resolved.code === 'A' || resolved.code === 'B') {
+      if (isRsd) {
+        apronPriority = place.apron === 'VNKOVO2' || place.apron === 'SLO' ? -1 : 1;
+      } else if (isRff) {
+        apronPriority = place.apron === 'VNKOVO5' ? -1 : 1;
+      } else if (forcedApron) {
+        apronPriority = place.apron === forcedApron ? -1 : 1;
+      } else if (resolved.code === 'A' || resolved.code === 'B') {
         apronPriority = place.apron === 'VNKOVO3' ? -1 : 1;
       } else if (isRegular) {
         apronPriority = place.apron === 'VNKOVO1' ? -1 : 1;
@@ -237,14 +248,18 @@ export function recommendFor(
         if (v.types.length) {
           if (!v.types.includes(resolved.specType!)) continue;
         } else {
-          // пустые списки типов (спецперроны, напр. Внуково-5) — решает класс места
+          // пустые списки типов: на спецперронах (Внуково-2/СЛО/Внуково-5) спеков
+          // нет по АИП — «RSD сами решают» (владелец 05.12), показываем без класс-гейта;
+          // на обычных перронах без спека класс места решает
           const vmax = variantMaxCode(v) ?? place.max_code ?? null;
-          if (!vmax || !resolved.code || !codeAccepts(vmax, resolved.code)) continue;
+          if (vmax && resolved.code && !codeAccepts(vmax, resolved.code)) continue;
+          if (!vmax && !place.access) continue;
         }
         reason = resolved.via === 'alias' ? `алиас ${resolved.short} → ${resolved.specType}` : '';
       } else if (resolved.via === 'code') {
         const vmax = variantMaxCode(v) ?? place.max_code ?? null;
-        if (!codeAccepts(vmax, resolved.code!)) continue;
+        if (vmax && !codeAccepts(vmax, resolved.code!)) continue;
+        if (!vmax && !place.access) continue; // без спека — только спецперроны (RSD/RFF сами решают)
         reason = `по классу ${resolved.code} (тип вне спеков)`;
       } else {
         continue; // rotor/manual — ручной выбор
