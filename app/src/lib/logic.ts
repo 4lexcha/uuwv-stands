@@ -301,10 +301,13 @@ export function recommendFor(
     seen.add(key);
     return true;
   });
-  // фулпруф: пусто после всех фильтров — весь свободный пул вне типовых ограничений
-  let finalRecs = unique.slice(0, 12);
+  // фулпруф: пусто после всех фильтров — весь свободный пул вне типовых ограничений;
+  // без среза топ-N: приоритетные места спецперронов съедали бюджет и прятали
+  // остальные перроны (RSD088: В2 9 + СЛО 4 = 13 >= 12 — В1/В3 не видны;
+  // владелец 06.12) — список сортированный, сужение через фильтр перрона
+  let finalRecs = unique;
   if (finalRecs.length === 0) {
-    finalRecs = fallbackRecs(pilot, airport, occupied, assignedPlaceIds, notamTokens).slice(0, 12);
+    finalRecs = fallbackRecs(pilot, airport, occupied, assignedPlaceIds, notamTokens);
   }
   return {
     recs: finalRecs,
