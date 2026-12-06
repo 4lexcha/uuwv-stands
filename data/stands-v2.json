@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "2.1-draft4",
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "sources": {
    "aip_rules": "stands.json",
    "aprons": "data/aip-UUWW.json",
@@ -320,7 +320,8 @@
      "SAS",
      "QTR",
      "ETD",
-     "GIA"
+     "GIA",
+     "UTA"
     ],
     "regular_operators_note": "Регулярные перевозчики (классы C+) — приоритет Внуково-1. Пополняется владельцем; неизвестные коды = бизнес-авиация/чартер (приоритет Внуково-3).",
     "operator_apron": {
