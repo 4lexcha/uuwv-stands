@@ -210,11 +210,17 @@ export function recommendFor(
         }
         if (forcedKind && kind && kind !== forcedKind) continue;
       }
-      // сепарация cargo: грузовые эксплуатанты — только cargo-стоянки, остальным cargo недоступна
+      // сепарация cargo (владелец 05.12.2026) — на местах БЕЗ строки АИП;
+      // где АИП-строка есть, она правит: pax-типы на 32A/33-37A разрешены строкой
+      // АИП (06.12: «перечень доступных стоянок В737-800» включает 32A, 33-37A),
+      // cargo-типы получают свои удалённые (An-124: 32, 38A, 38C, 63)
       const isCargo = kind === 'cargo' || v.ops === 'cargo';
       const isCargoFlight = (ops.cargo?.operators ?? []).includes(opPrefix);
-      if (isCargo && !isCargoFlight) continue;
-      if (isCargoFlight && !isCargo) continue;
+      const typed = v.types.length > 0;
+      if (!typed) {
+        if (isCargo && !isCargoFlight) continue;
+        if (isCargoFlight && !isCargo) continue;
+      }
       // приоритет перрона (владелец 05.12.2026): классы A/B и бизнес-авиация — Внуково-3
       // первым делом; Внуково-1 — для регулярных перевозок
       const isRegular = (ops.regular_operators ?? []).includes(opPrefix);

@@ -143,6 +143,15 @@ def main() -> int:
     stats = defaultdict(int)
 
     def mk_place(place: dict) -> None:
+        # вариант-уровневый kind (пассажирские позиции на грузовом перроне,
+        # АИП: pax-типы на 32B/32C при cargo-перроне 32-35A, WARNING #32)
+        for v in place["variants"]:
+            vk = aip.get("variant_kind_overrides", {}).get(place["id"], {}).get(v["designator"])
+            if vk:
+                v["kind"] = vk
+                v["kind_source"] = "aip"
+                v["ops"] = "pax"  # пассажирская позиция: cargo-исключение не применяется
+                stats["variant_kinds"] += 1
         kinds = {v.get("kind") for v in place["variants"] if v.get("kind")}
         place["kind"] = ("cargo" if "cargo" in kinds else "gate" if "gate" in kinds
                          else "remote" if "remote" in kinds else None)

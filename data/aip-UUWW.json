@@ -662,5 +662,13 @@
   ],
   "source": "АИП AD 2.2 ARP coordinates (владелец 05.12.2026): 553557N 0371623E",
   "arrival_radius_nm": 15
- }
+ },
+ "variant_kind_overrides": {
+  "VNKOVO1/32": {
+   "32B": "remote",
+   "32C": "remote",
+   "32A": "remote"
+  }
+ },
+ "variant_kind_overrides_note": "Пассажирские позиции 32B/32C на грузовом перроне 32-35A: АИП-таблица ACFT types даёт им пассажирские типы (ATR/B737-200/300/500/CRJ/RRJ-95), WARNING #32 ведёт их занятость отдельно от 32/32A. kind=cargo на месте (для радиуса занятости).; 32A — пассажирская позиция (строки АИП: B738/A321/A306/A310/B753/B763/B764)"
 }
