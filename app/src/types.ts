@@ -48,13 +48,6 @@ export interface Apron {
   note?: string;
 }
 
-export interface Startup {
-  label: string;
-  kind: string;
-  lat: number;
-  lon: number;
-}
-
 export interface AirportData {
   name: string;
   arp: [number, number] | null;
@@ -76,7 +69,6 @@ export interface AirportData {
     closures?: string[];
   };
   places: Place[];
-  startups: Startup[];
   aip_only_no_geometry: string[];
   unused_ese_geometry: unknown[];
 }

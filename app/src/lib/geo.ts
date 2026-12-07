@@ -10,14 +10,13 @@ export function distM(lat1: number, lon1: number, lat2: number, lon2: number): n
   return distNm(lat1, lon1, lat2, lon2) * 1852;
 }
 
-// Радиусы захвата: гейт/гейт-субстоянка — плотнее, удалённая и стартовая — свободнее.
+// Радиусы занятости по виду стоянки.
 export const STAND_RADIUS_M: Record<string, number> = {
   gate: 30,
   remote: 70,
   cargo: 60,
 };
 export const DEFAULT_STAND_RADIUS_M = 50;
-export const STARTUP_RADIUS_M = 80;
 
 export function standRadiusM(kind?: string | null): number {
   return (kind && STAND_RADIUS_M[kind]) || DEFAULT_STAND_RADIUS_M;

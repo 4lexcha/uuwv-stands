@@ -6,7 +6,7 @@ import type {
   TypeReference,
   Variant,
 } from '../types';
-import { distM, distNm, standRadiusM, STARTUP_RADIUS_M } from './geo';
+import { distM, distNm, standRadiusM } from './geo';
 import typeRef from '../../../data/type-reference.json';
 
 const tr = typeRef as unknown as TypeReference;
@@ -52,12 +52,10 @@ function codeAccepts(variantMax: string | null, pilotCode: string): boolean {
 
 export interface Occupancy {
   occupied: Map<string, { pilot: Pilot; designator: string }>; // placeId -> борт + дескриптор места
-  atStartup: Pilot[];
   unclassified: Pilot[];
 }
 
-// Борт в радиусе стоянки занимает её (решение владельца 05.12.2026: без порога GS),
-// ЕСЛИ он не на точке запуска (выталкивание: на стартовой точке стоянка уже свободна).
+// Борт занимает ближайшую стоянку, в радиус которой попадает.
 export function classifyOccupancy(
   pilots: Pilot[],
   airport: AirportData,
@@ -65,7 +63,6 @@ export function classifyOccupancy(
   radiusNm: number,
 ): Occupancy {
   const occupied = new Map<string, { pilot: Pilot; designator: string }>();
-  const atStartup: Pilot[] = [];
   const unclassified: Pilot[] = [];
   for (const p of pilots) {
     if (distNm(arp[0], arp[1], p.latitude, p.longitude) > radiusNm) continue;
@@ -82,29 +79,20 @@ export function classifyOccupancy(
         }
       }
     }
-    let startupD = Infinity;
-    for (const s of airport.startups) {
-      const d = distM(p.latitude, p.longitude, s.lat, s.lon);
-      if (d <= STARTUP_RADIUS_M && d < startupD) startupD = d;
-    }
-    if (startupD <= STARTUP_RADIUS_M && (!bestPlace || startupD <= bestPlace.d)) {
-      atStartup.push(p);
-      continue;
-    }
     if (bestPlace) {
       occupied.set(bestPlace.id, { pilot: p, designator: bestPlace.des });
     } else {
       unclassified.push(p);
     }
   }
-  return { occupied, atStartup, unclassified };
+  return { occupied, unclassified };
 }
 
-// --- НОТАМ (ручные закрытия, метки применяются ко всем перронам) ---
+// --- НОТАМ ---
 
 export function notamCloses(variant: Variant, place: Place, tokens: Set<string>): boolean {
   if (tokens.has(place.label) || tokens.has(place.id)) return true;
-  return tokens.has(variant.designator);
+  return tokens.has(variant.designator) || tokens.has(`${place.apron}/${variant.designator}`);
 }
 
 // --- правила операций (data/ops-rules-UUWW.json) ---
@@ -140,12 +128,16 @@ export function detectCharter(pilot: Pilot, ops: OpsRules): { charter: boolean; 
 export interface Recommendation {
   place: Place;
   variant: Variant;
-  distanceNm: number;
   reason: string;
-  apronPriority: number;
 }
 
 const KIND_RANK: Record<string, number> = { gate: 0, remote: 1, cargo: 2 };
+const STAND_ORDER = new Intl.Collator('en', { numeric: true });
+// Бизнес-джеты с размахом вне классов A/B.
+const LARGE_BUSINESS_JETS = new Set([
+  'G280', 'GA5C', 'GA6C', 'GA7C', 'GL5T', 'GL7T', 'GL8T', 'GLEX',
+  'GLF3', 'GLF4', 'GLF5', 'GLF6',
+]);
 
 function seasonOpen(seasonal: string | undefined): boolean {
   if (!seasonal) return true;
@@ -168,7 +160,12 @@ export function recommendFor(
   notamTokens: Set<string>,
   ops: OpsRules,
   assignments: Record<string, { placeId: string; designator: string; ts: number }>,
-): { recs: Recommendation[]; resolved: ResolvedType; debug: { raw: number; unique: number; fallback?: boolean } } {
+): {
+  recs: Recommendation[];
+  resolved: ResolvedType;
+  preferredApron: string;
+  debug: { raw: number; unique: number; fallback?: boolean };
+} {
   const resolved = resolveAircraft(pilot.flight_plan?.aircraft_short, specTypes);
   const isRsd = pilot.callsign.startsWith('RSD');
   const isRff = pilot.callsign.startsWith('RFF');
@@ -176,26 +173,26 @@ export function recommendFor(
   const opPrefix = operatorPrefix(pilot.callsign);
   const forcedKind = ops.operator_kind?.[opPrefix] ?? null;
   const forcedApron = ops.operator_apron?.[opPrefix] ?? null;
+  const isRegular = ops.regular_operators?.includes(opPrefix) ?? false;
+  const isLight = resolved.code === 'A' || resolved.code === 'B' || wakeCategory(pilot) === 'L';
+  const isBusinessJet = LARGE_BUSINESS_JETS.has(resolved.specType ?? resolved.short);
   const dep = (pilot.flight_plan?.departure ?? '').toUpperCase();
   const domPrefix = ops.gate_scope?.dom_prefix ?? 'U';
   const isDomestic = dep.startsWith(domPrefix);
   // занятые назначения исчезают из списка доступных (требуемое поведение, владелец 05.12.2026)
   const assignedPlaceIds = new Set(Object.values(assignments).map((a) => a.placeId));
   const recs: Recommendation[] = [];
+  let hasCompatibleMain = false;
   for (const place of airport.places) {
     if (place.closed) continue;
-    // занятая (реально стоящим бортом) и назначенная стоянки исчезают из доступных
-    if (occupied.has(place.id) || assignedPlaceIds.has(place.id)) continue;
     // доступ по перрону (владелец 06.12.2026): Внуково-2 и СЛО — только RSD,
     // Внуково-5 — только RFF; все остальные перроны — без ограничения доступа
     if (place.access === 'RSD' && !isRsd) continue;
     if (place.access === 'RFF' && !isRff) continue;
     if (place.lat == null || place.lon == null) continue;
-    const d = distNm(pilot.latitude, pilot.longitude, place.lat, place.lon);
+    const placeAvailable = !occupied.has(place.id) && !assignedPlaceIds.has(place.id);
     for (const v of place.variants) {
-      if (v.closed || v.closed_notam) continue;
-      if (notamCloses(v, place, notamTokens)) continue;
-      if (!seasonOpen(v.seasonal)) continue;
+      if (v.closed) continue;
       // правила операций: у гейтов только регулярные; эксплуатант с фиксированным видом
       // стоянки (PBD → перрон); гейты делятся на местные/международные по departure
       const kind = v.kind ?? place.kind ?? null;
@@ -206,11 +203,8 @@ export function recommendFor(
           if (v.scope === 'dom' && !isDomestic) continue;
           if (v.scope === 'intl' && isDomestic) continue;
         }
-      } else {
-        if (charter && charterVia) {
-          // чартеры идут на перрон/удалённые — гейты уже отфильтрованы выше
-        }
-        if (forcedKind && kind && kind !== forcedKind) continue;
+      } else if (forcedKind && kind && kind !== forcedKind) {
+        continue;
       }
       // сепарация cargo (владелец 05.12.2026) — на местах БЕЗ строки АИП;
       // где АИП-строка есть, она правит: pax-типы на 32A/33-37A разрешены строкой
@@ -230,28 +224,6 @@ export function recommendFor(
       if (!typed) {
         if (isCargo && !isCargoFlight) continue;
         if (isCargoFlightOp && !isCargo) continue;
-      }
-      // приоритет перрона (владелец 06.12.2026): RSD — Внуково-2/СЛО первыми,
-      // RFF — Внуково-5 первым (операторный перрон — приоритет, не эксклюзив:
-      // RFF/RSD могут вставать на Внуково-1/Внуково-3 по типу и размеру);
-      // классы A/B и бизнес-авиация — Внуково-3 первым делом; Внуково-1 —
-      // для регулярных перевозок
-      const isRegular = (ops.regular_operators ?? []).includes(opPrefix);
-      let apronPriority = 0; // 0 — без приоритета (после приоритетных)
-      if (isRsd) {
-        apronPriority = place.apron === 'VNKOVO2' || place.apron === 'SLO' ? -1 : 1;
-      } else if (isRff) {
-        apronPriority = place.apron === 'VNKOVO5' ? -1 : 1;
-      } else if (forcedApron) {
-        apronPriority = place.apron === forcedApron ? -1 : 1;
-      } else if (isRegular) {
-        // регулярный эксплуатант выше класс-правила A/B (владелец 06.12: RLU188
-        // CRJ2 — класс B, но Руслайн регулярная пассажирская -> Внуково-1 первым)
-        apronPriority = place.apron === 'VNKOVO1' ? -1 : 1;
-      } else if (resolved.code === 'A' || resolved.code === 'B') {
-        apronPriority = place.apron === 'VNKOVO3' ? -1 : 1;
-      } else {
-        apronPriority = place.apron === 'VNKOVO3' ? -1 : 1;
       }
       let reason = '';
       if (resolved.via === 'exact' || resolved.via === 'alias') {
@@ -274,28 +246,22 @@ export function recommendFor(
       } else {
         continue; // rotor/manual — ручной выбор
       }
+      // Занятость и временные закрытия влияют на список мест, но не на совместимость перрона.
+      if (place.apron === 'VNKOVO1') hasCompatibleMain = true;
+      if (!placeAvailable || v.closed_notam || notamCloses(v, place, notamTokens) || !seasonOpen(v.seasonal)) continue;
       if (charter && charterVia) reason = reason ? `${reason}; чартер (${charterVia})` : `чартер (${charterVia})`;
       recs.push({
         place,
         variant: v,
-        distanceNm: d,
         reason,
-        apronPriority,
       });
     }
   }
-  recs.sort((a, b) => {
-    if (a.apronPriority !== b.apronPriority) return a.apronPriority - b.apronPriority;
-    const ka = KIND_RANK[a.place.kind ?? ''] ?? 3;
-    const kb = KIND_RANK[b.place.kind ?? ''] ?? 3;
-    if (ka !== kb) return ka - kb;
-    return a.distanceNm - b.distanceNm;
-  });
-  // дедупликация по месту: лучший вариант (первый после сортировки)
+  const useBusinessApron = charter || isBusinessJet || (isLight && !isRegular) || !hasCompatibleMain;
+  const preferredApron = isRsd ? 'VNKOVO2' : isRff ? 'VNKOVO5' : forcedApron ?? (useBusinessApron ? 'VNKOVO3' : 'VNKOVO1');
+  // Дедупликация по месту и варианту: 38A и 38C остаются отдельными рекомендациями.
   const seen = new Set<string>();
   const unique = recs.filter((r) => {
-    // дедуп по месту И варианту: 38A и 38C — разные позиции одного места,
-    // обе должны попадать в список (владелец 06.12)
     const key = `${r.place.id}/${r.variant.designator}`;
     if (seen.has(key)) return false;
     seen.add(key);
@@ -309,9 +275,27 @@ export function recommendFor(
   if (finalRecs.length === 0) {
     finalRecs = fallbackRecs(pilot, airport, occupied, assignedPlaceIds, notamTokens);
   }
+
+  const apronOrder = new Map(airport.aprons.map(({ id }, index) => [id, index + 2]));
+  apronOrder.set(preferredApron, 0);
+  if (isRsd) apronOrder.set('SLO', 1);
+  const unknownApronRank = airport.aprons.length + 2;
+  finalRecs.sort((a, b) => {
+    const apronA = a.place.apron;
+    const apronB = b.place.apron;
+    const kindA = a.variant.kind ?? a.place.kind ?? '';
+    const kindB = b.variant.kind ?? b.place.kind ?? '';
+    return (apronOrder.get(apronA) ?? unknownApronRank) - (apronOrder.get(apronB) ?? unknownApronRank)
+      || apronA.localeCompare(apronB)
+      || (KIND_RANK[kindA] ?? 3) - (KIND_RANK[kindB] ?? 3)
+      || kindA.localeCompare(kindB)
+      || STAND_ORDER.compare(a.variant.designator, b.variant.designator);
+  });
+
   return {
     recs: finalRecs,
     resolved,
+    preferredApron,
     debug: { raw: recs.length, unique: unique.length, fallback: finalRecs.length > 0 && unique.length === 0 },
   };
 }
@@ -347,21 +331,14 @@ function fallbackRecs(
     if (occupied.has(place.id) || assignedPlaceIds.has(place.id)) continue;
     if (place.access === 'RSD' && !pilot.callsign.startsWith('RSD')) continue;
     if (place.lat == null || place.lon == null) continue;
-    const d = distNm(pilot.latitude, pilot.longitude, place.lat, place.lon);
     for (const v of place.variants) {
       if (v.closed || v.closed_notam) continue;
       if (notamCloses(v, place, notamTokens)) continue;
       if (!seasonOpen(v.seasonal)) continue;
-      recs.push({ place, variant: v, distanceNm: d, reason: 'вне типовых ограничений', apronPriority: 0 });
+      recs.push({ place, variant: v, reason: 'вне типовых ограничений' });
       break;
     }
   }
-  recs.sort((a, b) => {
-    const ka = KIND_RANK[a.place.kind ?? ''] ?? 3;
-    const kb = KIND_RANK[b.place.kind ?? ''] ?? 3;
-    if (ka !== kb) return ka - kb;
-    return a.distanceNm - b.distanceNm;
-  });
   return recs;
 }
 

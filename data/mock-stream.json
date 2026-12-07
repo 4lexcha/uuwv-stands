@@ -1,5 +1,5 @@
 {
- "note": "Мок-поток для режима «симуляция прибытия» (галка в приложении): 30 прилётов UUWW с максимальной диверсикой (классы A-F, регулярные/чартеры/лоукост/грузовые/спец RSD-RFF) + 3 стоящих борта для теста занятости. Позиции прилётов — 5-100 NM от КТА по азимутам; спец-борта синтезированы (RSD/RFF/AZS/IFL/ABD204), остальные — живые борта потока 05.12.2026.",
+ "note": "Мок-поток для режима «симуляция прибытия»: 35 прилётов UUWW (классы A-F, регулярные, чартерные, лоукост, грузовые, RSD и RFF) и 3 стоящих борта для теста занятости. Пять синтетических внутренних прилётов из ULLI, USSS, URSS, UWUU и UWWW находятся в радиусе 15 NM. Остальная выборка сочетает борта потока 05.12.2026 и синтетические сценарии.",
  "generated": "2026-12-05",
  "pilots": [
   {
@@ -480,6 +480,86 @@
     "arrival": "UUWW",
     "flight_rules": "I",
     "remarks": ""
+   }
+  },
+  {
+   "callsign": "AFL6041",
+   "latitude": 55.694196,
+   "longitude": 37.218265,
+   "altitude": 2100,
+   "groundspeed": 170,
+   "heading": 162,
+   "flight_plan": {
+    "aircraft": "A320/M",
+    "aircraft_short": "A320",
+    "departure": "ULLI",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "PBD456",
+   "latitude": 55.665619,
+   "longitude": 37.477645,
+   "altitude": 2600,
+   "groundspeed": 180,
+   "heading": 240,
+   "flight_plan": {
+    "aircraft": "B738/M",
+    "aircraft_short": "B738",
+    "departure": "USSS",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "AFL1175",
+   "latitude": 55.433521,
+   "longitude": 37.303741,
+   "altitude": 3200,
+   "groundspeed": 190,
+   "heading": 354,
+   "flight_plan": {
+    "aircraft": "A321/M",
+    "aircraft_short": "A321",
+    "departure": "URSS",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "RSD412",
+   "latitude": 55.546964,
+   "longitude": 37.614306,
+   "altitude": 3600,
+   "groundspeed": 200,
+   "heading": 285,
+   "flight_plan": {
+    "aircraft": "T214/M",
+    "aircraft_short": "T214",
+    "departure": "UWUU",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": ""
+   }
+  },
+  {
+   "callsign": "RFF807",
+   "latitude": 55.464960,
+   "longitude": 37.609983,
+   "altitude": 4200,
+   "groundspeed": 220,
+   "heading": 305,
+   "flight_plan": {
+    "aircraft": "IL76/H",
+    "aircraft_short": "IL76",
+    "departure": "UWWW",
+    "arrival": "UUWW",
+    "flight_rules": "I",
+    "remarks": "CARGO"
    }
   },
   {

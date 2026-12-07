@@ -157,7 +157,7 @@ def main() -> int:
                          else "remote" if "remote" in kinds else None)
         places.append(place)
 
-    # --- 1. Внуково-1: геометрия из таблицы АИП ---
+    # --- 1. Внуково-1: состав и координаты позиций из таблицы АИП ---
     v1_stands = {k: (v[0], v[1]) for k, v in aip["v1_stands"].items()}
     parents: dict[str, list[str]] = defaultdict(list)
     for des in v1_stands:
@@ -166,23 +166,16 @@ def main() -> int:
     v1_nums, v1_types = sections["VNKOVO1"]
     cargo_lo, cargo_hi = 32, 35
     for parent in sorted(parents, key=lambda x: (len(x), x)):
-        des_set = set(parents[parent])
-        # + дескрипторы правил v1 этого места без собственных координат в АИП-таблице
-        for des in v1_nums:
-            m = SUBSTAND_RE.match(des)
-            if (m.group(1) if m else des) == parent:
-                des_set.add(des)
         variants = []
-        for des in sorted(des_set):
-            has_geom = des in v1_stands
-            lat, lon = v1_stands.get(des, (v1_stands[parent][0], v1_stands[parent][1]))
+        for des in sorted(parents[parent]):
+            lat, lon = v1_stands[des]
             variants.append({
                 "designator": des,
                 "lat": lat,
                 "lon": lon,
                 "types": sorted(v1_types.get(des, [])),
                 "aip_verified": True,
-                "coords_inherited": not has_geom,
+                "coords_inherited": False,
                 **dict(v1_nums.get(des) or {}),
             })
         num = int(re.fullmatch(r"(\d{1,3})", parent).group(1))
@@ -268,20 +261,22 @@ def main() -> int:
     # --- 6. НОТАМ-закрытия из локального кеша (решение владельца 05.12.2026) ---
     notam_applied = []
     for n in (notam_cache.get("airports", {}).get(icao, {}) or {}).get("notams", []):
+        notice_apron = n.get("apron")
+        notice_places = [p for p in places if notice_apron is None or p["apron"] == notice_apron]
         for des in n.get("standClosures", []):
-            target = next((p for p in places if p["label"] == des), None)
+            target = next((p for p in notice_places if p["label"] == des), None)
             if target is None:
                 # дескриптор-вариант (55A/55C/56A/56B) — закрываем вариант места-родителя
                 parent = SUBSTAND_RE.match(des)
                 parent_label = parent.group(1) if parent else None
-                target = next((p for p in places if p["label"] == parent_label), None)
+                target = next((p for p in notice_places if p["label"] == parent_label), None)
                 if target is not None:
                     for v in target["variants"]:
                         if v["designator"] == des:
                             v["closed_notam"] = True
                             v["closed_notam_source"] = f"NOTAM {n['id']}"
-                    notam_applied.append(f"{target['id']}/{des}")
-                    continue
+                            notam_applied.append(f"{target['id']}/{des}")
+                            break
                 continue
             target["closed_notam"] = True
             target["closed_notam_source"] = f"NOTAM {n['id']}"
@@ -299,6 +294,8 @@ def main() -> int:
                 used_v1_rules.add(f"{p['apron']}:{v['designator']}")
     aip_only = []
     for aid, (v1_nums, _) in sections.items():
+        if aid == "VNKOVO1":
+            continue  # Состав Внуково-1 определён таблицей координат выше.
         for des in v1_nums:
             if f"{aid}:{des}" not in used_v1_rules:
                 aip_only.append(f"{aid}:{des}")
@@ -356,7 +353,6 @@ def main() -> int:
                     "closures": notam_applied,
                 },
                 "places": places,
-                "startups": draft["startups"],
                 "aip_only_no_geometry": aip_only,
                 "unused_ese_geometry": unassigned,
             }

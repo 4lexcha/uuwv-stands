@@ -1,7 +1,7 @@
 {
  "meta": {
   "version": "2.1-draft4",
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "sources": {
    "aip_rules": "stands.json",
    "aprons": "data/aip-UUWW.json",
@@ -344,19 +344,16 @@
     "operator_apron_note": "RFF Royal Flight — по умолчанию на Внуково-5 (указание владельца 05.12.2026). Карта оператор -> перрон."
    },
    "notam_cache": {
-    "updated": "2026-12-05",
+    "updated": "2026-12-07",
     "source": "FAA FNS notams.aim.faa.gov/notamSearch (browser)",
-    "checked": "2026-12-05",
+    "checked": "2026-12-07",
     "closures": [
      "VNKOVO1/52",
      "VNKOVO1/53",
      "VNKOVO1/54",
      "VNKOVO1/55",
      "VNKOVO1/56",
-     "VNKOVO1/55/55A",
-     "VNKOVO1/55/55C",
-     "VNKOVO1/56/56A",
-     "VNKOVO1/56/56B"
+     "VNKOVO1/56/56A"
     ]
    },
    "places": [
@@ -540,24 +537,6 @@
        "kind": "gate",
        "scope": "dom",
        "ops": "pax"
-      },
-      {
-       "designator": "4A",
-       "lat": 55.602569,
-       "lon": 37.2884,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "closed": true
-      },
-      {
-       "designator": "4B",
-       "lat": 55.602569,
-       "lon": 37.2884,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "closed": true
       }
      ],
      "kind": "gate"
@@ -607,24 +586,6 @@
        "kind": "gate",
        "scope": "dom",
        "ops": "pax"
-      },
-      {
-       "designator": "5A",
-       "lat": 55.602911,
-       "lon": 37.288508,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "closed": true
-      },
-      {
-       "designator": "5B",
-       "lat": 55.602911,
-       "lon": 37.288508,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "closed": true
       }
      ],
      "kind": "gate"
@@ -1032,28 +993,6 @@
        "kind": "gate",
        "scope": "dom",
        "ops": "pax"
-      },
-      {
-       "designator": "14A",
-       "lat": 55.602425,
-       "lon": 37.284094,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      },
-      {
-       "designator": "14B",
-       "lat": 55.602425,
-       "lon": 37.284094,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
       }
      ],
      "kind": "gate"
@@ -1121,28 +1060,6 @@
        ],
        "aip_verified": true,
        "coords_inherited": false,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      },
-      {
-       "designator": "15A",
-       "lat": 55.602086,
-       "lon": 37.283667,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "kind": "gate",
-       "scope": "dom",
-       "ops": "pax"
-      },
-      {
-       "designator": "15B",
-       "lat": 55.602086,
-       "lon": 37.283667,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
        "kind": "gate",
        "scope": "dom",
        "ops": "pax"
@@ -1312,17 +1229,6 @@
        ],
        "aip_verified": true,
        "coords_inherited": false,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
-      },
-      {
-       "designator": "18A",
-       "lat": 55.601947,
-       "lon": 37.280692,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
        "kind": "gate",
        "scope": "intl",
        "ops": "pax"
@@ -2016,17 +1922,6 @@
        "kind": "gate",
        "scope": "intl",
        "ops": "pax"
-      },
-      {
-       "designator": "31A",
-       "lat": 55.606525,
-       "lon": 37.283839,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "kind": "gate",
-       "scope": "intl",
-       "ops": "pax"
       }
      ],
      "kind": "gate"
@@ -2141,26 +2036,6 @@
        "kind": "remote",
        "ops": "pax",
        "kind_source": "aip"
-      },
-      {
-       "designator": "32D",
-       "lat": 55.606161,
-       "lon": 37.281661,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "32E",
-       "lat": 55.606161,
-       "lon": 37.281661,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "kind": "cargo",
-       "ops": "cargo"
       }
      ],
      "kind": "cargo"
@@ -2199,16 +2074,6 @@
        ],
        "aip_verified": true,
        "coords_inherited": false,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "33A",
-       "lat": 55.607169,
-       "lon": 37.281231,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
        "kind": "cargo",
        "ops": "cargo"
       }
@@ -2271,16 +2136,6 @@
        "coords_inherited": false,
        "kind": "cargo",
        "ops": "cargo"
-      },
-      {
-       "designator": "34B",
-       "lat": 55.607544,
-       "lon": 37.280589,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "kind": "cargo",
-       "ops": "cargo"
       }
      ],
      "kind": "cargo"
@@ -2330,16 +2185,6 @@
        ],
        "aip_verified": true,
        "coords_inherited": false,
-       "kind": "cargo",
-       "ops": "cargo"
-      },
-      {
-       "designator": "35A",
-       "lat": 55.607544,
-       "lon": 37.279272,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
        "kind": "cargo",
        "ops": "cargo"
       }
@@ -2690,15 +2535,6 @@
        ],
        "aip_verified": true,
        "coords_inherited": false
-      },
-      {
-       "designator": "39C",
-       "lat": 55.605117,
-       "lon": 37.279275,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "closed": true
       }
      ],
      "kind": "remote"
@@ -2734,26 +2570,6 @@
        ],
        "aip_verified": true,
        "coords_inherited": false,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "40A",
-       "lat": 55.604711,
-       "lon": 37.278533,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "kind": "remote",
-       "ops": "pax"
-      },
-      {
-       "designator": "40B",
-       "lat": 55.604711,
-       "lon": 37.278533,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
        "kind": "remote",
        "ops": "pax"
       }
@@ -4317,24 +4133,6 @@
        "coords_inherited": false,
        "kind": "remote",
        "ops": "pax"
-      },
-      {
-       "designator": "65A",
-       "lat": 55.602431,
-       "lon": 37.275644,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "closed": true
-      },
-      {
-       "designator": "65B",
-       "lat": 55.602431,
-       "lon": 37.275644,
-       "types": [],
-       "aip_verified": true,
-       "coords_inherited": true,
-       "closed": true
       }
      ],
      "kind": "remote"
@@ -9982,236 +9780,6 @@
      "max_code": "C",
      "classes": "An-148 and below",
      "kind": null
-    }
-   ],
-   "startups": [
-    {
-     "label": "(1)",
-     "kind": "startup",
-     "lat": 55.60059916666667,
-     "lon": 37.28892416666667
-    },
-    {
-     "label": "(2)",
-     "kind": "startup",
-     "lat": 55.601037222222224,
-     "lon": 37.28803861111111
-    },
-    {
-     "label": "(3)",
-     "kind": "startup",
-     "lat": 55.60169277777778,
-     "lon": 37.28776861111111
-    },
-    {
-     "label": "(4)",
-     "kind": "startup",
-     "lat": 55.60283416666667,
-     "lon": 37.28677916666666
-    },
-    {
-     "label": "(5)",
-     "kind": "startup",
-     "lat": 55.60189555555556,
-     "lon": 37.28612333333333
-    },
-    {
-     "label": "(7)",
-     "kind": "startup",
-     "lat": 55.60128805555556,
-     "lon": 37.284993888888884
-    },
-    {
-     "label": "(9)",
-     "kind": "startup",
-     "lat": 55.60082638888889,
-     "lon": 37.28311611111111
-    },
-    {
-     "label": "(15)",
-     "kind": "startup",
-     "lat": 55.60381,
-     "lon": 37.278662499999996
-    },
-    {
-     "label": "(12)",
-     "kind": "startup",
-     "lat": 55.60076611111111,
-     "lon": 37.28070944444444
-    },
-    {
-     "label": "(13)",
-     "kind": "startup",
-     "lat": 55.601911111111114,
-     "lon": 37.278511944444446
-    },
-    {
-     "label": "(40)",
-     "kind": "startup",
-     "lat": 55.59936777777778,
-     "lon": 37.28191583333333
-    },
-    {
-     "label": "(21)",
-     "kind": "startup",
-     "lat": 55.60588055555556,
-     "lon": 37.281149722222224
-    },
-    {
-     "label": "(18)",
-     "kind": "startup",
-     "lat": 55.60456416666667,
-     "lon": 37.27961194444444
-    },
-    {
-     "label": "(24)",
-     "kind": "startup",
-     "lat": 55.606883055555556,
-     "lon": 37.2794375
-    },
-    {
-     "label": "(20)",
-     "kind": "startup",
-     "lat": 55.60531,
-     "lon": 37.28100416666667
-    },
-    {
-     "label": "(22)",
-     "kind": "startup",
-     "lat": 55.60606055555556,
-     "lon": 37.280838055555556
-    },
-    {
-     "label": "(28)",
-     "kind": "startup",
-     "lat": 55.60496416666667,
-     "lon": 37.27599277777777
-    },
-    {
-     "label": "(2A)",
-     "kind": "startup",
-     "lat": 55.60004138888889,
-     "lon": 37.28621805555555
-    },
-    {
-     "label": "(60)",
-     "kind": "startup",
-     "lat": 55.596693333333334,
-     "lon": 37.292402777777774
-    },
-    {
-     "label": "(31)",
-     "kind": "startup",
-     "lat": 55.60182944444445,
-     "lon": 37.27639305555555
-    },
-    {
-     "label": "(29)",
-     "kind": "startup",
-     "lat": 55.60118611111111,
-     "lon": 37.275037222222224
-    },
-    {
-     "label": "(35)",
-     "kind": "startup",
-     "lat": 55.600947222222224,
-     "lon": 37.27853694444445
-    },
-    {
-     "label": "(34)",
-     "kind": "startup",
-     "lat": 55.600543611111114,
-     "lon": 37.27781833333333
-    },
-    {
-     "label": "(32)",
-     "kind": "startup",
-     "lat": 55.59909916666667,
-     "lon": 37.275146388888885
-    },
-    {
-     "label": "(36)",
-     "kind": "startup",
-     "lat": 55.599608333333336,
-     "lon": 37.27908388888889
-    },
-    {
-     "label": "(27)",
-     "kind": "startup",
-     "lat": 55.607351111111115,
-     "lon": 37.27691361111111
-    },
-    {
-     "label": "(25)",
-     "kind": "startup",
-     "lat": 55.60848027777778,
-     "lon": 37.27769166666666
-    },
-    {
-     "label": "(4A)",
-     "kind": "startup",
-     "lat": 55.60147305555556,
-     "lon": 37.29003722222222
-    },
-    {
-     "label": "(42)",
-     "kind": "startup",
-     "lat": 55.594613333333335,
-     "lon": 37.25883694444445
-    },
-    {
-     "label": "(43)",
-     "kind": "startup",
-     "lat": 55.595416944444445,
-     "lon": 37.25542027777778
-    },
-    {
-     "label": "(44)",
-     "kind": "startup",
-     "lat": 55.596245,
-     "lon": 37.25434416666667
-    },
-    {
-     "label": "(45)",
-     "kind": "startup",
-     "lat": 55.597078333333336,
-     "lon": 37.25604666666667
-    },
-    {
-     "label": "(46)",
-     "kind": "startup",
-     "lat": 55.59638666666667,
-     "lon": 37.25889027777778
-    },
-    {
-     "label": "(10)",
-     "kind": "startup",
-     "lat": 55.596519722222226,
-     "lon": 37.24992833333334
-    },
-    {
-     "label": "(11)",
-     "kind": "startup",
-     "lat": 55.59707916666667,
-     "lon": 37.250350555555556
-    },
-    {
-     "label": "(38)",
-     "kind": "startup",
-     "lat": 55.5994,
-     "lon": 37.280248888888885
-    },
-    {
-     "label": "(61)",
-     "kind": "startup",
-     "lat": 55.59646027777778,
-     "lon": 37.29663138888889
-    },
-    {
-     "label": "(41)",
-     "kind": "startup",
-     "lat": 55.599383333333336,
-     "lon": 37.28254916666666
     }
    ],
    "aip_only_no_geometry": [
