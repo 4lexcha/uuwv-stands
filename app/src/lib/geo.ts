@@ -12,7 +12,7 @@ export function distM(lat1: number, lon1: number, lat2: number, lon2: number): n
 
 // Радиусы занятости по виду стоянки.
 export const STAND_RADIUS_M: Record<string, number> = {
-  gate: 30,
+  gate: 35,
   remote: 70,
   cargo: 60,
 };
